@@ -147,7 +147,7 @@
 &lt;module &#39;sir3stoolkit&#39; from &#39;C:\\Users\\aUsername\\3S\\sir3stoolkit\\src\\sir3stoolkit\\__init__.py&#39;&gt;
 </pre></div></div>
 </div>
-<p>The Toolkit has to be initialized with reference to a SIR 3S (SirGraf) installation using <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/modules.html#sir3stoolkit.core.wrapper.Initialize_Toolkit">Initialize_Toolkit()</a>.</p>
+<p>The Toolkit has to be initialized with reference to a SIR 3S (SirGraf) installation using <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/modules.html#sir3stoolkit.core.wrapper.Initialize_Toolkit">Initialize_Toolkit()</a>. The SirGraf directory can be passed directly, as here, or stored once so that it is no longer needed (see <a class="reference internal" href="#Persisting-the-SirGraf-Path"><span class="std std-ref">Persisting the SirGraf Path</span></a> below).</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
@@ -161,10 +161,10 @@
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-[2026-10-14 14:40:21,347] INFO in sir3stoolkit.core.wrapper: [Initialization] Using provided SirGraf path: C:\3S\SIR 3S\SirGraf-90-15-00-24_Quebec-Upd2
-[2026-10-14 14:40:21,347] INFO in sir3stoolkit.core.wrapper: [Initialization] Using provided SirGraf path: C:\3S\SIR 3S\SirGraf-90-15-00-24_Quebec-Upd2
-[2026-10-14 14:40:21,378] INFO in sir3stoolkit.core.wrapper: [Initialization] Initializing toolkit with SirGraf path: C:\3S\SIR 3S\SirGraf-90-15-00-24_Quebec-Upd2
-[2026-10-14 14:40:21,623] INFO in sir3stoolkit.core.wrapper: [Initialization] Sir3S_Toolkit.dll file version 90.15.10.0 (matches this sir3stoolkit version).
+[2026-12-02 11:35:39,128] INFO in sir3stoolkit.core.wrapper: [Initialization] Using provided SirGraf path: C:\3S\SIR 3S\SirGraf-90-15-00-24_Quebec-Upd2
+[2026-12-02 11:35:39,128] INFO in sir3stoolkit.core.wrapper: [Initialization] Using provided SirGraf path: C:\3S\SIR 3S\SirGraf-90-15-00-24_Quebec-Upd2
+[2026-12-02 11:35:39,172] INFO in sir3stoolkit.core.wrapper: [Initialization] Initializing toolkit with SirGraf path: C:\3S\SIR 3S\SirGraf-90-15-00-24_Quebec-Upd2
+[2026-12-02 11:35:39,769] INFO in sir3stoolkit.core.wrapper: [Initialization] Sir3S_Toolkit.dll file version 90.15.11.0 (matches this sir3stoolkit version).
 </pre></div></div>
 </div>
 </section>
@@ -186,14 +186,21 @@ can also be read with <a class="reference external" href="https://3sconsult.gith
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-&#39;90.15.10.0&#39;
+&#39;90.15.11.0&#39;
 </pre></div></div>
 </div>
 </section>
 <section id="Persisting-the-SirGraf-Path">
 <h2>Persisting the SirGraf Path<a class="headerlink" href="#Persisting-the-SirGraf-Path" title="Link to this heading"></a></h2>
-<p>Hardcoding <code class="docutils literal notranslate"><span class="pre">SIR3S_SIRGRAF_DIR</span></code> in every script is repetitive. Instead, the path can be stored once via <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.Write_SirGraf_Config_Path">Write_SirGraf_Config_Path()</a> - in a per-user file (<code class="docutils literal notranslate"><span class="pre">%LOCALAPPDATA%\sir3stoolkit\config.txt</span></code>), which is kept when sir3stoolkit is updated. After that,
-<a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/modules.html#sir3stoolkit.core.wrapper.Initialize_Toolkit">Initialize_Toolkit()</a> can be called with no argument at all and will resolve the stored path automatically (see its docstring for the full resolution order). <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.Read_SirGraf_Config_Path">Read_SirGraf_Config_Path()</a> reads back what is currently configured, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if nothing is set yet.</p>
+<p>Hardcoding <code class="docutils literal notranslate"><span class="pre">SIR3S_SIRGRAF_DIR</span></code> in every script is repetitive. Instead, the path can be stored once via <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.Write_SirGraf_Config_Path">Write_SirGraf_Config_Path()</a>. It is written to a per-user file, <code class="docutils literal notranslate"><span class="pre">%LOCALAPPDATA%\sir3stoolkit\config.txt</span></code>: it is kept when sir3stoolkit is updated or reinstalled and applies to every Python environment of your Windows user on this computer. (Only if that file
+cannot be written, the path is written to <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> in the installed package instead - with a warning, as the next update replaces it.)</p>
+<p><a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.Read_SirGraf_Config_Path">Read_SirGraf_Config_Path()</a> returns the stored path, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if none is stored. It reads the first of these files that contains a path:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">config.local.txt</span></code> in the installed package - an override for developers of sir3stoolkit (editable install), normally not present.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">%LOCALAPPDATA%\sir3stoolkit\config.txt</span></code> - written by <code class="docutils literal notranslate"><span class="pre">Write_SirGraf_Config_Path()</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">config.txt</span></code> in the installed package - shipped with sir3stoolkit, preset to the default SirGraf installation folder (<code class="docutils literal notranslate"><span class="pre">C:/3S/SIR</span> <span class="pre">3S/SirGraf-90-15-00-24_Quebec-Upd2</span></code>).</p></li>
+</ol>
+<p>If the path found does not exist (e.g. SirGraf is installed elsewhere), it raises an error that explains how to store the right one.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
@@ -207,7 +214,7 @@ can also be read with <a class="reference external" href="https://3sconsult.gith
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-[2026-10-14 14:40:21,655] INFO in sir3stoolkit.core.wrapper: [Initialization] Wrote SirGraf path to config file &#39;C:\Users\aUsername\3S\sir3stoolkit\src\sir3stoolkit\config.local.txt&#39;: &#39;C:/3S/SIR 3S/SirGraf-90-15-00-24_Quebec-Upd2&#39;
+[2026-12-02 11:35:39,801] INFO in sir3stoolkit.core.wrapper: [Initialization] Wrote SirGraf path to config file &#39;C:\Users\aUsername\AppData\Local\sir3stoolkit\config.txt&#39;: &#39;C:/3S/SIR 3S/SirGraf-90-15-00-24_Quebec-Upd2&#39;
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -223,7 +230,7 @@ can also be read with <a class="reference external" href="https://3sconsult.gith
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-[2026-10-14 14:40:21,674] INFO in sir3stoolkit.core.wrapper: [Initialization] Using SirGraf path from config &#39;C:\Users\aUsername\3S\sir3stoolkit\src\sir3stoolkit\config.local.txt&#39;: &#39;C:/3S/SIR 3S/SirGraf-90-15-00-24_Quebec-Upd2&#39;
+[2026-12-02 11:35:39,828] INFO in sir3stoolkit.core.wrapper: [Initialization] Using SirGraf path from config &#39;C:\Users\aUsername\AppData\Local\sir3stoolkit\config.txt&#39;: C:/3S/SIR 3S/SirGraf-90-15-00-24_Quebec-Upd2
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -235,7 +242,11 @@ can also be read with <a class="reference external" href="https://3sconsult.gith
 &#39;C:/3S/SIR 3S/SirGraf-90-15-00-24_Quebec-Upd2&#39;
 </pre></div></div>
 </div>
-<p>With the path persisted, <code class="docutils literal notranslate"><span class="pre">Initialize_Toolkit()</span></code> no longer needs <code class="docutils literal notranslate"><span class="pre">SIR3S_SIRGRAF_DIR</span></code> explicitly:</p>
+<p>With the path stored, <code class="docutils literal notranslate"><span class="pre">Initialize_Toolkit()</span></code> no longer needs <code class="docutils literal notranslate"><span class="pre">SIR3S_SIRGRAF_DIR</span></code>. Without <code class="docutils literal notranslate"><span class="pre">basePath</span></code>, it uses, in this order:</p>
+<ol class="arabic simple">
+<li><p>the directory of SirGraf itself, when run in the SirGraf Python console,</p></li>
+<li><p>the stored path (<code class="docutils literal notranslate"><span class="pre">Read_SirGraf_Config_Path()</span></code>, see above).</p></li>
+</ol>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
@@ -249,12 +260,18 @@ can also be read with <a class="reference external" href="https://3sconsult.gith
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-[2026-10-14 14:40:21,690] INFO in sir3stoolkit.core.wrapper: [Initialization] Host application is &#39;python.exe&#39;, not &#39;SirGraf.exe&#39;. Toolkit is attempted to be initialized inside a non-SirGraf process ...
-[2026-10-14 14:40:21,694] INFO in sir3stoolkit.core.wrapper: [Initialization] Using SirGraf path from config &#39;C:\Users\aUsername\3S\sir3stoolkit\src\sir3stoolkit\config.local.txt&#39;: C:/3S/SIR 3S/SirGraf-90-15-00-24_Quebec-Upd2
-[2026-10-14 14:40:21,696] INFO in sir3stoolkit.core.wrapper: [Initialization] Initializing toolkit with SirGraf path: C:/3S/SIR 3S/SirGraf-90-15-00-24_Quebec-Upd2
-[2026-10-14 14:40:21,707] INFO in sir3stoolkit.core.wrapper: [Initialization] Sir3S_Toolkit.dll file version 90.15.10.0 (matches this sir3stoolkit version).
+[2026-12-02 11:35:39,843] INFO in sir3stoolkit.core.wrapper: [Initialization] Host application is &#39;python.exe&#39;, not &#39;SirGraf.exe&#39;. Toolkit is attempted to be initialized inside a non-SirGraf process ...
+[2026-12-02 11:35:39,843] INFO in sir3stoolkit.core.wrapper: [Initialization] Using SirGraf path from config &#39;C:\Users\aUsername\AppData\Local\sir3stoolkit\config.txt&#39;: C:/3S/SIR 3S/SirGraf-90-15-00-24_Quebec-Upd2
+[2026-12-02 11:35:39,843] INFO in sir3stoolkit.core.wrapper: [Initialization] Initializing toolkit with SirGraf path: C:/3S/SIR 3S/SirGraf-90-15-00-24_Quebec-Upd2
+[2026-12-02 11:35:39,859] INFO in sir3stoolkit.core.wrapper: [Initialization] Sir3S_Toolkit.dll file version 90.15.11.0 (matches this sir3stoolkit version).
 </pre></div></div>
 </div>
+<p>Notes:</p>
+<ul class="simple">
+<li><p>If no path is found at all, <code class="docutils literal notranslate"><span class="pre">Initialize_Toolkit()</span></code> raises an error that explains how to pass or store one.</p></li>
+<li><p>Up to sir3stoolkit 90.15.26, <code class="docutils literal notranslate"><span class="pre">Write_SirGraf_Config_Path()</span></code> wrote <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> inside the installed package, which every update replaced. If you stored a path with such a version, store it once more - from then on it is kept.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">sir3stoolkit</span> <span class="pre">tutorials</span></code> (download of the tutorials, see <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/examples.html#tutorials-download-label">Getting the tutorials</a>) sets the stored path in the <code class="docutils literal notranslate"><span class="pre">SIR3S_SIRGRAF_DIR</span></code> line of the downloaded notebooks.</p></li>
+</ul>
 </section>
 <section id="Initialization">
 <h2>Initialization<a class="headerlink" href="#Initialization" title="Link to this heading"></a></h2>
@@ -273,7 +290,7 @@ can also be read with <a class="reference external" href="https://3sconsult.gith
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-[2026-10-14 14:40:21,925] INFO in sir3stoolkit.core.wrapper: [Model Class Initialization] Initialization complete
+[2026-12-02 11:35:40,133] INFO in sir3stoolkit.core.wrapper: [Model Class Initialization] Initialization complete
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -289,7 +306,7 @@ can also be read with <a class="reference external" href="https://3sconsult.gith
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-[2026-10-14 14:40:22,001] INFO in sir3stoolkit.core.wrapper: Initialization complete
+[2026-12-02 11:35:40,213] INFO in sir3stoolkit.core.wrapper: Initialization complete
 </pre></div></div>
 </div>
 <p><strong>Next</strong>: Tutorial 1: Creating a new or opening an existing SIR 3S Model</p>
