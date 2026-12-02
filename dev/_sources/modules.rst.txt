@@ -175,6 +175,7 @@ Mantle Methods: SIR3S_Model_Dataframes
 - :meth:`sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_results_dataframe`
 - :meth:`sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_result_file_properties`
 - :meth:`sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_object_type_reference`
+- :meth:`sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_result_property_unit`
 - :meth:`sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.convert_rows_to_single_tuple_row`
 - :meth:`sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_dataframe`
 - :meth:`sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.add_interior_points_as_multiindex`

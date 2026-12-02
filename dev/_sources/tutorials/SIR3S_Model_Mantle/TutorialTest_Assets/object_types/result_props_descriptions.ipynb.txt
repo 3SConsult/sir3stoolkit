@@ -2,101 +2,42 @@
  "cells": [
   {
    "cell_type": "markdown",
-   "id": "fdd40c86",
+   "id": "cell-00",
    "metadata": {},
    "source": [
-    "# Result Property Descriptions (TITLE / UNIT) from .MX1"
+    "# Result Property Descriptions from the SIR 3S Data Point Catalog"
    ]
   },
   {
    "cell_type": "markdown",
-   "id": "77742e7c",
+   "id": "cell-01",
    "metadata": {},
    "source": [
-    "Every ``.MX1`` file embeds, for each result-property channel it defines, a human-readable ``TITLE`` (German description) and a ``UNIT`` (physical unit) - metadata not otherwise exposed via the Toolkit API or the plain SQLite model schema (see `DPKT` for the SQL-queryable equivalent, which is result-properties-only, same as this). This notebook opens each of the three network-type models that turned out to be load-bearing for the object-types RST reference (see `object_types.ipynb` - Steam turned out to add nothing not already covered by the other three), inserts every object type possible into each, runs a calculation so a real `.MX1` gets written, and builds a combined `{OBJTYPE~ATTRTYPE: {TITLE, UNIT, DATATYPE}}` map from all three - meant to be merged with the object-types RST reference to add a description/unit column for every result property."
+    "SIR 3S describes every result property (data point) in its data point catalog, `Common\\SirDB-90-15.xml` in the SIR 3S\n",
+    "installation (`DATA_DPKT` entries - the same catalog SIR 3S copies into the `DPKT` table of a model): German and English\n",
+    "title (`TITLE`, `TITLE_EN`), German and English long description (`DESCRIPTION`, `DESCRIPTION_EN`) and unit (`UNIT`). The\n",
+    "titles SirCalc writes into a result file's `.MX1` are the German `TITLE`s from this catalog, so no model has to be opened\n",
+    "or calculated: this notebook only reads the XML (no Toolkit calls).\n",
+    "\n",
+    "It writes `output/result_property_descriptions.json` - one entry per `OBJTYPE~ATTRTYPE` with German and English title,\n",
+    "German and English long description, unit and whether the unit depends on the model - which\n",
+    "`result_props_merge_descriptions.ipynb` merges into the object type reference (RST and JSON).\n",
+    "\n",
+    "Two things are adjusted by hand, both below and reviewable:\n",
+    "\n",
+    "- units given as placeholders for the model's input units (e.g. `[IDQM]`, the flow unit) - replaced by an example unit\n",
+    "  and flagged `UNIT_DEPENDS_ON_MODEL` (the placeholder itself kept as `UNIT_PLACEHOLDER`, which\n",
+    "  `SIR3S_Model_Dataframes.get_result_property_unit()` resolves for an open model);\n",
+    "- English titles that are wrong translations in the catalog (e.g. `Druck` -> \"Print\") - corrected (translated from the\n",
+    "  German title, not reviewed by a native speaker or colleague, so marked \"(unsure translation)\"); the catalog's own\n",
+    "  title is kept as `TITLE_EN_SIR3S`.\n",
+    "\n",
+    "The German texts always take precedence: the English ones are translations."
    ]
   },
   {
    "cell_type": "markdown",
-   "id": "d80b752e",
-   "metadata": {},
-   "source": [
-    "## Import/Init"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 1,
-   "id": "698a49e2",
-   "metadata": {},
-   "outputs": [],
-   "source": [
-    "from sir3stoolkit.core import wrapper"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 2,
-   "id": "f6b279a9",
-   "metadata": {},
-   "outputs": [
-    {
-     "name": "stderr",
-     "output_type": "stream",
-     "text": [
-      "[2026-09-03 15:57:16,778] INFO in sir3stoolkit.core.wrapper: [Initialization] Using provided SirGraf path: C:\\3S\\SIR 3S\\SirGraf-90-15-00-24_Quebec-Upd2\n",
-      "[2026-09-03 15:57:16,778] INFO in sir3stoolkit.core.wrapper: [Initialization] Using provided SirGraf path: C:\\3S\\SIR 3S\\SirGraf-90-15-00-24_Quebec-Upd2\n",
-      "[2026-09-03 15:57:16,836] INFO in sir3stoolkit.core.wrapper: [Initialization] Initializing toolkit with SirGraf path: C:\\3S\\SIR 3S\\SirGraf-90-15-00-24_Quebec-Upd2\n"
-     ]
-    }
-   ],
-   "source": [
-    "wrapper.Initialize_Toolkit(r\"C:\\3S\\SIR 3S\\SirGraf-90-15-00-24_Quebec-Upd2\")"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 3,
-   "id": "cc152129",
-   "metadata": {},
-   "outputs": [],
-   "source": [
-    "from sir3stoolkit.mantle.dataframes import SIR3S_Model_Dataframes"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 4,
-   "id": "8cf2091f",
-   "metadata": {},
-   "outputs": [
-    {
-     "name": "stderr",
-     "output_type": "stream",
-     "text": [
-      "[2026-09-03 15:57:29,336] INFO in sir3stoolkit.core.wrapper: [Model Class Initialization] Initialization complete\n"
-     ]
-    }
-   ],
-   "source": [
-    "s3s = SIR3S_Model_Dataframes()"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 5,
-   "id": "0c745f08",
-   "metadata": {},
-   "outputs": [],
-   "source": [
-    "import xml.etree.ElementTree as ET\n",
-    "import json\n",
-    "from pathlib import Path"
-   ]
-  },
-  {
-   "cell_type": "markdown",
-   "id": "6063acec",
+   "id": "cell-02",
    "metadata": {},
    "source": [
     "## Configuration"
@@ -104,376 +45,437 @@
   },
   {
    "cell_type": "code",
-   "execution_count": 6,
-   "id": "2f298c97",
-   "metadata": {},
+   "execution_count": 1,
+   "id": "cell-03",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-12-02T14:25:22.906361Z",
+     "iopub.status.busy": "2026-12-02T14:25:22.905159Z",
+     "iopub.status.idle": "2026-12-02T14:25:22.940030Z",
+     "shell.execute_reply": "2026-12-02T14:25:22.938566Z"
+    }
+   },
    "outputs": [
     {
      "data": {
       "text/plain": [
-       "[('Water', './result_props_Water.db3'),\n",
-       " ('Gas', './result_props_Gas.db3'),\n",
-       " ('DistrictHeating', './result_props_DistrictHeating.db3')]"
+       "(WindowsPath('C:/3S/SIR 3S/Common/SirDB-90-15.xml'), True)"
       ]
      },
-     "execution_count": 6,
+     "execution_count": 1,
      "metadata": {},
      "output_type": "execute_result"
     }
    ],
    "source": [
-    "network_files = [\n",
-    "    (\"Water\", \"./result_props_Water.db3\"),\n",
-    "    (\"Gas\", \"./result_props_Gas.db3\"),\n",
-    "    (\"DistrictHeating\", \"./result_props_DistrictHeating.db3\"),\n",
-    "]\n",
+    "import json\n",
+    "import re\n",
+    "import xml.etree.ElementTree as ET\n",
+    "from pathlib import Path\n",
     "\n",
-    "output_dir = (Path.cwd().resolve() / \"./output/.\").resolve()\n",
+    "SIRGRAF_DIR = Path(r\"C:\\3S\\SIR 3S\\SirGraf-90-15-00-24_Quebec-Upd2\")\n",
+    "CATALOG = SIRGRAF_DIR.parent / \"Common\" / \"SirDB-90-15.xml\"  # data point catalog of SIR 3S 90-15\n",
+    "\n",
+    "output_dir = (Path.cwd().resolve() / \"output\").resolve()\n",
     "output_dir.mkdir(parents=True, exist_ok=True)\n",
-    "network_files"
+    "CATALOG, CATALOG.is_file()"
    ]
   },
   {
    "cell_type": "markdown",
-   "id": "76cf7036",
+   "id": "cell-04",
    "metadata": {},
    "source": [
-    "## 1) Per network: open, insert every possible object type, calculate, read `.MX1`\n",
-    "\n",
-    "Inserting every `ObjectTypes` member with a bare `InsertElement(type, \"-1\")` (no endpoints/container/position wiring) is expected to fail for many types (connecting elements need two nodes, table rows need a parent, etc.) - each attempt is wrapped so a failure just means that type is skipped, not that the run aborts. The existing base topology in each `result_props_<Network>.db3` is what lets the calculation actually run afterward."
+    "## Read the catalog"
    ]
   },
   {
    "cell_type": "code",
-   "execution_count": 7,
-   "id": "5409ac04",
-   "metadata": {},
-   "outputs": [],
-   "source": [
-    "def insert_all_object_types(s3s):\n",
-    "    inserted, failed = [], []\n",
-    "    s3s.StartTransaction(\"Insert every possible object type\")\n",
-    "    for i in range(0, 150):\n",
-    "        try:\n",
-    "            object_type = s3s.ObjectTypes(i)\n",
-    "        except Exception:\n",
-    "            continue\n",
-    "        try:\n",
-    "            tk = s3s.InsertElement(object_type, \"-1\")\n",
-    "            if tk and tk != \"-1\":\n",
-    "                inserted.append(object_type.name)\n",
-    "            else:\n",
-    "                failed.append(object_type.name)\n",
-    "        except Exception:\n",
-    "            failed.append(object_type.name)\n",
-    "    s3s.EndTransaction()\n",
-    "    return inserted, failed"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 8,
-   "id": "16780e87",
-   "metadata": {},
-   "outputs": [],
-   "source": [
-    "def read_mx1_descriptions(s3s):\n",
-    "    mx1_path = s3s._mx_current_mx1_filepath()\n",
-    "    if not Path(mx1_path).exists():\n",
-    "        print(f\"  MX1 not found at {mx1_path}\")\n",
-    "        return {}\n",
-    "    root = ET.parse(mx1_path).getroot()\n",
-    "    descriptions = {}\n",
-    "    for ch in root.findall(\"XL1\"):\n",
-    "        objtype = ch.get(\"OBJTYPE\")\n",
-    "        attrtype = ch.get(\"ATTRTYPE\")\n",
-    "        if not objtype or not attrtype:\n",
-    "            continue\n",
-    "        key = f\"{objtype}~{attrtype}\"\n",
-    "        descriptions[key] = {\n",
-    "            \"OBJTYPE\": objtype,\n",
-    "            \"ATTRTYPE\": attrtype,\n",
-    "            \"TITLE\": ch.get(\"TITLE\"),\n",
-    "            \"UNIT\": ch.get(\"UNIT\"),\n",
-    "            \"DATATYPE\": ch.get(\"DATATYPE\"),\n",
-    "        }\n",
-    "    return descriptions"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 9,
-   "id": "a655cbf9",
-   "metadata": {},
-   "outputs": [],
-   "source": [
-    "s3s.AllowSirMessageBox(bAllow=False)  # avoid blocking popups during unattended batch insertion\n",
-    "s3s.EnableOrDisableOutputComments(outputComments=False)  # ~150 InsertElement calls would otherwise spam output"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 10,
-   "id": "5b023973",
-   "metadata": {},
+   "execution_count": 2,
+   "id": "cell-05",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-12-02T14:25:22.942794Z",
+     "iopub.status.busy": "2026-12-02T14:25:22.942794Z",
+     "iopub.status.idle": "2026-12-02T14:25:23.237480Z",
+     "shell.execute_reply": "2026-12-02T14:25:23.235983Z"
+    }
+   },
    "outputs": [
     {
      "name": "stdout",
      "output_type": "stream",
      "text": [
-      "=== Water ===\n"
-     ]
-    },
-    {
-     "name": "stderr",
-     "output_type": "stream",
-     "text": [
-      "[2026-09-03 15:57:39,902] ERROR in sir3stoolkit.core.wrapper: Error : DistrictHeatingConsumer: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:39,903] ERROR in sir3stoolkit.core.wrapper: Error : DistrictHeatingFeeder: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:40,001] ERROR in sir3stoolkit.core.wrapper: Error : Compressor: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:40,003] ERROR in sir3stoolkit.core.wrapper: Error : HeaterCooler: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:40,379] ERROR in sir3stoolkit.core.wrapper: Error : HeatExchanger: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:40,381] ERROR in sir3stoolkit.core.wrapper: Error : HeatFeederConsumerStation: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:40,685] ERROR in sir3stoolkit.core.wrapper: Error : Repository of Element not found.\n"
-     ]
-    },
-    {
-     "name": "stdout",
-     "output_type": "stream",
-     "text": [
-      "  inserted 141 object types, 7 not insertable this way\n",
-      "  555 result-property channels described in .MX1\n",
-      "=== Gas ===\n"
-     ]
-    },
-    {
-     "name": "stderr",
-     "output_type": "stream",
-     "text": [
-      "[2026-09-03 15:57:59,753] ERROR in sir3stoolkit.core.wrapper: Error : SafetyValve: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:59,755] ERROR in sir3stoolkit.core.wrapper: Error : PressureRegulator: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:59,757] ERROR in sir3stoolkit.core.wrapper: Error : DifferentialRegulator: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:59,758] ERROR in sir3stoolkit.core.wrapper: Error : FlapValve: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:59,759] ERROR in sir3stoolkit.core.wrapper: Error : PhaseSeparation: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:59,761] ERROR in sir3stoolkit.core.wrapper: Error : FlowControlUnit: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:59,764] ERROR in sir3stoolkit.core.wrapper: Error : Pump: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:59,764] ERROR in sir3stoolkit.core.wrapper: Error : PumpGroup: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:59,764] ERROR in sir3stoolkit.core.wrapper: Error : DistrictHeatingConsumer: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:59,764] ERROR in sir3stoolkit.core.wrapper: Error : DistrictHeatingFeeder: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:59,764] ERROR in sir3stoolkit.core.wrapper: Error : VentValve: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:59,764] ERROR in sir3stoolkit.core.wrapper: Error : OpenContainer: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:59,764] ERROR in sir3stoolkit.core.wrapper: Error : StandPipe: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:59,764] ERROR in sir3stoolkit.core.wrapper: Error : AirVessel: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:59,764] ERROR in sir3stoolkit.core.wrapper: Error : VentilatedPressureAirVessel: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:59,871] ERROR in sir3stoolkit.core.wrapper: Error : Hydrant: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:59,873] ERROR in sir3stoolkit.core.wrapper: Error : HeatExchanger: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:59,874] ERROR in sir3stoolkit.core.wrapper: Error : HeatFeederConsumerStation: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:57:59,927] ERROR in sir3stoolkit.core.wrapper: Error : Repository of Element not found.\n"
-     ]
-    },
-    {
-     "name": "stdout",
-     "output_type": "stream",
-     "text": [
-      "  inserted 129 object types, 19 not insertable this way\n",
-      "  321 result-property channels described in .MX1\n",
-      "=== DistrictHeating ===\n"
-     ]
-    },
-    {
-     "name": "stderr",
-     "output_type": "stream",
-     "text": [
-      "[2026-09-03 15:58:15,449] ERROR in sir3stoolkit.core.wrapper: Error : PhaseSeparation: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:58:15,535] ERROR in sir3stoolkit.core.wrapper: Error : VentValve: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:58:15,540] ERROR in sir3stoolkit.core.wrapper: Error : StandPipe: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:58:15,542] ERROR in sir3stoolkit.core.wrapper: Error : VentilatedPressureAirVessel: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:58:15,542] ERROR in sir3stoolkit.core.wrapper: Error : Compressor: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:58:15,545] ERROR in sir3stoolkit.core.wrapper: Error : HeaterCooler: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:58:15,584] ERROR in sir3stoolkit.core.wrapper: Error : Hydrant: Element Type cannot be inserted into this Network Type\n",
-      "[2026-09-03 15:58:15,764] ERROR in sir3stoolkit.core.wrapper: Error : Repository of Element not found.\n"
-     ]
-    },
-    {
-     "name": "stdout",
-     "output_type": "stream",
-     "text": [
-      "  inserted 140 object types, 8 not insertable this way\n",
-      "  633 result-property channels described in .MX1\n"
+      "841 data points in SirDB-90-15.xml\n"
      ]
     },
     {
      "data": {
       "text/plain": [
-       "({'Water': 555, 'Gas': 321, 'DistrictHeating': 633}, 752)"
+       "{'OBJTYPE': 'ROHR',\n",
+       " 'ATTRTYPE': 'DTTR',\n",
+       " 'TITLE': 'Fließdauer durch das Rohr',\n",
+       " 'TITLE_EN': 'Flow time through the pipe',\n",
+       " 'DESCRIPTION': 'Advektive Transportzeit (Fließdauer) durch das Rohr',\n",
+       " 'DESCRIPTION_EN': 'Advective transport time (flow duration) through the pipe',\n",
+       " 'UNIT': '[h]'}"
       ]
      },
-     "execution_count": 10,
+     "execution_count": 2,
      "metadata": {},
      "output_type": "execute_result"
     }
    ],
    "source": [
-    "all_descriptions = {}\n",
-    "per_network_summary = {}\n",
-    "\n",
-    "for network_name, db_path in network_files:\n",
-    "    print(f\"=== {network_name} ===\")\n",
-    "    s3s.OpenModel(dbName=db_path, providerType=s3s.ProviderTypes.SQLite, Mid=\"M-1-0-1\",\n",
-    "                  saveCurrentlyOpenModel=False, namedInstance=\"\", userID=\"\", password=\"\")\n",
-    "\n",
-    "    inserted, failed = insert_all_object_types(s3s)\n",
-    "    print(f\"  inserted {len(inserted)} object types, {len(failed)} not insertable this way\")\n",
-    "    s3s.SaveChanges()\n",
-    "\n",
-    "    try:\n",
-    "        s3s.ExecCalculation(waitForSirCalcToExit=True)\n",
-    "    except Exception as e:\n",
-    "        print(f\"  ExecCalculation raised: {e}\")\n",
-    "\n",
-    "    net_descriptions = read_mx1_descriptions(s3s)\n",
-    "    print(f\"  {len(net_descriptions)} result-property channels described in .MX1\")\n",
-    "    per_network_summary[network_name] = len(net_descriptions)\n",
-    "\n",
-    "    for key, val in net_descriptions.items():\n",
-    "        all_descriptions.setdefault(key, val)\n",
-    "\n",
-    "    s3s.CloseModel(saveChangesBeforeClosing=False)\n",
-    "\n",
-    "per_network_summary, len(all_descriptions)"
+    "catalog = {}\n",
+    "for entry in ET.parse(CATALOG).getroot().iter(\"DATA_DPKT\"):\n",
+    "    fields = {tag: (entry.findtext(tag) or \"\").strip()\n",
+    "              for tag in [\"OBJTYPE\", \"ATTRTYPE\", \"TITLE\", \"TITLE_EN\", \"DESCRIPTION\", \"DESCRIPTION_EN\", \"UNIT\"]}\n",
+    "    key = f\"{fields['OBJTYPE']}~{fields['ATTRTYPE']}\"\n",
+    "    assert key not in catalog, f\"{key} twice in the catalog\"\n",
+    "    catalog[key] = fields\n",
+    "print(f\"{len(catalog)} data points in {CATALOG.name}\")\n",
+    "catalog[\"ROHR~DTTR\"]"
    ]
   },
   {
    "cell_type": "markdown",
-   "id": "be615d76",
+   "id": "cell-06",
    "metadata": {},
    "source": [
-    "## Manual additions: FS / DSI / DSK\n",
+    "## Units that depend on the model\n",
     "\n",
-    "`FS`, `DSI`, `DSK` appear as result properties (via `GetResultProperties_from_elementType()`) on 8 connecting-element types (`DPRG`, `KLAP`, `MREG`, `PREG`, `REGV`, `ROHR`, `SIVE`, `VENT`) but never showed up in any `.MX1` this notebook read - not even Tutorial051's model, a real, successfully-calculated network (checked separately, outside this notebook). They're also absent from `DPKT`, the calc engine's own registered-datapoint catalog. Whatever SIR 3S setting/condition emits them, none of the three test networks here (nor Tutorial051) trigger it, so they can't be sourced automatically the way everything else in this map is. Added by hand from domain knowledge instead:\n",
+    "Some units are placeholders for the model's input units: `IDPH` the pressure unit (with a variant number), `IDQM` the\n",
+    "flow unit. A model stores them as codes in its general settings (table `ALLG`, columns `IDQM`/`IDPH`; Toolkit: element\n",
+    "type `GeneralSection`, properties `Idqm`/`Idph`). Which units the codes stand for is only shown in SIR 3S's model units\n",
+    "dialog (manual, section \"Modelleinheiten\"; the units available depend on the network type) - not in the catalog or\n",
+    "the model, so a result file is the only place the resolved unit appears (e.g. `[bar]`, `[t/h]`).\n",
     "\n",
-    "- `FS`: dynamische axiale Last\n",
-    "- `DSI`: dynamische Stützkraft Knoten I\n",
-    "- `DSK`: dynamische Stützkraft Knoten K\n",
-    "- Unit for all three: `[N|kN|MN]`\n",
-    "\n",
-    "Applied identically to all 8 object types below, since they always co-occur together (same 8 types for all three properties) - strong signal they're gated by the same single feature/flag."
+    "The units below are therefore only examples: those written into the `.MX1` of the Water, Gas and District Heating test\n",
+    "models (flow as alternatives like the catalog's own `[N|kN|MN]`); a model with other input units shows others (e.g.\n",
+    "Network 3: `[bar,B]` for `KNOT~H`). `None`: no example known (the `.MX1` repeated the placeholder). The units of a\n",
+    "calculation itself: `SIR3S_Model_Dataframes.get_result_file_properties()`."
    ]
   },
   {
    "cell_type": "code",
-   "execution_count": 11,
-   "id": "c63b27ca",
-   "metadata": {},
+   "execution_count": 3,
+   "id": "cell-07",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-12-02T14:25:23.239396Z",
+     "iopub.status.busy": "2026-12-02T14:25:23.239396Z",
+     "iopub.status.idle": "2026-12-02T14:25:23.250305Z",
+     "shell.execute_reply": "2026-12-02T14:25:23.250305Z"
+    }
+   },
    "outputs": [
     {
-     "name": "stdout",
-     "output_type": "stream",
-     "text": [
-      "Added 24 manual entries. Total descriptions: 776\n"
-     ]
+     "data": {
+      "text/plain": [
+       "138"
+      ]
+     },
+     "execution_count": 3,
+     "metadata": {},
+     "output_type": "execute_result"
     }
    ],
    "source": [
-    "MANUAL_ENTRIES = {\n",
-    "    \"TITLE\": {\n",
-    "        \"FS\": \"dynamische axiale Last\",\n",
-    "        \"DSI\": \"dynamische St\\u00fctzkraft Knoten I\",\n",
-    "        \"DSK\": \"dynamische St\\u00fctzkraft Knoten K\",\n",
-    "    },\n",
-    "    \"UNIT\": \"[N|kN|MN]\",\n",
+    "UNIT_PLACEHOLDERS = {\n",
+    "    \"[IDPH]\": \"[bar]\",\n",
+    "    \"[IDPH,4]\": \"[bar]\",\n",
+    "    \"[IDPH,15]\": \"[bar]\",\n",
+    "    \"[IDPH,16]\": \"[m]\",\n",
+    "    \"[IDPH,6]\": \"[mNN]\",\n",
+    "    \"[IDQM]\": \"[m3/h|t/h]\",\n",
+    "    \"[IDQM/m]\": \"[m3/h/m|t/h/m]\",\n",
+    "    \"[IDQM,5]\": None,\n",
     "}\n",
-    "MANUAL_OBJTYPES = [\"DPRG\", \"KLAP\", \"MREG\", \"PREG\", \"REGV\", \"ROHR\", \"SIVE\", \"VENT\"]\n",
     "\n",
-    "manual_added = 0\n",
-    "for objtype in MANUAL_OBJTYPES:\n",
-    "    for attrtype, title in MANUAL_ENTRIES[\"TITLE\"].items():\n",
-    "        key = f\"{objtype}~{attrtype}\"\n",
-    "        all_descriptions[key] = {\n",
-    "            \"OBJTYPE\": objtype,\n",
-    "            \"ATTRTYPE\": attrtype,\n",
-    "            \"TITLE\": title,\n",
-    "            \"UNIT\": MANUAL_ENTRIES[\"UNIT\"],\n",
-    "            \"DATATYPE\": None,\n",
-    "            \"SOURCE\": \"manual\",\n",
-    "        }\n",
-    "        manual_added += 1\n",
+    "def is_placeholder(unit):\n",
+    "    return bool(re.fullmatch(r\"\\[ID[A-Z]+.*\\]\", unit))\n",
     "\n",
-    "print(f\"Added {manual_added} manual entries. Total descriptions: {len(all_descriptions)}\")"
+    "unknown = sorted({d[\"UNIT\"] for d in catalog.values() if is_placeholder(d[\"UNIT\"])} - set(UNIT_PLACEHOLDERS))\n",
+    "assert not unknown, f\"unit placeholders without a standard unit above: {unknown}\"\n",
+    "sum(is_placeholder(d[\"UNIT\"]) for d in catalog.values())"
    ]
   },
   {
    "cell_type": "markdown",
-   "id": "7e909ec8",
+   "id": "cell-08",
    "metadata": {},
    "source": [
-    "## 2) Save the combined map"
+    "## Corrections of English titles\n",
+    "\n",
+    "The catalog's English titles are mostly fine, but some are wrong translations - `Druck` (pressure) as \"Print\", `VL`/`RL`\n",
+    "(supply/return) as \"flow\"/\"forerun\", `Schlechtpunkt` (critical point) as \"bad point\", `Rand` (boundary) as \"margin\"/\"edge\".\n",
+    "Corrected here, keyed by the German title (applies to every element type with that title), and marked with\n",
+    "`UNSURE_MARKER` - the corrections are translated from the German title and not reviewed. Where the English long\n",
+    "description only repeats the wrong title, it gets the corrected one; `LONG_DESCRIPTION_EN_FIXES` corrects phrases in the\n",
+    "long descriptions. Every correction must still match the catalog (checked below), so they can't silently go stale."
    ]
   },
   {
    "cell_type": "code",
-   "execution_count": 12,
-   "id": "b7043a2c",
+   "execution_count": 4,
+   "id": "cell-09",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-12-02T14:25:23.252593Z",
+     "iopub.status.busy": "2026-12-02T14:25:23.252593Z",
+     "iopub.status.idle": "2026-12-02T14:25:23.291734Z",
+     "shell.execute_reply": "2026-12-02T14:25:23.290115Z"
+    }
+   },
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "90"
+      ]
+     },
+     "execution_count": 4,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "TITLE_EN_CORRECTIONS = {\n",
+    "    # pressure, density\n",
+    "    \"Druck\": \"Pressure\",\n",
+    "    \"Drücke Rohrgitter\": \"Pressures pipe grid\",\n",
+    "    \"Dichten Rohrgitter\": \"Densities pipe grid\",\n",
+    "    \"Dichte Rohranfang\": \"Density pipe start\",\n",
+    "    \"Dichte Rohrende\": \"Density pipe end\",\n",
+    "    \"Dichte Knoten K\": \"Density node K\",\n",
+    "    \"Dichte Vorlauf\": \"Density supply\",\n",
+    "    \"Mittlere Dichte\": \"Mean density\",\n",
+    "    \"Mittlerer Druck\": \"Mean pressure\",\n",
+    "    \"Mindestknotendruck bei Entnahme\": \"Minimum node pressure at withdrawal\",\n",
+    "    \"Druck am Einbindepunkt\": \"Pressure at the connection point\",\n",
+    "    \"Solldruck am Einbindepunkt\": \"Setpoint pressure at the connection point\",\n",
+    "    \"Energiehöhe\": \"Energy head\",\n",
+    "    \"Förderhöhe\": \"Pump head\",\n",
+    "    \"Reibungsdruckverlust/-druckverlusthöhe\": \"Friction pressure loss/head loss\",\n",
+    "    \"Reibungsdruckverlusthöhe\": \"Friction head loss\",\n",
+    "    \"Differenzdruck Abnehmer\": \"Differential pressure consumer\",\n",
+    "    # supply (VL, Vorlauf) / return (RL, Rücklauf)\n",
+    "    \"Differenzdruck zwischen VL und RL\": \"Differential pressure between supply and return\",\n",
+    "    \"Durchfluss Vorlauf\": \"Flow rate supply\",\n",
+    "    \"Wärmestrom Vorlauf\": \"Heat flow supply\",\n",
+    "    \"Druck hinter VL Armatur\": \"Pressure behind supply valve\",\n",
+    "    \"Druck vor RL Armatur\": \"Pressure before return valve\",\n",
+    "    \"Stellung VL Armatur\": \"Position supply valve\",\n",
+    "    \"Stellung RL Armatur\": \"Position return valve\",\n",
+    "    \"Max. Knotendruck im Netz VL\": \"Max. node pressure in the supply network\",\n",
+    "    \"Max. Knotendruck im Netz RL\": \"Max. node pressure in the return network\",\n",
+    "    \"Min. Knotendruck im Netz VL\": \"Min. node pressure in the supply network\",\n",
+    "    \"Min. Knotendruck im Netz RL\": \"Min. node pressure in the return network\",\n",
+    "    \"Min. VL-Temperatur Verbrauchergruppe\": \"Min. supply temperature consumer group\",\n",
+    "    \"Min. VL-Temperatur aller Verbraucher\": \"Min. supply temperature of all consumers\",\n",
+    "    \"Max der erf. min. VL-Temp VERB-Gruppe\": \"Maximum of the required min. supply temperature, consumer group\",\n",
+    "    \"Max der erf. min. VL-Temp in VERB-Gruppe\": \"Maximum of the required min. supply temperature in the consumer group\",\n",
+    "    \"Maximum der erf. min. VL-Temperatur\": \"Maximum of the required min. supply temperature\",\n",
+    "    # temperatures\n",
+    "    \"Ausgangstemperatur\": \"Outlet temperature\",\n",
+    "    \"Eingangstemperatur\": \"Inlet temperature\",\n",
+    "    \"Speisetemperatur\": \"Feed temperature\",\n",
+    "    \"Name Zeittabelle Speisetemperatur\": \"Name time table feed temperature\",\n",
+    "    # network (Netz), lines (Strang)\n",
+    "    \"Durchfluss zum Netz\": \"Flow to the network\",\n",
+    "    \"Wärmeleistung zum Netz\": \"Heat output to the network\",\n",
+    "    \"Netzabnahme\": \"Network withdrawal\",\n",
+    "    \"Netzabnahme ohne Druckränder\": \"Network withdrawal without pressure boundaries\",\n",
+    "    \"Netzbezug\": \"Network supply\",\n",
+    "    \"Netztrennstatus\": \"Network separation status\",\n",
+    "    \"Strangabnahme\": \"Line withdrawal\",\n",
+    "    \"Lastfaktor für Strangentnahmen\": \"Load factor for line withdrawals\",\n",
+    "    \"Nummer Zusammenhangskomponente\": \"Connected component number\",\n",
+    "    # boundary (Rand)\n",
+    "    \"Indikator Rand (Summencode)\": \"Boundary indicator (sum code)\",\n",
+    "    \"Indikator Rand Berechnet\": \"Boundary indicator calculated\",\n",
+    "    \"Indikator Rand Durchfluss\": \"Boundary indicator flow\",\n",
+    "    \"Indikator Rand Herkunft\": \"Boundary indicator origin\",\n",
+    "    \"Indikator Rand Modelliert\": \"Boundary indicator modelled\",\n",
+    "    \"Indikator Rand Typ\": \"Boundary indicator type\",\n",
+    "    \"Wärmestrom Gebietsrand\": \"Heat flow at the area boundary\",\n",
+    "    \"Einzelverlustbeiwert am Ausstromrand\": \"Minor loss coefficient at the outflow boundary\",\n",
+    "    \"Einzelverlustbeiwert am Einstromrand\": \"Minor loss coefficient at the inflow boundary\",\n",
+    "    # critical point (Schlechtpunkt)\n",
+    "    \"Name Schlechtpunkt\": \"Name critical point\",\n",
+    "    \"Istwert Druck/Druckhöhe Schlechtpunkt\": \"Actual value pressure/pressure head critical point\",\n",
+    "    \"Sollwert Druck/Druckhöhe Schlechtpunkt\": \"Setpoint pressure/pressure head critical point\",\n",
+    "    \"Regeldiff. Druck/Druckhöhe Schlechtpunkt\": \"Control difference pressure/pressure head critical point\",\n",
+    "    # fittings (Formstück)\n",
+    "    \"Formstück: Details\": \"Fitting: details\",\n",
+    "    \"Formstück: Einzelverlustbeiw. am VBEL 1\": \"Fitting: minor loss coefficient at connecting element 1\",\n",
+    "    \"Formstück: Einzelverlustbeiw. am VBEL 2\": \"Fitting: minor loss coefficient at connecting element 2\",\n",
+    "    \"Formstück: Einzelverlustbeiw. am VBEL 3\": \"Fitting: minor loss coefficient at connecting element 3\",\n",
+    "    \"Formstück: Indikator Fließzustand\": \"Fitting: flow state indicator\",\n",
+    "    \"Formstück: Winkel\": \"Fitting: angle\",\n",
+    "    # overflow (Überfall), valves, pumps, control\n",
+    "    \"Durchfluss Überfall\": \"Flow rate overflow\",\n",
+    "    \"Massenstrom Überfall\": \"Mass flow overflow\",\n",
+    "    \"Auffahren/Endlage Auf\": \"Opening/end position open\",\n",
+    "    \"Zufahren/Endlage Zu\": \"Closing/end position closed\",\n",
+    "    \"NPSH aktuell\": \"NPSH available\",\n",
+    "    \"NPSH Abstand\": \"NPSH margin\",\n",
+    "    \"Klemmleistung\": \"Electrical input power\",\n",
+    "    \"Gesamtklemmleistung\": \"Total electrical input power\",\n",
+    "    \"Hydraulische Fahrweise\": \"Hydraulic operating mode\",\n",
+    "    \"Thermische Fahrweise\": \"Thermal operating mode\",\n",
+    "    \"Name Regelpunktliste\": \"Name control point list\",\n",
+    "    \"Status Freigabe\": \"Enable status\",\n",
+    "    \"Stellgröße Element 1\": \"Manipulated variable element 1\",\n",
+    "    \"Stellgröße Element 2\": \"Manipulated variable element 2\",\n",
+    "    \"Stellgröße Element 3\": \"Manipulated variable element 3\",\n",
+    "    \"Stellgröße Element 4\": \"Manipulated variable element 4\",\n",
+    "    \"Stellgröße Element 5\": \"Manipulated variable element 5\",\n",
+    "    # other\n",
+    "    \"Fluidalter Rohrgitter\": \"Fluid age pipe grid\",\n",
+    "    \"Name der Stoffwertegruppe\": \"Name of the fluid property group\",\n",
+    "    \"Gesamt-Linepack Rohrinhalt\": \"Total linepack pipe content\",\n",
+    "    \"Linepack Rohrinhalt\": \"Linepack pipe content\",\n",
+    "    \"Strahlung auf Kollektorebene\": \"Radiation on the collector plane\",\n",
+    "    \"FreeTTES: Wärmegewinn Dampfraum\": \"FreeTTES: heat gain steam space\",\n",
+    "    \"FreeTTES Speichergitter: Temp.-Profil\": \"FreeTTES storage grid: temperature profile\",\n",
+    "    \"FreeTTES: Wasserstand\": \"FreeTTES: water level\",\n",
+    "}\n",
+    "\n",
+    "UNSURE_MARKER = \" (unsure translation)\"\n",
+    "\n",
+    "LONG_DESCRIPTION_EN_FIXES = {\n",
+    "    \"Press pipe grid\": \"Pressures pipe grid\",\n",
+    "    \"bad point\": \"critical point\",\n",
+    "}\n",
+    "\n",
+    "unused = sorted(set(TITLE_EN_CORRECTIONS) - {d[\"TITLE\"] for d in catalog.values()})\n",
+    "assert not unused, f\"corrections for titles not in the catalog: {unused}\"\n",
+    "unused_fixes = [p for p in LONG_DESCRIPTION_EN_FIXES if not any(p in d[\"DESCRIPTION_EN\"] for d in catalog.values())]\n",
+    "assert not unused_fixes, f\"long description fixes not matching the catalog: {unused_fixes}\"\n",
+    "len(TITLE_EN_CORRECTIONS)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-10",
    "metadata": {},
+   "source": [
+    "## Build the descriptions"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "cell-11",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-12-02T14:25:23.294944Z",
+     "iopub.status.busy": "2026-12-02T14:25:23.293292Z",
+     "iopub.status.idle": "2026-12-02T14:25:23.312009Z",
+     "shell.execute_reply": "2026-12-02T14:25:23.309933Z"
+    }
+   },
    "outputs": [
     {
      "name": "stdout",
      "output_type": "stream",
      "text": [
-      "Wrote 776 descriptions to C:\\Users\\aUsername\\3S\\sir3stoolkit\\docs\\source\\tutorials\\SIR3S_Model_Mantle\\TutorialTest_Assets\\object_types\\output\\result_property_descriptions.json\n"
+      "841 descriptions, 141 English titles corrected, 138 units depending on the model\n"
+     ]
+    },
+    {
+     "data": {
+      "text/plain": [
+       "({'OBJTYPE': 'ROHR',\n",
+       "  'ATTRTYPE': 'PVEC',\n",
+       "  'TITLE': 'Drücke Rohrgitter',\n",
+       "  'TITLE_EN': 'Pressures pipe grid (unsure translation)',\n",
+       "  'DESCRIPTION': 'Drücke Rohrgitter, Datenblock ist ein Vektor',\n",
+       "  'DESCRIPTION_EN': 'Pressures pipe grid, data block is a vector',\n",
+       "  'UNIT': '[bar,a]',\n",
+       "  'UNIT_DEPENDS_ON_MODEL': False,\n",
+       "  'UNIT_PLACEHOLDER': None,\n",
+       "  'TITLE_EN_SIR3S': 'Presses pipe grid'},\n",
+       " {'OBJTYPE': 'ALLG',\n",
+       "  'ATTRTYPE': 'NETZABN',\n",
+       "  'TITLE': 'Netzabnahme',\n",
+       "  'TITLE_EN': 'Network withdrawal (unsure translation)',\n",
+       "  'DESCRIPTION': 'Gesamtnetzabnahme, Summe aller Abnahmen durch Knoten und Behälter',\n",
+       "  'DESCRIPTION_EN': 'Total network acceptance, sum of all acceptances by nodes and containers',\n",
+       "  'UNIT': '[m3/h|t/h]',\n",
+       "  'UNIT_DEPENDS_ON_MODEL': True,\n",
+       "  'UNIT_PLACEHOLDER': '[IDQM]',\n",
+       "  'TITLE_EN_SIR3S': 'Mains acceptance'})"
+      ]
+     },
+     "execution_count": 5,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "descriptions = {}\n",
+    "for key, d in catalog.items():\n",
+    "    title_en = (TITLE_EN_CORRECTIONS[d[\"TITLE\"]] + UNSURE_MARKER) if d[\"TITLE\"] in TITLE_EN_CORRECTIONS else d[\"TITLE_EN\"]\n",
+    "    long_en = title_en if d[\"DESCRIPTION_EN\"] == d[\"TITLE_EN\"] else d[\"DESCRIPTION_EN\"]\n",
+    "    for wrong, right in LONG_DESCRIPTION_EN_FIXES.items():\n",
+    "        long_en = long_en.replace(wrong, right)\n",
+    "    depends = is_placeholder(d[\"UNIT\"])\n",
+    "    entry = {\n",
+    "        \"OBJTYPE\": d[\"OBJTYPE\"],\n",
+    "        \"ATTRTYPE\": d[\"ATTRTYPE\"],\n",
+    "        \"TITLE\": d[\"TITLE\"] or None,\n",
+    "        \"TITLE_EN\": title_en or None,\n",
+    "        \"DESCRIPTION\": d[\"DESCRIPTION\"] or None,\n",
+    "        \"DESCRIPTION_EN\": long_en or None,\n",
+    "        \"UNIT\": UNIT_PLACEHOLDERS[d[\"UNIT\"]] if depends else (d[\"UNIT\"] or None),\n",
+    "        \"UNIT_DEPENDS_ON_MODEL\": depends,\n",
+    "        \"UNIT_PLACEHOLDER\": d[\"UNIT\"] if depends else None,\n",
+    "    }\n",
+    "    if title_en != d[\"TITLE_EN\"]:\n",
+    "        entry[\"TITLE_EN_SIR3S\"] = d[\"TITLE_EN\"]\n",
+    "    descriptions[key] = entry\n",
+    "\n",
+    "print(f\"{len(descriptions)} descriptions, {sum('TITLE_EN_SIR3S' in e for e in descriptions.values())} English titles \"\n",
+    "      f\"corrected, {sum(e['UNIT_DEPENDS_ON_MODEL'] for e in descriptions.values())} units depending on the model\")\n",
+    "descriptions[\"ROHR~PVEC\"], next(e for e in descriptions.values() if e[\"UNIT_DEPENDS_ON_MODEL\"])"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-12",
+   "metadata": {},
+   "source": [
+    "## Save"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "cell-13",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-12-02T14:25:23.312839Z",
+     "iopub.status.busy": "2026-12-02T14:25:23.312839Z",
+     "iopub.status.idle": "2026-12-02T14:25:23.340944Z",
+     "shell.execute_reply": "2026-12-02T14:25:23.339459Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Wrote 841 descriptions to result_property_descriptions.json\n"
      ]
     }
    ],
    "source": [
     "out_path = output_dir / \"result_property_descriptions.json\"\n",
-    "with open(out_path, \"w\", encoding=\"utf-8\") as f:\n",
-    "    json.dump(all_descriptions, f, indent=2, ensure_ascii=False)\n",
-    "print(f\"Wrote {len(all_descriptions)} descriptions to {out_path}\")"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 13,
-   "id": "6d300f36",
-   "metadata": {},
-   "outputs": [
-    {
-     "data": {
-      "text/plain": [
-       "{'ALLG~TIMESTAMP': {'OBJTYPE': 'ALLG',\n",
-       "  'ATTRTYPE': 'TIMESTAMP',\n",
-       "  'TITLE': 'Zeitstempel nach ISO 8601',\n",
-       "  'UNIT': '[text]',\n",
-       "  'DATATYPE': 'CHAR'},\n",
-       " 'ALLG~SNAPSHOTTYPE': {'OBJTYPE': 'ALLG',\n",
-       "  'ATTRTYPE': 'SNAPSHOTTYPE',\n",
-       "  'TITLE': 'Typ des Zeitpunktes/Ausgabedatensatzes',\n",
-       "  'UNIT': '[text]',\n",
-       "  'DATATYPE': 'CHAR'},\n",
-       " 'ALLG~CVERSO': {'OBJTYPE': 'ALLG',\n",
-       "  'ATTRTYPE': 'CVERSO',\n",
-       "  'TITLE': 'Versionskennung',\n",
-       "  'UNIT': '[text]',\n",
-       "  'DATATYPE': 'CHAR'},\n",
-       " 'ALLG~EXSTAT': {'OBJTYPE': 'ALLG',\n",
-       "  'ATTRTYPE': 'EXSTAT',\n",
-       "  'TITLE': 'Exit-Status der Berechnung',\n",
-       "  'UNIT': '[]',\n",
-       "  'DATATYPE': 'INT4'},\n",
-       " 'ALLG~NFEHL': {'OBJTYPE': 'ALLG',\n",
-       "  'ATTRTYPE': 'NFEHL',\n",
-       "  'TITLE': 'Anzahl Fehler im Berechnungsabschnitt',\n",
-       "  'UNIT': '[]',\n",
-       "  'DATATYPE': 'INT4'}}"
-      ]
-     },
-     "execution_count": 13,
-     "metadata": {},
-     "output_type": "execute_result"
-    }
-   ],
-   "source": [
-    "dict(list(all_descriptions.items())[:5])"
+    "out_path.write_text(json.dumps(dict(sorted(descriptions.items())), indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\")\n",
+    "print(f\"Wrote {len(descriptions)} descriptions to {out_path.name}\")"
    ]
   }
  ],
@@ -493,7 +495,7 @@
    "name": "python",
    "nbconvert_exporter": "python",
    "pygments_lexer": "ipython3",
-   "version": "3.12.4"
+   "version": "3.12.16"
   }
  },
  "nbformat": 4,

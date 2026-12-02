@@ -150,6 +150,34 @@
         <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 
 
+<span class="c1"># Units of results whose unit in SIR 3S's data point catalog is a placeholder for the model's input units: flow</span>
+<span class="c1"># "[IDQM]" (and "[IDQM/m]") by the model's flow code (GeneralSection property Idqm), pressure "[IDPH]", "[IDPH,&lt;n&gt;]"</span>
+<span class="c1"># by its pressure code (Idph) - each variant &lt;n&gt; differently. Neither SIR 3S's catalog nor the model maps the codes to</span>
+<span class="c1"># units; measured with SIR 3S 90-15 by setting each code in a Water, a Gas and a District Heating model and reading the</span>
+<span class="c1"># units SirCalc wrote into the result file (.MX1) - the same in all three network types. "[IDQM,5]" (an alternative</span>
+<span class="c1"># unit) stays a placeholder even in the result file.</span>
+<span class="n">_FLOW_UNITS</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="s2">"m3/s"</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">"m3/h"</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s2">"l/s"</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span> <span class="s2">"kg/s"</span><span class="p">,</span> <span class="mi">5</span><span class="p">:</span> <span class="s2">"t/h"</span><span class="p">,</span> <span class="mi">6</span><span class="p">:</span> <span class="s2">"kg/s"</span><span class="p">,</span> <span class="mi">7</span><span class="p">:</span> <span class="s2">"m3/min"</span><span class="p">,</span> <span class="mi">8</span><span class="p">:</span> <span class="s2">"m3/d"</span><span class="p">,</span>
+               <span class="mi">10</span><span class="p">:</span> <span class="s2">"(N)m3/h"</span><span class="p">,</span> <span class="mi">11</span><span class="p">:</span> <span class="s2">"kg/s"</span><span class="p">,</span> <span class="mi">12</span><span class="p">:</span> <span class="s2">"t/h"</span><span class="p">}</span>
+<span class="n">_PRESSURE_UNITS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"[IDPH]"</span><span class="p">:</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="s2">"bar,a"</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">"bar"</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s2">"mNN"</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span> <span class="s2">"m"</span><span class="p">,</span> <span class="mi">5</span><span class="p">:</span> <span class="s2">"bar"</span><span class="p">,</span> <span class="mi">6</span><span class="p">:</span> <span class="s2">"bar,B"</span><span class="p">,</span> <span class="mi">10</span><span class="p">:</span> <span class="s2">"bar"</span><span class="p">,</span> <span class="mi">11</span><span class="p">:</span> <span class="s2">"mbar"</span><span class="p">,</span> <span class="mi">12</span><span class="p">:</span> <span class="s2">"bar,a"</span><span class="p">},</span>
+    <span class="s2">"[IDPH,4]"</span><span class="p">:</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="s2">"bar,a"</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">"bar"</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s2">"bar"</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span> <span class="s2">"m"</span><span class="p">,</span> <span class="mi">5</span><span class="p">:</span> <span class="s2">"bar"</span><span class="p">,</span> <span class="mi">6</span><span class="p">:</span> <span class="s2">"bar"</span><span class="p">,</span> <span class="mi">10</span><span class="p">:</span> <span class="s2">"bar"</span><span class="p">,</span> <span class="mi">11</span><span class="p">:</span> <span class="s2">"bar"</span><span class="p">,</span> <span class="mi">12</span><span class="p">:</span> <span class="s2">"bar,a"</span><span class="p">},</span>
+    <span class="s2">"[IDPH,6]"</span><span class="p">:</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="s2">"mNN"</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">"mNN"</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s2">"mNN"</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span> <span class="s2">"mNN"</span><span class="p">,</span> <span class="mi">5</span><span class="p">:</span> <span class="s2">"bar,B"</span><span class="p">,</span> <span class="mi">6</span><span class="p">:</span> <span class="s2">"bar,B"</span><span class="p">,</span> <span class="mi">10</span><span class="p">:</span> <span class="s2">"mbar"</span><span class="p">,</span> <span class="mi">11</span><span class="p">:</span> <span class="s2">"mbar"</span><span class="p">,</span> <span class="mi">12</span><span class="p">:</span> <span class="s2">"mNN"</span><span class="p">},</span>
+    <span class="s2">"[IDPH,15]"</span><span class="p">:</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="s2">"bar"</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">"bar"</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s2">"m"</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span> <span class="s2">"m"</span><span class="p">,</span> <span class="mi">5</span><span class="p">:</span> <span class="s2">"bar"</span><span class="p">,</span> <span class="mi">6</span><span class="p">:</span> <span class="s2">"bar"</span><span class="p">,</span> <span class="mi">10</span><span class="p">:</span> <span class="s2">"bar"</span><span class="p">,</span> <span class="mi">11</span><span class="p">:</span> <span class="s2">"mbar"</span><span class="p">,</span> <span class="mi">12</span><span class="p">:</span> <span class="s2">"bar"</span><span class="p">},</span>
+    <span class="s2">"[IDPH,16]"</span><span class="p">:</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="s2">"m"</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">"m"</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s2">"m"</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span> <span class="s2">"m"</span><span class="p">,</span> <span class="mi">5</span><span class="p">:</span> <span class="s2">"m"</span><span class="p">,</span> <span class="mi">6</span><span class="p">:</span> <span class="s2">"m"</span><span class="p">,</span> <span class="mi">10</span><span class="p">:</span> <span class="s2">"mbar"</span><span class="p">,</span> <span class="mi">11</span><span class="p">:</span> <span class="s2">"mbar"</span><span class="p">,</span> <span class="mi">12</span><span class="p">:</span> <span class="s2">"m"</span><span class="p">},</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_resolve_unit_placeholder</span><span class="p">(</span><span class="n">placeholder</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">flow_code</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">pressure_code</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The unit a unit placeholder of the data point catalog (e.g. "[IDQM]", "[IDPH,4]") stands for with the given flow</span>
+<span class="sd">    (Idqm) and pressure (Idph) codes of a model, e.g. ("[IDQM]", 5, 5) -&gt; "[t/h]"; None if unknown (an unmeasured code,</span>
+<span class="sd">    "[IDQM,5]", an unknown placeholder)."""</span>
+    <span class="k">if</span> <span class="n">placeholder</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"[IDQM]"</span><span class="p">,</span> <span class="s2">"[IDQM/m]"</span><span class="p">):</span>
+        <span class="n">unit</span> <span class="o">=</span> <span class="n">_FLOW_UNITS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">flow_code</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">unit</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">unit</span><span class="si">}{</span><span class="s1">'/m'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">placeholder</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'[IDQM/m]'</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">]"</span>
+    <span class="n">unit</span> <span class="o">=</span> <span class="n">_PRESSURE_UNITS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">placeholder</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pressure_code</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">unit</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">unit</span><span class="si">}</span><span class="s2">]"</span>
+
+
 <div class="viewcode-block" id="SIR3S_Model_Dataframes">
 <a class="viewcode-back" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SIR3S_Model_Dataframes</span><span class="p">(</span><span class="n">SIR3S_Model_MX</span><span class="p">):</span>
@@ -628,6 +656,9 @@
 <span class="sd">        :description:</span>
 <span class="sd">        Generates a DataFrame containing time-dependent result vectors for all selected devices and timestamps.</span>
 <span class="sd">        Supports both timestamp strings and index-based selection. Produces a MultiIndex-column DataFrame grouped by device, name, end-nodes, and property.</span>
+<span class="sd">        Units and availability: which result properties the result file holds, and in which physical units the</span>
+<span class="sd">        calculation stored them, is listed by get_result_file_properties() (the units can deviate from the standard</span>
+<span class="sd">        units in the object type reference, get_object_type_reference()).</span>
 <span class="sd">        """</span>
         <span class="c1"># TODO: vec_format defaults to "str" for backwards compatibility; revisit (and clean up the</span>
         <span class="c1"># str/multiindex conversions downstream, e.g. add_interior_points_*) later.</span>
@@ -1507,7 +1538,15 @@
 <span class="sd">                  (1 bypass elements, 2 connecting elements, 4 heat exchangers, 0 for types without end nodes,</span>
 <span class="sd">                  None where unknown) - the same in every network type</span>
 <span class="sd">                - properties: property name -&gt; value type (e.g. {"DN": "String", ...})</span>
-<span class="sd">                - result_properties: result property name -&gt; {"description", "unit"} (German, None where unknown)</span>
+<span class="sd">                - result_properties: result property name -&gt; {"description" (German title), "description_en",</span>
+<span class="sd">                  "long_description", "long_description_en", "unit", "unit_depends_on_model", "unit_placeholder"}</span>
+<span class="sd">                  from SIR 3S's data point catalog (None where unknown). The German texts take precedence - the</span>
+<span class="sd">                  English ones are translations, those corrected by hand marked "(unsure translation)". unit: SIR</span>
+<span class="sd">                  3S's standard unit; unit_depends_on_model: True if it follows the model's input units</span>
+<span class="sd">                  (GeneralSection properties Idqm/Idph) - then unit is only an example (e.g. "[m3/h|t/h]" for flow)</span>
+<span class="sd">                  and unit_placeholder the catalog's placeholder (e.g. "[IDPH,4]"). The unit in an open model:</span>
+<span class="sd">                  get_result_property_unit(); the units a calculation actually used, and which result properties its</span>
+<span class="sd">                  result file holds: get_result_file_properties()</span>
 <span class="sd">                Empty dict if the element type isn't in the reference.</span>
 <span class="sd">        :rtype: dict</span>
 <span class="sd">        :description: A snapshot of SIR 3S 90-15. For the installed SIR 3S version, GetPropertiesofElementType()</span>
@@ -1520,6 +1559,87 @@
             <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[object type reference] element type </span><span class="si">{</span><span class="n">element_type</span><span class="si">}</span><span class="s2"> is not in the object type reference."</span><span class="p">)</span>
             <span class="k">return</span> <span class="p">{}</span>
         <span class="k">return</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">reference</span><span class="p">[</span><span class="s2">"object_types"</span><span class="p">][</span><span class="n">name</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="SIR3S_Model_Dataframes.get_result_property_unit">
+<a class="viewcode-back" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_result_property_unit">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_result_property_unit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">element_type</span><span class="p">:</span> <span class="n">Enum</span><span class="p">,</span> <span class="nb">property</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        The unit of a result property in the open model, without calculating it - e.g. "[t/h]" for</span>
+<span class="sd">        (self.ObjectTypes.Pipe, "QMAV") in a model with flow in t/h.</span>
+
+<span class="sd">        Most result properties have a fixed unit (e.g. "DTTR": "[h]", "PVEC": "[bar,a]"), taken from the object type</span>
+<span class="sd">        reference (get_object_type_reference()) - for these no model needs to be open. Flow and pressure results</span>
+<span class="sd">        follow the model's input units instead (unit_depends_on_model in the reference): their unit is looked up from</span>
+<span class="sd">        the flow and pressure codes of the open model (GeneralSection properties Idqm and Idph, of its first</span>
+<span class="sd">        GeneralSection element) in a table measured with SIR 3S 90-15 (SIR 3S documents the codes only in its</span>
+<span class="sd">        dialog).</span>
+
+<span class="sd">        Once the model is calculated, verify the units against the result file with get_result_file_properties(),</span>
+<span class="sd">        see the description below.</span>
+
+<span class="sd">        :param element_type: Element type, e.g. self.ObjectTypes.Pipe.</span>
+<span class="sd">        :type element_type: Enum</span>
+<span class="sd">        :param property: Result property name, exactly as in the reference (e.g. "QMAV").</span>
+<span class="sd">        :type property: str</span>
+<span class="sd">        :return: The unit as SIR 3S writes it, e.g. "[t/h]", "[bar,a]"; "[]" for results without a unit; for a few</span>
+<span class="sd">                 results the alternatives SIR 3S gives itself, e.g. "[N|kN|MN]" (also in the result file). None if</span>
+<span class="sd">                 unknown - the element type or result property isn't in the reference or has no unit there, the</span>
+<span class="sd">                 model's code isn't in the measured table, or the unit is SIR 3S's "alternative unit" "[IDQM,5]"; the</span>
+<span class="sd">                 reason is logged as a warning.</span>
+<span class="sd">        :rtype: Optional[str]</span>
+<span class="sd">        :description: Verifying after a calculation: get_result_file_properties() reads the result file (.MX1) of the</span>
+<span class="sd">                open model's most recent calculation and lists, per element type and result property, the unit</span>
+<span class="sd">                SirCalc actually wrote (column "unit") and whether the file holds the property at all (column</span>
+<span class="sd">                "stored_for") - it raises FileNotFoundError if the model hasn't been calculated yet. Where the two</span>
+<span class="sd">                differ, the result file is authoritative: e.g. a calculation with unit settings changed afterwards, or</span>
+<span class="sd">                a result file written by an older SIR 3S version (see below).</span>
+
+<span class="sd">                Heat balances (self.ObjectTypes.WBLZ_ThermalBalance, table WBLZ): their power results ("WVB", "WVERL",</span>
+<span class="sd">                "WES", ...) are "[KW|MW]" - each heat balance element has its own unit setting (property Idim), so the unit</span>
+<span class="sd">                is per element, not per element type. In result files, a channel of a single heat balance element</span>
+<span class="sd">                carries that element's unit (Idim 1: "[MW]"), a channel of all elements keeps "[KW|MW]".</span>
+
+<span class="sd">                The units are those of SIR 3S 90-15's data point catalog - the same since 90-13. Result files written</span>
+<span class="sd">                against an older catalog can differ: 7 to 8 data points in 90-11/90-12 (e.g. BEVE "PLUFT" "[bar]"</span>
+<span class="sd">                instead of "[bar,a]"), 46 in 90-10 (e.g. FWVB "DH" "[bar,B]" instead of "[IDPH,16]").</span>
+<span class="sd">        """</span>
+        <span class="n">reference</span> <span class="o">=</span> <span class="n">_load_object_type_reference</span><span class="p">()[</span><span class="s2">"object_types"</span><span class="p">]</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">element_type</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="n">element_type</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">reference</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[unit] Element type </span><span class="si">{</span><span class="n">element_type</span><span class="si">}</span><span class="s2"> is not in the object type reference."</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">entry</span> <span class="o">=</span> <span class="n">reference</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s2">"result_properties"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">property</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">entry</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[unit] </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> has no result property </span><span class="si">{</span><span class="nb">property</span><span class="si">!r}</span><span class="s2"> in the object type reference "</span>
+                           <span class="sa">f</span><span class="s2">"(names must match exactly, e.g. 'QMAV')."</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"unit_depends_on_model"</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"unit"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[unit] </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">property</span><span class="si">}</span><span class="s2">: no unit known (not in SIR 3S's data point catalog)."</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"unit"</span><span class="p">]</span>
+
+        <span class="n">placeholder</span> <span class="o">=</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"unit_placeholder"</span><span class="p">]</span>
+        <span class="n">tks</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">GetTksofElementType</span><span class="p">(</span><span class="n">ElementType</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">GeneralSection</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">tks</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[unit] </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">property</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">placeholder</span><span class="si">}</span><span class="s2">) follows the model's input units, but no "</span>
+                           <span class="sa">f</span><span class="s2">"GeneralSection was found - is a model open?"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">codes</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">setting</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"Idqm"</span><span class="p">,</span> <span class="s2">"Idph"</span><span class="p">):</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">GetValue</span><span class="p">(</span><span class="n">tk</span><span class="p">,</span> <span class="n">setting</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">tk</span> <span class="ow">in</span> <span class="n">tks</span><span class="p">]</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">codes</span><span class="p">[</span><span class="n">setting</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+                <span class="n">codes</span><span class="p">[</span><span class="n">setting</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">values</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[unit] The model has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tks</span><span class="p">)</span><span class="si">}</span><span class="s2"> GeneralSection elements with different </span><span class="si">{</span><span class="n">setting</span><span class="si">}</span><span class="s2"> "</span>
+                               <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">values</span><span class="si">}</span><span class="s2">); using the first one's."</span><span class="p">)</span>
+        <span class="n">unit</span> <span class="o">=</span> <span class="n">_resolve_unit_placeholder</span><span class="p">(</span><span class="n">placeholder</span><span class="p">,</span> <span class="n">codes</span><span class="p">[</span><span class="s2">"Idqm"</span><span class="p">],</span> <span class="n">codes</span><span class="p">[</span><span class="s2">"Idph"</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">unit</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[unit] </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">property</span><span class="si">}</span><span class="s2">: unit </span><span class="si">{</span><span class="n">placeholder</span><span class="si">}</span><span class="s2"> unknown for this model (Idqm=</span><span class="si">{</span><span class="n">codes</span><span class="p">[</span><span class="s1">'Idqm'</span><span class="p">]</span><span class="si">}</span><span class="s2">, "</span>
+                           <span class="sa">f</span><span class="s2">"Idph=</span><span class="si">{</span><span class="n">codes</span><span class="p">[</span><span class="s1">'Idph'</span><span class="p">]</span><span class="si">}</span><span class="s2">) - see get_result_file_properties() after a calculation."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">unit</span></div>
 
 
 <div class="viewcode-block" id="SIR3S_Model_Dataframes.merge_model_data_and_results">

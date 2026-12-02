@@ -661,7 +661,10 @@ Data types: float32 for numeric values (the precision SIR 3S stores results in),
 <dd class="field-even"><p></p></dd>
 </dl>
 <p>Generates a DataFrame containing time-dependent result vectors for all selected devices and timestamps.
-Supports both timestamp strings and index-based selection. Produces a MultiIndex-column DataFrame grouped by device, name, end-nodes, and property.</p>
+Supports both timestamp strings and index-based selection. Produces a MultiIndex-column DataFrame grouped by device, name, end-nodes, and property.
+Units and availability: which result properties the result file holds, and in which physical units the
+calculation stored them, is listed by get_result_file_properties() (the units can deviate from the standard
+units in the object type reference, get_object_type_reference()).</p>
 </dd></dl>
 
 <dl class="py method">
@@ -798,7 +801,15 @@ The reference’s notice is logged on every call.</p>
 (1 bypass elements, 2 connecting elements, 4 heat exchangers, 0 for types without end nodes,
 None where unknown) - the same in every network type</p></li>
 <li><p>properties: property name -&gt; value type (e.g. {“DN”: “String”, …})</p></li>
-<li><p>result_properties: result property name -&gt; {“description”, “unit”} (German, None where unknown)</p></li>
+<li><p>result_properties: result property name -&gt; {“description” (German title), “description_en”,
+“long_description”, “long_description_en”, “unit”, “unit_depends_on_model”, “unit_placeholder”}
+from SIR 3S’s data point catalog (None where unknown). The German texts take precedence - the
+English ones are translations, those corrected by hand marked “(unsure translation)”. unit: SIR
+3S’s standard unit; unit_depends_on_model: True if it follows the model’s input units
+(GeneralSection properties Idqm/Idph) - then unit is only an example (e.g. “[m3/h|t/h]” for flow)
+and unit_placeholder the catalog’s placeholder (e.g. “[IDPH,4]”). The unit in an open model:
+get_result_property_unit(); the units a calculation actually used, and which result properties its
+result file holds: get_result_file_properties()</p></li>
 </ul>
 <p>Empty dict if the element type isn’t in the reference.</p>
 </p>
@@ -848,6 +859,54 @@ file of that factor.</p></li>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_result_property_unit">
+<span class="sig-name descname"><span class="pre">get_result_property_unit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">element_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Enum</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">property</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/sir3stoolkit/mantle/dataframes.html#SIR3S_Model_Dataframes.get_result_property_unit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_result_property_unit" title="Link to this definition"></a></dt>
+<dd><p>The unit of a result property in the open model, without calculating it - e.g. “[t/h]” for
+(self.ObjectTypes.Pipe, “QMAV”) in a model with flow in t/h.</p>
+<p>Most result properties have a fixed unit (e.g. “DTTR”: “[h]”, “PVEC”: “[bar,a]”), taken from the object type
+reference (get_object_type_reference()) - for these no model needs to be open. Flow and pressure results
+follow the model’s input units instead (unit_depends_on_model in the reference): their unit is looked up from
+the flow and pressure codes of the open model (GeneralSection properties Idqm and Idph, of its first
+GeneralSection element) in a table measured with SIR 3S 90-15 (SIR 3S documents the codes only in its
+dialog).</p>
+<p>Once the model is calculated, verify the units against the result file with get_result_file_properties(),
+see the description below.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>element_type</strong> (<em>Enum</em>) – Element type, e.g. self.ObjectTypes.Pipe.</p></li>
+<li><p><strong>property</strong> (<em>str</em>) – Result property name, exactly as in the reference (e.g. “QMAV”).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The unit as SIR 3S writes it, e.g. “[t/h]”, “[bar,a]”; “[]” for results without a unit; for a few
+results the alternatives SIR 3S gives itself, e.g. “[N|kN|MN]” (also in the result file). None if
+unknown - the element type or result property isn’t in the reference or has no unit there, the
+model’s code isn’t in the measured table, or the unit is SIR 3S’s “alternative unit” “[IDQM,5]”; the
+reason is logged as a warning.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[str]</p>
+</dd>
+<dt class="field-even">Description<span class="colon">:</span></dt>
+<dd class="field-even"><p>Verifying after a calculation: get_result_file_properties() reads the result file (.MX1) of the
+open model’s most recent calculation and lists, per element type and result property, the unit
+SirCalc actually wrote (column “unit”) and whether the file holds the property at all (column
+“stored_for”) - it raises FileNotFoundError if the model hasn’t been calculated yet. Where the two
+differ, the result file is authoritative: e.g. a calculation with unit settings changed afterwards, or
+a result file written by an older SIR 3S version (see below).</p>
+<p>Heat balances (self.ObjectTypes.WBLZ_ThermalBalance, table WBLZ): their power results (“WVB”, “WVERL”,
+“WES”, …) are “[KW|MW]” - each heat balance element has its own unit setting (property Idim), so the unit
+is per element, not per element type. In result files, a channel of a single heat balance element
+carries that element’s unit (Idim 1: “[MW]”), a channel of all elements keeps “[KW|MW]”.</p>
+<p>The units are those of SIR 3S 90-15’s data point catalog - the same since 90-13. Result files written
+against an older catalog can differ: 7 to 8 data points in 90-11/90-12 (e.g. BEVE “PLUFT” “[bar]”
+instead of “[bar,a]”), 46 in 90-10 (e.g. FWVB “DH” “[bar,B]” instead of “[IDPH,16]”).</p>
 </dd>
 </dl>
 </dd></dl>
