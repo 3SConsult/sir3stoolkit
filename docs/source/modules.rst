@@ -13,6 +13,7 @@ Core Functions
 - :func:`sir3stoolkit.core.wrapper.Read_SirGraf_Config_Path`
 - :func:`sir3stoolkit.core.wrapper.Write_SirGraf_Config_Path`
 - :func:`sir3stoolkit.core.wrapper.Get_Toolkit_Dll_File_Version`
+- :func:`sir3stoolkit.core.wrapper.Update_Toolkit_Dll`
 - :func:`sir3stoolkit.core.wrapper.Set_Raise_On_Error`
 - :func:`sir3stoolkit.core.wrapper.create_dotnet_enum`
 

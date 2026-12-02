@@ -126,9 +126,10 @@ Topics, to match against the user's goal - the functions each tutorial uses are 
   on the toolkit object. Before debugging further, check the `Initialize_Toolkit()` log: it warns if the
   DLL's file version differs from the one the installed sir3stoolkit ships with
   (`wrapper.Get_Toolkit_Dll_File_Version()` returns it; DLLs before sir3stoolkit 90.15.26 report
-  `1.0.0.0`). The fix is copying `lib/<newest version>/Sir3S_Toolkit.dll` from the installed package
-  into the SirGraf directory - tell the user rather than doing it unasked (it modifies their SIR 3S
-  installation).
+  `1.0.0.0`). The fix is `wrapper.Update_Toolkit_Dll()` (from 90.15.27; SirGraf closed, in a new Python
+  process before `Initialize_Toolkit()`, as a loaded DLL can't be replaced) or copying
+  `lib/<newest version>/Sir3S_Toolkit.dll` from the installed package into the SirGraf directory - tell the
+  user rather than doing it unasked (it modifies their SIR 3S installation).
 - **`SaveChanges()` commits immediately and permanently**, independent of whether you later call
   `CloseModel(saveChangesBeforeClosing=False)`. Don't call it on exploratory/throwaway edits.
 - `AddNewPipe`'s `dn` parameter is a **string** (e.g. `'100'`); `AddNewConnectingElement`'s `dn`

@@ -43,7 +43,8 @@ number/scope or the operation it teaches changes.
 - **[000](https://raw.githubusercontent.com/3SConsult/sir3stoolkit/main/docs/source/tutorials/SIR3S_Model/Tutorial000_Assets/ToolkitTutorial000.ipynb)** ([docs page](https://github.com/3SConsult/sir3stoolkit/blob/main/docs/source/examples.rst#L31-L38)) How to import and initialize the toolkit against a SirGraf installation, including persisting
   the install path so you don't have to pass it every time, and checking the file version of the
   Sir3S_Toolkit.dll in it. — `Initialize_Toolkit`, `Get_Toolkit_Dll_File_Version`,
-  `Write_SirGraf_Config_Path`, `Read_SirGraf_Config_Path`, `SIR3S_Model()`, `SIR3S_View()`.
+  `Write_SirGraf_Config_Path`, `Read_SirGraf_Config_Path`, `Update_Toolkit_Dll` (described only - it changes the SIR 3S
+  installation), `SIR3S_Model()`, `SIR3S_View()`.
 - **[001](https://raw.githubusercontent.com/3SConsult/sir3stoolkit/main/docs/source/tutorials/SIR3S_Model/Tutorial001_Assets/ToolkitTutorial001.ipynb)** ([docs page](https://github.com/3SConsult/sir3stoolkit/blob/main/docs/source/examples.rst#L40-L47)) How to create a brand-new SIR 3S model or open an existing one. — `AllowSirMessageBox`,
   `NewModel`, `GetNetworkType`, `CloseModel`, `OpenModel`, `OpenModelXml`.
 - **[002](https://raw.githubusercontent.com/3SConsult/sir3stoolkit/main/docs/source/tutorials/SIR3S_Model/Tutorial002_Assets/ToolkitTutorial002.ipynb)** ([docs page](https://github.com/3SConsult/sir3stoolkit/blob/main/docs/source/examples.rst#L49-L56)) How to read and change any element's data by its tk (topological key) - properties, geometry,

@@ -27,6 +27,9 @@ directly instead of inferred: `wrapper.Get_Toolkit_Dll_File_Version()` returns t
 DLL in the SirGraf directory (or of any DLL path passed); `Initialize_Toolkit()` logs it and warns if it
 differs from the DLL shipped with the installed sir3stoolkit version (`lib/<version>/` in the package).
 If that warning appears, the DLL needs replacing (or sir3stoolkit upgrading) before trusting results.
+From 90.15.27 on, the user replaces it with `wrapper.Update_Toolkit_Dll()` - SirGraf closed, in a new Python
+process before `Initialize_Toolkit()` (a loaded DLL can't be replaced); it may need administrator rights.
+It changes their SIR 3S installation: tell the user to run it, don't run it unasked.
 A new mantle dependency being required isn't reliably flagged in the changelog text - instead of
 parsing prose for it, just try the actual import; a missing one raises a clear, actionable combined
 `ImportError` naming what to `pip install` (see the dependency gotcha in `AGENTS.md`).

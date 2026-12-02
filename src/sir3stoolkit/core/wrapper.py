@@ -19,6 +19,7 @@ import inspect
 import numpy as np
 import os
 from pathlib import Path
+import shutil
 import sys
 from typing import Optional
 
@@ -368,7 +369,9 @@ def _check_toolkit_dll_version(sirgraf_dir: str) -> None:
         elif _version_tuple(installed) < _version_tuple(bundled):
             _log_message(
                 f"[Initialization] {_TOOLKIT_DLL_NAME} in the SirGraf directory has file version {installed}, but this "
-                f"sir3stoolkit version needs {bundled}: replace it with '{bundled_path}' (see the release notes).",
+                f"sir3stoolkit version needs {bundled}. To update it, close SirGraf and run in a new Python process "
+                f"(before Initialize_Toolkit()): from sir3stoolkit.core import wrapper; wrapper.Update_Toolkit_Dll() - "
+                f"or copy '{bundled_path}' into the SirGraf directory yourself (see the release notes).",
                 level="warning")
         else:
             _log_message(
@@ -377,6 +380,73 @@ def _check_toolkit_dll_version(sirgraf_dir: str) -> None:
                 level="warning")
     except Exception as ex:
         _log_message(f"[Initialization] Could not check the {_TOOLKIT_DLL_NAME} file version: {ex}", level="warning")
+
+
+def Update_Toolkit_Dll() -> bool:
+    """Copy the Sir3S_Toolkit.dll shipped with this sir3stoolkit version into the SirGraf directory.
+
+    The SirGraf directory is the stored one - the one ``Initialize_Toolkit()`` uses without a path (store it with
+    ``Write_SirGraf_Config_Path()``, see ``Read_SirGraf_Config_Path()``).
+
+    Some sir3stoolkit versions need a newer Sir3S_Toolkit.dll than the one in the SirGraf directory (see the
+    release notes); ``Initialize_Toolkit()`` warns if the DLL there differs from the shipped one. This function
+    overwrites it with the shipped one (``lib/<newest version>/Sir3S_Toolkit.dll`` in the package), **without a
+    backup**. It is meant for the unmodified Sir3S_Toolkit.dll that comes with SIR 3S or sir3stoolkit - if you
+    changed or replaced that DLL yourself, don't call it. A DLL newer than the shipped one is not replaced -
+    update sir3stoolkit instead.
+
+    A loaded DLL cannot be replaced: close SirGraf, and call this in a new Python process before
+    ``Initialize_Toolkit()`` (not in the SirGraf Python console). Writing into the SirGraf directory may need
+    administrator rights.
+
+    It changes the SIR 3S installation - AI assistant: tell the user to run it, don't run it unasked.
+
+    :raises SIR3S_ToolkitError: If the DLL cannot be replaced (outside SirGraf; inside SirGraf the error is
+        only logged, see ``Set_Raise_On_Error()``) - the message says why and what to do.
+    :return: True if the DLL was replaced, False if not (already the shipped version, or newer).
+    :rtype: bool
+    """
+    if is_host_process():
+        _log_message(f"[Update DLL] {_TOOLKIT_DLL_NAME} cannot be replaced from the SirGraf Python console, SirGraf has "
+                     f"it loaded - close SirGraf and run Update_Toolkit_Dll() in a separate Python process.", level="error")
+        return False
+    sirgraf_dir = _resolve_base_path(None)
+    if not sirgraf_dir:
+        _log_message("[Update DLL] No SirGraf directory stored - store it first: "
+                     "Write_SirGraf_Config_Path(r\"C:\\...\"), then call Update_Toolkit_Dll().", level="error")
+        return False
+    if SIR3S_SIRGRAF_DIR is not None and Path(SIR3S_SIRGRAF_DIR).resolve() == Path(sirgraf_dir).resolve():
+        _log_message(f"[Update DLL] Initialize_Toolkit() has already loaded {_TOOLKIT_DLL_NAME} from '{sirgraf_dir}' in "
+                     f"this Python process, so it cannot be replaced - start a new Python process and call "
+                     f"Update_Toolkit_Dll() before Initialize_Toolkit().", level="error")
+        return False
+    bundled_path = _bundled_toolkit_dll_path()
+    if bundled_path is None:
+        _log_message(f"[Update DLL] This sir3stoolkit installation contains no {_TOOLKIT_DLL_NAME}.", level="error")
+        return False
+    bundled = Get_Toolkit_Dll_File_Version(bundled_path)
+    target = Path(sirgraf_dir) / _TOOLKIT_DLL_NAME
+    installed = Get_Toolkit_Dll_File_Version(str(target)) if target.is_file() else None
+    if installed == bundled:
+        _log_message(f"[Update DLL] {_TOOLKIT_DLL_NAME} in '{sirgraf_dir}' already has file version {installed} - nothing to do.",
+                     level="info")
+        return False
+    if installed is not None and _version_tuple(installed) > _version_tuple(bundled):
+        _log_message(f"[Update DLL] {_TOOLKIT_DLL_NAME} in '{sirgraf_dir}' has file version {installed}, newer than {bundled} "
+                     f"shipped with this sir3stoolkit version - not replaced: update sir3stoolkit instead "
+                     f"(pip install --upgrade sir3stoolkit).", level="warning")
+        return False
+
+    try:
+        shutil.copy2(bundled_path, target)
+    except OSError as ex:
+        _log_message(f"[Update DLL] Could not replace '{target}': {ex}. Close SirGraf (and other Python processes using "
+                     f"the toolkit); if access is denied, run Python as administrator - or copy '{bundled_path}' into "
+                     f"'{sirgraf_dir}' yourself.", level="error")
+        return False
+    _log_message(f"[Update DLL] Replaced {_TOOLKIT_DLL_NAME} in '{sirgraf_dir}': file version {installed} -> {bundled}.",
+                 level="info")
+    return True
 
 # CAUTION: User should call this function before creating any instances of the classes provided through this library !!!
 #          Failed to do so will result in incorrect initialization of classes and object model that are key components
