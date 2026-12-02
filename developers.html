@@ -80,7 +80,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#running-test-suites">Running Test Suites</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#generating-the-documentation">Generating the Documentation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#release-a-new-version-to-pypi">Release a New Version to PyPI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#release-a-new-version">Release a New Version</a></li>
 </ul>
 </li>
 </ul>
@@ -107,6 +107,16 @@
   <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+  <div class="admonition note">
+    <p class="admonition-title">Released version 90.15.27</p>
+    <p>
+      This documentation matches sir3stoolkit 90.15.27, the current release on PyPI
+      (<code>pip install sir3stoolkit</code>). For the development state of the <code>main</code> branch,
+      which may contain unreleased changes, see
+      <a href="https://3sconsult.github.io/sir3stoolkit/dev/">https://3sconsult.github.io/sir3stoolkit/dev/</a>.
+    </p>
+  </div>
+  
            <div itemprop="articleBody">
              
   <section id="for-developers">
@@ -120,10 +130,10 @@
 </ul>
 <section id="editable-install-local-configuration">
 <h2>Editable Install Local Configuration<a class="headerlink" href="#editable-install-local-configuration" title="Link to this heading"></a></h2>
-<p>When working with an editable install (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code>), avoid editing the shared file <code class="docutils literal notranslate"><span class="pre">src/sir3stoolkit/config.txt</span></code> for your local SirGraf path. Instead, use the local override file <code class="docutils literal notranslate"><span class="pre">src/sir3stoolkit/config.local.txt</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Write_SirGraf_Config_Path()</span></code> stores the SirGraf path in a per-user file outside the package, <code class="docutils literal notranslate"><span class="pre">%LOCALAPPDATA%\sir3stoolkit\config.txt</span></code> (see <code class="docutils literal notranslate"><span class="pre">sir3stoolkit._sirgraf_config</span></code>) - it is the same for every environment of your Windows user. To use another path in an editable install (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code>), e.g. for a SirGraf version you test against, use the local override file <code class="docutils literal notranslate"><span class="pre">src/sir3stoolkit/config.local.txt</span></code>.</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">config.local.txt</span></code> is read before <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> by <code class="docutils literal notranslate"><span class="pre">Initialize_Toolkit()</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">config.local.txt</span></code> is ignored by Git (see <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>), so each developer can keep an individual local path without creating merge conflicts.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">config.local.txt</span></code> is read before the per-user file and the shipped <code class="docutils literal notranslate"><span class="pre">src/sir3stoolkit/config.txt</span></code> (the default for users, keep it unchanged) by <code class="docutils literal notranslate"><span class="pre">Initialize_Toolkit()</span></code>, and <code class="docutils literal notranslate"><span class="pre">Write_SirGraf_Config_Path()</span></code> writes to it if it exists.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">config.local.txt</span></code> is ignored by Git (see <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>) and not packed into the package, so each developer can keep an individual local path without creating merge conflicts.</p></li>
 </ul>
 <p>Create <code class="docutils literal notranslate"><span class="pre">src/sir3stoolkit/config.local.txt</span></code> with one line containing your local SirGraf directory, for example:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>C:/3S/SIR 3S/SirGraf-90-15-00-24_Quebec-Upd2
@@ -291,13 +301,30 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><cite>.github/workflows/publish-testpypi.yml</cite></p></td>
-<td><p>Push to <cite>main</cite> with changes in:&lt;br&gt;• <cite>pyproject.toml`&lt;br&gt;• `setup.py`&lt;br&gt;• `requirements.txt`&lt;br&gt;• `src/**`&lt;br&gt;• the workflow file itself&lt;br&gt;Or push of a tag starting with `v</cite></p></td>
-<td><p>Builds the Python package using <cite>pyproject.toml</cite>, installs dev dependencies, and publishes to <strong>TestPyPI</strong> and <strong>PyPI</strong> using <cite>twine</cite>.</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.github/workflows/docs-dev.yml</span></code></p></td>
+<td><p>Push to <code class="docutils literal notranslate"><span class="pre">main</span></code></p></td>
+<td><p>Builds the Sphinx documentation (including API docs via <code class="docutils literal notranslate"><span class="pre">sphinx-apidoc</span></code>) of the current development state and deploys it to the
+<code class="docutils literal notranslate"><span class="pre">dev/</span></code> folder of the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch: <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/">https://3sconsult.github.io/sir3stoolkit/dev/</a> (with a “Development version” banner).</p></td>
 </tr>
-<tr class="row-odd"><td><p><cite>.github/workflows/deploy-docs.yml</cite> <em>(assumed name)</em></p></td>
-<td><p>Push to <cite>main</cite></p></td>
-<td><p>Builds Sphinx documentation (including API docs via <cite>sphinx-apidoc</cite>) and deploys it to the <cite>gh-pages</cite> branch using <cite>peaceiris/actions-gh-pages</cite>.</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.github/workflows/release.yml</span></code></p></td>
+<td><p>Push of a tag <code class="docutils literal notranslate"><span class="pre">v&lt;version&gt;</span></code>, or a manual run with <code class="docutils literal notranslate"><span class="pre">main</span></code> or an existing tag</p></td>
+<td><p>Checks that the tag matches the version in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> and that its commit is on <code class="docutils literal notranslate"><span class="pre">main</span></code>, builds the package and publishes it to
+<strong>TestPyPI</strong> and <strong>PyPI</strong> using <code class="docutils literal notranslate"><span class="pre">twine</span></code>, then builds the documentation from the tag and deploys it to the root of the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code>
+branch: <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/">https://3sconsult.github.io/sir3stoolkit/</a> (with a “Released version” banner; <code class="docutils literal notranslate"><span class="pre">dev/</span></code> is kept), and attaches the tutorial
+archives (<code class="docutils literal notranslate"><span class="pre">docs/source/tutorials/prepare_tutorials.py</span></code>) to the GitHub release <code class="docutils literal notranslate"><span class="pre">v&lt;version&gt;</span></code>, from where
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">sir3stoolkit</span> <span class="pre">tutorials</span></code> downloads them. A manual run only deploys the documentation, it does not publish - see
+<a class="reference internal" href="#release-label"><span class="std std-ref">Release a New Version</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.github/workflows/test-release.yml</span></code></p></td>
+<td><p>Manual run</p></td>
+<td><p>Test release before the real one: builds the package as <code class="docutils literal notranslate"><span class="pre">&lt;version&gt;.dev&lt;run</span> <span class="pre">number&gt;</span></code> (e.g. 90.15.27.dev3), publishes it to
+<strong>TestPyPI</strong> only and, optionally, attaches the tutorial archives to a GitHub pre-release <code class="docutils literal notranslate"><span class="pre">v&lt;version&gt;.dev&lt;run</span> <span class="pre">number&gt;</span></code> - see
+<a class="reference internal" href="#release-label"><span class="std std-ref">Release a New Version</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.github/workflows/test-sync-agents-md.yml</span></code></p></td>
+<td><p>Pull request changing <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code>, <code class="docutils literal notranslate"><span class="pre">ai/</span></code>, a tutorial notebook or the <code class="docutils literal notranslate"><span class="pre">sync-agents-md</span></code> action, or a manual run</p></td>
+<td><p>Tests that the <code class="docutils literal notranslate"><span class="pre">sync-agents-md</span></code> action copies the guide for AI assistants (repository-root <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> and <code class="docutils literal notranslate"><span class="pre">ai/</span></code>) into the
+package, exports the tutorials’ cell sources and, with a version, points the links at the release tag.</p></td>
 </tr>
 </tbody>
 </table>
@@ -411,7 +438,7 @@ By default, they are skipped to keep regular test runs fast and stable.</p>
 </ol>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Our GitHub Workflow sphinx.yaml automatically builds and deploys the documentation. If you do not need to view a local build of your changes, you can jump to step 4.</p>
+<p>Our GitHub Workflow docs-dev.yml automatically builds and deploys the development documentation on every push to <code class="docutils literal notranslate"><span class="pre">main</span></code>. If you do not need to view a local build of your changes, you can jump to step 4.</p>
 </div>
 <ol class="arabic" start="2">
 <li><p><strong>Navigate to the sir3stoolkit directory:</strong> Use the <code class="docutils literal notranslate"><span class="pre">cd</span></code> command.</p>
@@ -429,18 +456,44 @@ By default, they are skipped to keep regular test runs fast and stable.</p>
 </li>
 <li><p><strong>Commit the changes.</strong> Commit all files from sir3stoolkit to GitHub (<a class="reference internal" href="#commit-changes-label"><span class="std std-ref">Commit Your Changes to the GitHub Repository</span></a>).</p></li>
 </ol>
-<p>The new documentation can be found at <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/index.html">https://3sconsult.github.io/sir3stoolkit/index.html</a></p>
+<p>The new documentation can be found at <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/index.html">https://3sconsult.github.io/sir3stoolkit/dev/index.html</a>. The release documentation at <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/index.html">https://3sconsult.github.io/sir3stoolkit/index.html</a> is only updated by a release (<a class="reference internal" href="#release-label"><span class="std std-ref">Release a New Version</span></a>).</p>
 </section>
-<section id="release-a-new-version-to-pypi">
-<h2>Release a New Version to PyPI<a class="headerlink" href="#release-a-new-version-to-pypi" title="Link to this heading"></a></h2>
+<section id="release-a-new-version">
+<span id="release-label"></span><h2>Release a New Version<a class="headerlink" href="#release-a-new-version" title="Link to this heading"></a></h2>
+<p>There are two versions of the documentation:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/">https://3sconsult.github.io/sir3stoolkit/</a> - the <strong>release documentation</strong>, matching the current version on PyPI. Only changed by a release
+(or a documentation hotfix, see step 12).</p></li>
+<li><p><a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/">https://3sconsult.github.io/sir3stoolkit/dev/</a> - the <strong>development documentation</strong>, updated on every push to <code class="docutils literal notranslate"><span class="pre">main</span></code>.</p></li>
+</ul>
+<p>A new version is released to PyPI and gets its release documentation by tagging a commit on <code class="docutils literal notranslate"><span class="pre">main</span></code> with its version (steps 8-11):</p>
 <ol class="arabic simple">
 <li><p><strong>Run tests:</strong> Before releasing a new version, ensure that all tests pass. Run the test suite using <code class="docutils literal notranslate"><span class="pre">pytest</span></code> as described in <a class="reference internal" href="#running-tests-label"><span class="std std-ref">Running Test Suites</span></a>.</p></li>
 <li><p><strong>Determine new version number:</strong> The Toolkit version numbers are formatted as 90.XX.YY with XX being the SIR 3S version number (15 for Quebec), which rarely changes, and YY being the Toolkit version number. The Toolkit version number YY is incremented with every new release of the Toolkit. For example, if the current version is 90.15.23, the next version would be 90.15.24.</p></li>
 <li><p><strong>Add Changed dll:</strong> If changes were made to the <cite>Sir3S_Toolkit.dll</cite>, add a new folder named the new version number in <cite>sir3stoolkit/src/sir3stoolkit/lib</cite> and insert the new dll.</p></li>
 <li><p><strong>Document Changes:</strong> In <cite>sir3stoolkit/docs/source/releases.rst</cite> add a new row to the release table with the new version number, corresponding SIR 3S version number, release date, and whether the <cite>Sir3S_Toolkit.dll</cite> was changed. Also below under the corresponding SIR 3S version number insert a new section and describe the changes made in detail.</p></li>
-<li><p><strong>Update AGENTS.md if a structural change happened:</strong> If this release adds/renames/removes a public function, adds a new tutorial, or changes the core/mantle module layout, update <cite>sir3stoolkit/AGENTS.md</cite> at the repo root to match (e.g. its Tutorial index entries, the function lists there, the Architecture section). Not needed for a release with no such changes (bug fixes, internal-only changes, etc.).</p></li>
+<li><p><strong>Update the guide for AI assistants if a structural change happened:</strong> If this release adds/renames/removes a public function, adds a new tutorial, or changes the core/mantle module layout, update the guide at the repo root to match: <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> (core: e.g. the Architecture section, the tutorial topics, gotchas) and <code class="docutils literal notranslate"><span class="pre">ai/tutorials.md</span></code> (the full tutorial index: entries, function lists). Not needed for a release with no such changes (bug fixes, internal-only changes, etc.). Only edit the repo-root files - the release build copies them into the package (<code class="docutils literal notranslate"><span class="pre">.github/actions/sync-agents-md</span></code>).</p></li>
 <li><p><strong>Update Version Number:</strong> In <cite>sir3stoolkit/pyproject.toml</cite> update the version number</p></li>
-<li><p><strong>Commit to GitHub</strong>: With the version number in <cite>sir3stoolkit/pyproject.toml</cite> changed, the commit will trigger an automatic workflow, that will release the new version to PyPI. For convenience use the version number as commit message.</p></li>
+<li><p><strong>Prepare the tutorials (if tutorials, their models or Network 3 changed):</strong> The release workflow packs the tutorials as committed - with their saved outputs - and cannot run SIR 3S itself. So locally (needs SIR 3S):</p>
+<ul class="simple">
+<li><p>If <code class="docutils literal notranslate"><span class="pre">docs/source/networks/Network3.py</span></code> changed, rebuild Network 3: <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">docs/source/tutorials/prepare_tutorials.py</span> <span class="pre">--rebuild</span></code> (new tks; the tutorials look elements up by their ID references).</p></li>
+<li><p>Execute the changed tutorial notebooks so their outputs are current, then restore the committed models (<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">--</span> <span class="pre">&lt;file&gt;</span></code>) - running a tutorial changes its model file.</p></li>
+<li><p>A tutorial that opens a new file must list it in <code class="docutils literal notranslate"><span class="pre">FILES</span></code> in <code class="docutils literal notranslate"><span class="pre">prepare_tutorials.py</span></code> and as exception in <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> (models are git-ignored otherwise; <code class="docutils literal notranslate"><span class="pre">test/unit/test_prepare_tutorials.py</span></code> checks both). Never commit other files from the tutorial folders - they may hold confidential models.</p></li>
+</ul>
+</li>
+<li><p><strong>Commit to GitHub</strong>: Commit and push to <code class="docutils literal notranslate"><span class="pre">main</span></code>. For convenience use the version number as commit message. This alone does not release anything - it only updates the development documentation.</p></li>
+<li><p><strong>Test release (optional):</strong> GitHub Actions tab -&gt; <em>Test release</em> -&gt; <em>Run workflow</em>. It publishes <code class="docutils literal notranslate"><span class="pre">&lt;version&gt;.dev&lt;run</span> <span class="pre">number&gt;</span></code> to TestPyPI only and attaches the tutorials to a GitHub pre-release. Install it in a fresh virtual environment, e.g. <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--index-url</span> <span class="pre">https://test.pypi.org/simple/</span> <span class="pre">--extra-index-url</span> <span class="pre">https://pypi.org/simple/</span> <span class="pre">sir3stoolkit==90.15.27.dev3</span></code>, and test it (e.g. <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">sir3stoolkit</span> <span class="pre">tutorials</span></code>). Afterwards delete the pre-release: <code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">release</span> <span class="pre">delete</span> <span class="pre">v90.15.27.dev3</span> <span class="pre">--cleanup-tag</span></code>.</p></li>
+<li><p><strong>Tag the release commit:</strong> Tag that commit with <code class="docutils literal notranslate"><span class="pre">v</span></code> + the version number and push the tag. A tag is only a label on an existing commit - it is not committed, and pushing it pushes no commits:</p></li>
+</ol>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>tag<span class="w"> </span>v90.15.27
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>v90.15.27
+</pre></div>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="11">
+<li><p><strong>Automatic release:</strong> The pushed tag triggers the <code class="docutils literal notranslate"><span class="pre">release.yml</span></code> workflow (GitHub Actions tab). It checks that the tag matches the version in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> and that its commit is on <code class="docutils literal notranslate"><span class="pre">main</span></code>, publishes the new version to TestPyPI and PyPI and, only if that worked, deploys the release documentation and attaches the tutorial archives to the GitHub release <code class="docutils literal notranslate"><span class="pre">v&lt;version&gt;</span></code>. If a check fails, nothing is published.</p></li>
+<li><p><strong>Documentation hotfixes after the release (optional):</strong> Fix the documentation on <code class="docutils literal notranslate"><span class="pre">main</span></code> and push - the fix first appears in the development documentation. To take it over into the release documentation, start the release workflow manually: GitHub Actions tab -&gt; <em>Release</em> -&gt; <em>Run workflow</em> with <code class="docutils literal notranslate"><span class="pre">ref</span></code> = <code class="docutils literal notranslate"><span class="pre">main</span></code>. This only deploys the documentation, nothing is published to PyPI. It is refused if <code class="docutils literal notranslate"><span class="pre">src/</span></code> or <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> changed since the release tag, since the release documentation would then describe unreleased code - make a new release instead.</p></li>
 </ol>
 </section>
 </section>
@@ -448,6 +501,7 @@ By default, they are skipped to keep regular test runs fast and stable.</p>
 
            </div>
           </div>
+
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="releases.html" class="btn btn-neutral float-left" title="Releases" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
     </div>

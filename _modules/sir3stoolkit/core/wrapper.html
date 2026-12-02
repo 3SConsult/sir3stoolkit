@@ -81,6 +81,16 @@
   <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+  <div class="admonition note">
+    <p class="admonition-title">Released version 90.15.27</p>
+    <p>
+      This documentation matches sir3stoolkit 90.15.27, the current release on PyPI
+      (<code>pip install sir3stoolkit</code>). For the development state of the <code>main</code> branch,
+      which may contain unreleased changes, see
+      <a href="https://3sconsult.github.io/sir3stoolkit/dev/">https://3sconsult.github.io/sir3stoolkit/dev/</a>.
+    </p>
+  </div>
+  
            <div itemprop="articleBody">
              
   <h1>Source code for sir3stoolkit.core.wrapper</h1><div class="highlight"><pre>
@@ -89,8 +99,9 @@
 <span class="sd">"""</span>
 <span class="sd">Created on Fri Nov 22 14:46:49 2024</span>
 
-<span class="sd">AI assistant: see sir3stoolkit/__init__.py for orientation (architecture, API/property reference,</span>
-<span class="sd">known gotchas) before writing code against this module.</span>
+<span class="sd">AI assistant: before writing code against this module, read the guide for AI assistants - AGENTS.md</span>
+<span class="sd">next to the installed sir3stoolkit/__init__.py (Initialize_Toolkit() logs its path for AI assistants).</span>
+<span class="sd">Without the installed package: https://raw.githubusercontent.com/3SConsult/sir3stoolkit/main/AGENTS.md</span>
 
 <span class="sd">@author: Nischal Giriyan</span>
 <span class="sd">"""</span>
@@ -104,6 +115,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
 
@@ -114,6 +126,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">System.Diagnostics</span><span class="w"> </span><span class="kn">import</span> <span class="n">FileVersionInfo</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">System.Reflection</span><span class="w"> </span><span class="kn">import</span> <span class="n">Assembly</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">sir3stoolkit</span><span class="w"> </span><span class="kn">import</span> <span class="n">_ai_guide</span><span class="p">,</span> <span class="n">_sirgraf_config</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sir3stoolkit.logging_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">emit_message</span><span class="p">,</span> <span class="n">get_logger</span><span class="p">,</span> <span class="n">get_process_executable_path</span><span class="p">,</span> <span class="n">is_host_process</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
@@ -275,17 +288,20 @@
 <span class="c1"># Init</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_read_base_path_from_config</span><span class="p">(</span><span class="n">config_file</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="k">with</span> <span class="n">config_file</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-            <span class="k">for</span> <span class="n">raw_line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
-                <span class="n">line</span> <span class="o">=</span> <span class="n">raw_line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-                <span class="k">if</span> <span class="n">line</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"#"</span><span class="p">):</span>
-                    <span class="k">return</span> <span class="n">line</span>
-    <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span>
-        <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Initialization] Failed to read config file '</span><span class="si">{</span><span class="n">config_file</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">ex</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"warning"</span><span class="p">)</span>
+    <span class="n">resolved</span> <span class="o">=</span> <span class="n">_sirgraf_config</span><span class="o">.</span><span class="n">read_path_from_file</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">resolved</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Initialization] Config file '</span><span class="si">{</span><span class="n">config_file</span><span class="si">}</span><span class="s2">' does not contain a usable path."</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"warning"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">resolved</span>
 
-    <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Initialization] Config file '</span><span class="si">{</span><span class="n">config_file</span><span class="si">}</span><span class="s2">' does not contain a usable path."</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"warning"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="kc">None</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_missing_sirgraf_path_message</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="s2">"No SirGraf directory given and none stored. Pass it, e.g. "</span>
+        <span class="s2">"wrapper.Initialize_Toolkit(r</span><span class="se">\"</span><span class="s2">C:</span><span class="se">\\</span><span class="s2">3S</span><span class="se">\\</span><span class="s2">SIR 3S</span><span class="se">\\</span><span class="s2">SirGraf-90-15-00-24_Quebec-Upd2</span><span class="se">\"</span><span class="s2">), or store it once with "</span>
+        <span class="sa">f</span><span class="s2">"wrapper.Write_SirGraf_Config_Path(r</span><span class="se">\"</span><span class="s2">...</span><span class="se">\"</span><span class="s2">) - it is stored in </span><span class="si">{</span><span class="n">_sirgraf_config</span><span class="o">.</span><span class="n">get_user_config_file</span><span class="p">()</span><span class="si">}</span><span class="s2"> and kept "</span>
+        <span class="s2">"when sir3stoolkit is updated. (Up to version 90.15.26 the path was stored inside the package, where every "</span>
+        <span class="s2">"update replaced it - if you stored it with such a version, store it once more.)"</span>
+    <span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_read_base_path_from_host_app</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
@@ -324,52 +340,25 @@
             <span class="p">)</span>
         <span class="k">return</span> <span class="n">resolved_from_host</span>
 
-    <span class="n">package_root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-    <span class="n">config_files</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="n">package_root</span> <span class="o">/</span> <span class="s2">"config.local.txt"</span><span class="p">,</span>
-        <span class="n">package_root</span> <span class="o">/</span> <span class="s2">"config.txt"</span><span class="p">,</span>
-    <span class="p">]</span>
-
-    <span class="k">for</span> <span class="n">config_file</span> <span class="ow">in</span> <span class="n">config_files</span><span class="p">:</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">config_file</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-            <span class="k">continue</span>
-
-        <span class="n">resolved</span> <span class="o">=</span> <span class="n">_read_base_path_from_config</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">resolved</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">Path</span><span class="p">(</span><span class="n">resolved</span><span class="p">)</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
-                <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Initialization] SirGraf path from config does not exist or is not a directory: </span><span class="si">{</span><span class="n">resolved</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-            <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Initialization] Using SirGraf path from config '</span><span class="si">{</span><span class="n">config_file</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">resolved</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"info"</span><span class="p">)</span>
-            <span class="k">return</span> <span class="n">resolved</span>
-
-    <span class="n">_log_message</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">"[Initialization] No config files found at '</span><span class="si">{</span><span class="n">config_files</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">' or '</span><span class="si">{</span><span class="n">config_files</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">'."</span><span class="p">,</span>
-        <span class="n">level</span><span class="o">=</span><span class="s2">"info"</span>
-    <span class="p">)</span>
-    <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">Read_SirGraf_Config_Path</span><span class="p">()</span>
 
 
 <div class="viewcode-block" id="Read_SirGraf_Config_Path">
 <a class="viewcode-back" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.Read_SirGraf_Config_Path">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">Read_SirGraf_Config_Path</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Read the SirGraf directory path configured in the package's config file.</span>
+<span class="w">    </span><span class="sd">"""Read the SirGraf directory path stored with ``Write_SirGraf_Config_Path()``.</span>
 
-<span class="sd">    Reads the first non-empty, non-comment line from ``config.txt`` in the</span>
-<span class="sd">    package root directory (``sir3stoolkit/config.txt``). If</span>
-<span class="sd">    ``config.local.txt`` is also present in that directory (developer</span>
-<span class="sd">    override), it is checked first and takes precedence.</span>
+<span class="sd">    Reads the first non-empty, non-comment line of the first config file that has one (see</span>
+<span class="sd">    ``sir3stoolkit._sirgraf_config``): ``config.local.txt`` in the package folder (developer override),</span>
+<span class="sd">    then the per-user file ``%LOCALAPPDATA%\\sir3stoolkit\\config.txt``, which is kept when sir3stoolkit</span>
+<span class="sd">    is updated, then ``config.txt`` in the package folder (shipped preset to the default SirGraf</span>
+<span class="sd">    installation folder; replaced by every update).</span>
 
-<span class="sd">    :raises FileNotFoundError: If the configured path does not exist or is</span>
-<span class="sd">        not a directory.</span>
-<span class="sd">    :return: The configured SirGraf directory path, or ``None`` if no</span>
-<span class="sd">        config file exists or contains a usable path.</span>
+<span class="sd">    :raises FileNotFoundError: If the stored path does not exist or is not a directory.</span>
+<span class="sd">    :return: The stored SirGraf directory path, or ``None`` if none is stored.</span>
 <span class="sd">    :rtype: Optional[str]</span>
 <span class="sd">    """</span>
-    <span class="n">package_root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-    <span class="n">config_files</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="n">package_root</span> <span class="o">/</span> <span class="s2">"config.local.txt"</span><span class="p">,</span>
-        <span class="n">package_root</span> <span class="o">/</span> <span class="s2">"config.txt"</span><span class="p">,</span>
-    <span class="p">]</span>
-
+    <span class="n">config_files</span> <span class="o">=</span> <span class="n">_sirgraf_config</span><span class="o">.</span><span class="n">get_config_files</span><span class="p">()</span>
     <span class="k">for</span> <span class="n">config_file</span> <span class="ow">in</span> <span class="n">config_files</span><span class="p">:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">config_file</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
             <span class="k">continue</span>
@@ -377,14 +366,16 @@
         <span class="n">resolved</span> <span class="o">=</span> <span class="n">_read_base_path_from_config</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">resolved</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">Path</span><span class="p">(</span><span class="n">resolved</span><span class="p">)</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
-                <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Initialization] SirGraf path from config does not exist or is not a directory: </span><span class="si">{</span><span class="n">resolved</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-            <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Initialization] Using SirGraf path from config '</span><span class="si">{</span><span class="n">config_file</span><span class="si">}</span><span class="s2">': '</span><span class="si">{</span><span class="n">resolved</span><span class="si">}</span><span class="s2">'"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"info"</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"[Initialization] SirGraf path from config '</span><span class="si">{</span><span class="n">config_file</span><span class="si">}</span><span class="s2">' does not exist or is not a directory: "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">resolved</span><span class="si">}</span><span class="s2"> - pass your SirGraf directory to Initialize_Toolkit(), or store it once with "</span>
+                    <span class="sa">f</span><span class="s2">"Write_SirGraf_Config_Path() (stored in </span><span class="si">{</span><span class="n">_sirgraf_config</span><span class="o">.</span><span class="n">get_user_config_file</span><span class="p">()</span><span class="si">}</span><span class="s2">, kept when "</span>
+                    <span class="sa">f</span><span class="s2">"sir3stoolkit is updated)."</span><span class="p">)</span>
+            <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Initialization] Using SirGraf path from config '</span><span class="si">{</span><span class="n">config_file</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">resolved</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"info"</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">resolved</span>
 
-    <span class="n">_log_message</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">"[Initialization] No config files found at '</span><span class="si">{</span><span class="n">config_files</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">' or '</span><span class="si">{</span><span class="n">config_files</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">'."</span><span class="p">,</span>
-        <span class="n">level</span><span class="o">=</span><span class="s2">"info"</span>
-    <span class="p">)</span>
+    <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Initialization] No SirGraf path stored (looked in: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">config_files</span><span class="p">)</span><span class="si">}</span><span class="s2">)."</span><span class="p">,</span>
+                 <span class="n">level</span><span class="o">=</span><span class="s2">"info"</span><span class="p">)</span>
     <span class="k">return</span> <span class="kc">None</span></div>
 
 
@@ -392,19 +383,21 @@
 <div class="viewcode-block" id="Write_SirGraf_Config_Path">
 <a class="viewcode-back" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.Write_SirGraf_Config_Path">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">Write_SirGraf_Config_Path</span><span class="p">(</span><span class="n">basePath</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Write the SirGraf directory path to the package's config file.</span>
+<span class="w">    </span><span class="sd">"""Store the SirGraf directory path, so ``Initialize_Toolkit()`` works without one.</span>
 
-<span class="sd">    The path is validated to exist and then written to ``config.txt`` in</span>
-<span class="sd">    the package root directory (``sir3stoolkit/config.txt``), normalized to</span>
-<span class="sd">    forward slashes (e.g. ``C:/3S/SIR 3S/SirGraf-90-15-00-24_Quebec-Upd2``)</span>
-<span class="sd">    to avoid backslash-related issues seen in the host application. If</span>
-<span class="sd">    ``config.local.txt`` is already present in that directory (developer</span>
-<span class="sd">    override), the path is written there instead.</span>
+<span class="sd">    The path is validated to exist and then written, normalized to forward slashes (e.g.</span>
+<span class="sd">    ``C:/3S/SIR 3S/SirGraf-90-15-00-24_Quebec-Upd2``), to the per-user file</span>
+<span class="sd">    ``%LOCALAPPDATA%\\sir3stoolkit\\config.txt``: it is kept when sir3stoolkit is updated or reinstalled</span>
+<span class="sd">    and applies to every Python environment of the Windows user on this computer. Only if that file cannot</span>
+<span class="sd">    be written, the path is written to ``config.txt`` in the package folder (with a warning: the next update</span>
+<span class="sd">    replaces it). If the developer override ``config.local.txt`` exists in the package folder, the path is</span>
+<span class="sd">    written there instead. (Up to version 90.15.26 it was always written to ``config.txt`` in the package.)</span>
 
 <span class="sd">    :param basePath: Full path to the SirGraf directory to persist.</span>
 <span class="sd">    :type basePath: str</span>
-<span class="sd">    :raises FileNotFoundError: If ``basePath`` does not exist or is not a</span>
-<span class="sd">        directory.</span>
+<span class="sd">    :raises FileNotFoundError: If ``basePath`` does not exist or is not a directory.</span>
+<span class="sd">    :raises SIR3S_ToolkitError: If no config file can be written - pass the path to ``Initialize_Toolkit()``</span>
+<span class="sd">        then (outside SirGraf; inside SirGraf the error is only logged, see ``Set_Raise_On_Error()``).</span>
 <span class="sd">    :return: None</span>
 <span class="sd">    :rtype: None</span>
 <span class="sd">    """</span>
@@ -412,15 +405,19 @@
     <span class="k">if</span> <span class="ow">not</span> <span class="n">Path</span><span class="p">(</span><span class="n">resolved</span><span class="p">)</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
         <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Initialization] Provided SirGraf path does not exist or is not a directory: </span><span class="si">{</span><span class="n">resolved</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    <span class="n">normalized</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">resolved</span><span class="p">)</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()</span>
-
-    <span class="n">package_root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-    <span class="n">config_local_file</span> <span class="o">=</span> <span class="n">package_root</span> <span class="o">/</span> <span class="s2">"config.local.txt"</span>
-    <span class="n">config_file</span> <span class="o">=</span> <span class="n">package_root</span> <span class="o">/</span> <span class="s2">"config.txt"</span>
-    <span class="n">target_config_file</span> <span class="o">=</span> <span class="n">config_local_file</span> <span class="k">if</span> <span class="n">config_local_file</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="k">else</span> <span class="n">config_file</span>
-
-    <span class="n">target_config_file</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">normalized</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
-    <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Initialization] Wrote SirGraf path to config file '</span><span class="si">{</span><span class="n">target_config_file</span><span class="si">}</span><span class="s2">': '</span><span class="si">{</span><span class="n">normalized</span><span class="si">}</span><span class="s2">'"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"info"</span><span class="p">)</span></div>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">target_config_file</span> <span class="o">=</span> <span class="n">_sirgraf_config</span><span class="o">.</span><span class="n">write_configured_path</span><span class="p">(</span><span class="n">resolved</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span>
+        <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Initialization] Could not store the SirGraf path, neither in "</span>
+                     <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">_sirgraf_config</span><span class="o">.</span><span class="n">get_user_config_file</span><span class="p">()</span><span class="si">}</span><span class="s2">' nor in '</span><span class="si">{</span><span class="n">_sirgraf_config</span><span class="o">.</span><span class="n">get_package_config_file</span><span class="p">()</span><span class="si">}</span><span class="s2">': "</span>
+                     <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ex</span><span class="si">}</span><span class="s2">. Pass it to Initialize_Toolkit() instead."</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"error"</span><span class="p">)</span>
+        <span class="k">return</span>
+    <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Initialization] Wrote SirGraf path to config file '</span><span class="si">{</span><span class="n">target_config_file</span><span class="si">}</span><span class="s2">': "</span>
+                 <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">Path</span><span class="p">(</span><span class="n">resolved</span><span class="p">)</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()</span><span class="si">}</span><span class="s2">'"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"info"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">target_config_file</span> <span class="o">==</span> <span class="n">_sirgraf_config</span><span class="o">.</span><span class="n">get_package_config_file</span><span class="p">():</span>
+        <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Initialization] '</span><span class="si">{</span><span class="n">_sirgraf_config</span><span class="o">.</span><span class="n">get_user_config_file</span><span class="p">()</span><span class="si">}</span><span class="s2">' could not be written - the SirGraf "</span>
+                     <span class="sa">f</span><span class="s2">"path was stored in the package instead, which the next sir3stoolkit update replaces."</span><span class="p">,</span>
+                     <span class="n">level</span><span class="o">=</span><span class="s2">"warning"</span><span class="p">)</span></div>
 
 
 
@@ -453,7 +450,7 @@
 
 <span class="sd">    :param dllPath: Path to a Sir3S_Toolkit.dll, or to a directory containing one. Default: the</span>
 <span class="sd">        Sir3S_Toolkit.dll in the SirGraf directory - the one Initialize_Toolkit() was called with, or,</span>
-<span class="sd">        before that, the one it would resolve (host application, config.local.txt, config.txt).</span>
+<span class="sd">        before that, the one it would resolve (host application, path stored with Write_SirGraf_Config_Path()).</span>
 <span class="sd">    :type dllPath: Optional[str]</span>
 <span class="sd">    :return: The file version as "major.minor.build.revision", e.g. "90.15.10.0", or None if no</span>
 <span class="sd">        Sir3S_Toolkit.dll was found.</span>
@@ -489,7 +486,9 @@
         <span class="k">elif</span> <span class="n">_version_tuple</span><span class="p">(</span><span class="n">installed</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">_version_tuple</span><span class="p">(</span><span class="n">bundled</span><span class="p">):</span>
             <span class="n">_log_message</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"[Initialization] </span><span class="si">{</span><span class="n">_TOOLKIT_DLL_NAME</span><span class="si">}</span><span class="s2"> in the SirGraf directory has file version </span><span class="si">{</span><span class="n">installed</span><span class="si">}</span><span class="s2">, but this "</span>
-                <span class="sa">f</span><span class="s2">"sir3stoolkit version needs </span><span class="si">{</span><span class="n">bundled</span><span class="si">}</span><span class="s2">: replace it with '</span><span class="si">{</span><span class="n">bundled_path</span><span class="si">}</span><span class="s2">' (see the release notes)."</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"sir3stoolkit version needs </span><span class="si">{</span><span class="n">bundled</span><span class="si">}</span><span class="s2">. To update it, close SirGraf and run in a new Python process "</span>
+                <span class="sa">f</span><span class="s2">"(before Initialize_Toolkit()): from sir3stoolkit.core import wrapper; wrapper.Update_Toolkit_Dll() - "</span>
+                <span class="sa">f</span><span class="s2">"or copy '</span><span class="si">{</span><span class="n">bundled_path</span><span class="si">}</span><span class="s2">' into the SirGraf directory yourself (see the release notes)."</span><span class="p">,</span>
                 <span class="n">level</span><span class="o">=</span><span class="s2">"warning"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">_log_message</span><span class="p">(</span>
@@ -498,6 +497,76 @@
                 <span class="n">level</span><span class="o">=</span><span class="s2">"warning"</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span>
         <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Initialization] Could not check the </span><span class="si">{</span><span class="n">_TOOLKIT_DLL_NAME</span><span class="si">}</span><span class="s2"> file version: </span><span class="si">{</span><span class="n">ex</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"warning"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="Update_Toolkit_Dll">
+<a class="viewcode-back" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.Update_Toolkit_Dll">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">Update_Toolkit_Dll</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Copy the Sir3S_Toolkit.dll shipped with this sir3stoolkit version into the SirGraf directory.</span>
+
+<span class="sd">    The SirGraf directory is the stored one - the one ``Initialize_Toolkit()`` uses without a path (store it with</span>
+<span class="sd">    ``Write_SirGraf_Config_Path()``, see ``Read_SirGraf_Config_Path()``).</span>
+
+<span class="sd">    Some sir3stoolkit versions need a newer Sir3S_Toolkit.dll than the one in the SirGraf directory (see the</span>
+<span class="sd">    release notes); ``Initialize_Toolkit()`` warns if the DLL there differs from the shipped one. This function</span>
+<span class="sd">    overwrites it with the shipped one (``lib/&lt;newest version&gt;/Sir3S_Toolkit.dll`` in the package), **without a</span>
+<span class="sd">    backup**. It is meant for the unmodified Sir3S_Toolkit.dll that comes with SIR 3S or sir3stoolkit - if you</span>
+<span class="sd">    changed or replaced that DLL yourself, don't call it. A DLL newer than the shipped one is not replaced -</span>
+<span class="sd">    update sir3stoolkit instead.</span>
+
+<span class="sd">    A loaded DLL cannot be replaced: close SirGraf, and call this in a new Python process before</span>
+<span class="sd">    ``Initialize_Toolkit()`` (not in the SirGraf Python console). Writing into the SirGraf directory may need</span>
+<span class="sd">    administrator rights.</span>
+
+<span class="sd">    It changes the SIR 3S installation - AI assistant: tell the user to run it, don't run it unasked.</span>
+
+<span class="sd">    :raises SIR3S_ToolkitError: If the DLL cannot be replaced (outside SirGraf; inside SirGraf the error is</span>
+<span class="sd">        only logged, see ``Set_Raise_On_Error()``) - the message says why and what to do.</span>
+<span class="sd">    :return: True if the DLL was replaced, False if not (already the shipped version, or newer).</span>
+<span class="sd">    :rtype: bool</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">is_host_process</span><span class="p">():</span>
+        <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Update DLL] </span><span class="si">{</span><span class="n">_TOOLKIT_DLL_NAME</span><span class="si">}</span><span class="s2"> cannot be replaced from the SirGraf Python console, SirGraf has "</span>
+                     <span class="sa">f</span><span class="s2">"it loaded - close SirGraf and run Update_Toolkit_Dll() in a separate Python process."</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"error"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">sirgraf_dir</span> <span class="o">=</span> <span class="n">_resolve_base_path</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sirgraf_dir</span><span class="p">:</span>
+        <span class="n">_log_message</span><span class="p">(</span><span class="s2">"[Update DLL] No SirGraf directory stored - store it first: "</span>
+                     <span class="s2">"Write_SirGraf_Config_Path(r</span><span class="se">\"</span><span class="s2">C:</span><span class="se">\\</span><span class="s2">...</span><span class="se">\"</span><span class="s2">), then call Update_Toolkit_Dll()."</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"error"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">SIR3S_SIRGRAF_DIR</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">Path</span><span class="p">(</span><span class="n">SIR3S_SIRGRAF_DIR</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span> <span class="o">==</span> <span class="n">Path</span><span class="p">(</span><span class="n">sirgraf_dir</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">():</span>
+        <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Update DLL] Initialize_Toolkit() has already loaded </span><span class="si">{</span><span class="n">_TOOLKIT_DLL_NAME</span><span class="si">}</span><span class="s2"> from '</span><span class="si">{</span><span class="n">sirgraf_dir</span><span class="si">}</span><span class="s2">' in "</span>
+                     <span class="sa">f</span><span class="s2">"this Python process, so it cannot be replaced - start a new Python process and call "</span>
+                     <span class="sa">f</span><span class="s2">"Update_Toolkit_Dll() before Initialize_Toolkit()."</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"error"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">bundled_path</span> <span class="o">=</span> <span class="n">_bundled_toolkit_dll_path</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">bundled_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Update DLL] This sir3stoolkit installation contains no </span><span class="si">{</span><span class="n">_TOOLKIT_DLL_NAME</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"error"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">bundled</span> <span class="o">=</span> <span class="n">Get_Toolkit_Dll_File_Version</span><span class="p">(</span><span class="n">bundled_path</span><span class="p">)</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">sirgraf_dir</span><span class="p">)</span> <span class="o">/</span> <span class="n">_TOOLKIT_DLL_NAME</span>
+    <span class="n">installed</span> <span class="o">=</span> <span class="n">Get_Toolkit_Dll_File_Version</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">target</span><span class="p">))</span> <span class="k">if</span> <span class="n">target</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">installed</span> <span class="o">==</span> <span class="n">bundled</span><span class="p">:</span>
+        <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Update DLL] </span><span class="si">{</span><span class="n">_TOOLKIT_DLL_NAME</span><span class="si">}</span><span class="s2"> in '</span><span class="si">{</span><span class="n">sirgraf_dir</span><span class="si">}</span><span class="s2">' already has file version </span><span class="si">{</span><span class="n">installed</span><span class="si">}</span><span class="s2"> - nothing to do."</span><span class="p">,</span>
+                     <span class="n">level</span><span class="o">=</span><span class="s2">"info"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">installed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">_version_tuple</span><span class="p">(</span><span class="n">installed</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">_version_tuple</span><span class="p">(</span><span class="n">bundled</span><span class="p">):</span>
+        <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Update DLL] </span><span class="si">{</span><span class="n">_TOOLKIT_DLL_NAME</span><span class="si">}</span><span class="s2"> in '</span><span class="si">{</span><span class="n">sirgraf_dir</span><span class="si">}</span><span class="s2">' has file version </span><span class="si">{</span><span class="n">installed</span><span class="si">}</span><span class="s2">, newer than </span><span class="si">{</span><span class="n">bundled</span><span class="si">}</span><span class="s2"> "</span>
+                     <span class="sa">f</span><span class="s2">"shipped with this sir3stoolkit version - not replaced: update sir3stoolkit instead "</span>
+                     <span class="sa">f</span><span class="s2">"(pip install --upgrade sir3stoolkit)."</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"warning"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">copy2</span><span class="p">(</span><span class="n">bundled_path</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span>
+        <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Update DLL] Could not replace '</span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">ex</span><span class="si">}</span><span class="s2">. Close SirGraf (and other Python processes using "</span>
+                     <span class="sa">f</span><span class="s2">"the toolkit); if access is denied, run Python as administrator - or copy '</span><span class="si">{</span><span class="n">bundled_path</span><span class="si">}</span><span class="s2">' into "</span>
+                     <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">sirgraf_dir</span><span class="si">}</span><span class="s2">' yourself."</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"error"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Update DLL] Replaced </span><span class="si">{</span><span class="n">_TOOLKIT_DLL_NAME</span><span class="si">}</span><span class="s2"> in '</span><span class="si">{</span><span class="n">sirgraf_dir</span><span class="si">}</span><span class="s2">': file version </span><span class="si">{</span><span class="n">installed</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">bundled</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span>
+                 <span class="n">level</span><span class="o">=</span><span class="s2">"info"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">True</span></div>
+
 
 <span class="c1"># CAUTION: User should call this function before creating any instances of the classes provided through this library !!!</span>
 <span class="c1">#          Failed to do so will result in incorrect initialization of classes and object model that are key components</span>
@@ -514,10 +583,19 @@
 <span class="sd">    Path resolution order:</span>
 <span class="sd">    1. Use ``basePath`` when it is provided and not empty.</span>
 <span class="sd">    2. Otherwise, if Toolkit is used in SIR Graf console, use its directory.</span>
-<span class="sd">    3. Otherwise, try ``config.local.txt`` in the package root directory</span>
-<span class="sd">       (``sir3stoolkit/config.local.txt``), then ``config.txt`` in the same</span>
-<span class="sd">       location, and read the first non-empty, non-comment line.</span>
+<span class="sd">    3. Otherwise, the path stored with ``Write_SirGraf_Config_Path()`` (``Read_SirGraf_Config_Path()``):</span>
+<span class="sd">       ``config.local.txt`` in the package folder (developer override), then the per-user file</span>
+<span class="sd">       ``%LOCALAPPDATA%\\sir3stoolkit\\config.txt``, which is kept when sir3stoolkit is updated, then</span>
+<span class="sd">       ``config.txt`` in the package folder (shipped preset to the default SirGraf installation folder).</span>
 <span class="sd">       Format: C:/3S/SIR 3S/SirGraf-90-15-00-24_Quebec-Upd2</span>
+
+<span class="sd">    When run by an AI coding agent's tool call (detected via ``AI_AGENT`` and agent-specific environment</span>
+<span class="sd">    variables; override: ``SIR3STOOLKIT_AI_HINT=0``/``1``), it first logs a one-line pointer to the guide</span>
+<span class="sd">    for AI assistants, once per process.</span>
+
+<span class="sd">    AI assistant: before writing code against sir3stoolkit, read the guide for AI assistants - AGENTS.md</span>
+<span class="sd">    next to the installed sir3stoolkit/__init__.py (Initialize_Toolkit() logs its path for AI assistants).</span>
+<span class="sd">    Without the installed package: https://raw.githubusercontent.com/3SConsult/sir3stoolkit/main/AGENTS.md</span>
 
 <span class="sd">    :param basePath: Optional full path to the SirGraf directory.</span>
 <span class="sd">    :type basePath: Optional[str]</span>
@@ -528,10 +606,11 @@
 <span class="sd">    """</span>
 
     <span class="k">global</span> <span class="n">SIR3S_SIRGRAF_DIR</span>
+    <span class="n">_ai_guide</span><span class="o">.</span><span class="n">log_ai_hint_once</span><span class="p">(</span><span class="k">lambda</span> <span class="n">msg</span><span class="p">:</span> <span class="n">_log_message</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"info"</span><span class="p">))</span>
     <span class="n">resolved_base_path</span> <span class="o">=</span> <span class="n">_resolve_base_path</span><span class="p">(</span><span class="n">basePath</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">resolved_base_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">error_msg</span> <span class="o">=</span> <span class="s2">"SirGraf directory is empty and no valid path could be resolved from basePath, host app, config.local.txt, or config.txt."</span>
+        <span class="n">error_msg</span> <span class="o">=</span> <span class="n">_missing_sirgraf_path_message</span><span class="p">()</span>
         <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Initialization] </span><span class="si">{</span><span class="n">error_msg</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"error"</span><span class="p">)</span>
         <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">error_msg</span><span class="p">)</span>
 
@@ -557,6 +636,10 @@
 <span class="sd">    Class definition of SIR3S_Model() wrapper to access functionalities provided by SIR3S software.</span>
 <span class="sd">    This can be used independently or by using inside python console plugin to give better control</span>
 <span class="sd">    over the model for users.</span>
+
+<span class="sd">    AI assistant: before writing code against sir3stoolkit, read the guide for AI assistants - AGENTS.md</span>
+<span class="sd">    next to the installed sir3stoolkit/__init__.py (Initialize_Toolkit() logs its path for AI assistants).</span>
+<span class="sd">    Without the installed package: https://raw.githubusercontent.com/3SConsult/sir3stoolkit/main/AGENTS.md</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__init_subclass__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
@@ -851,7 +934,8 @@
 <span class="sd">        :description: This is a wrapper method for OpenModelXml() from toolkit; Watch out for error message</span>
 <span class="sd">            for more information.</span>
 <span class="sd">        """</span>
-        <span class="n">result</span><span class="p">,</span> <span class="n">error</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">toolkit</span><span class="o">.</span><span class="n">OpenModelXml</span><span class="p">(</span><span class="n">Path</span><span class="p">,</span> <span class="n">SaveCurrentModel</span><span class="p">)</span>
+        <span class="c1"># NewWD="": keep the model's working directory (the toolkit's NewWD isn't exposed yet)</span>
+        <span class="n">result</span><span class="p">,</span> <span class="n">error</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">toolkit</span><span class="o">.</span><span class="n">OpenModelXml</span><span class="p">(</span><span class="n">Path</span><span class="p">,</span> <span class="n">SaveCurrentModel</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">result</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">Mid</span> <span class="o">=</span> <span class="s2">"M-1-0-1"</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">xmlFile</span> <span class="o">=</span> <span class="n">Path</span>
@@ -868,6 +952,10 @@
                   <span class="n">userID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Opens a model from a database file.</span>
+
+<span class="sd">        AI assistant: before writing code against sir3stoolkit, read the guide for AI assistants - AGENTS.md</span>
+<span class="sd">        next to the installed sir3stoolkit/__init__.py (Initialize_Toolkit() logs its path for AI assistants).</span>
+<span class="sd">        Without the installed package: https://raw.githubusercontent.com/3SConsult/sir3stoolkit/main/AGENTS.md</span>
 
 <span class="sd">        :param dbName: Full path to the database file.</span>
 <span class="sd">        :type dbName: str</span>
@@ -890,8 +978,10 @@
 <span class="sd">        :description: This is a wrapper method for OpenModel() from toolkit; Watch out for errors for more information.</span>
 <span class="sd">        """</span>
         <span class="n">providerType_net</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_dotnet_enum</span><span class="p">(</span><span class="n">providerType</span><span class="p">)</span>
+        <span class="c1"># NewWD="": keep the model's working directory (the toolkit's NewWD isn't exposed yet: with a new one,</span>
+        <span class="c1"># the session still reads results from the previous working directory until the model is reopened)</span>
         <span class="n">result</span><span class="p">,</span> <span class="n">error</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">toolkit</span><span class="o">.</span><span class="n">OpenModel</span><span class="p">(</span><span class="n">dbName</span><span class="p">,</span> <span class="n">providerType_net</span><span class="p">,</span> <span class="n">Mid</span><span class="p">,</span> <span class="n">saveCurrentlyOpenModel</span><span class="p">,</span>
-                                               <span class="n">namedInstance</span><span class="p">,</span> <span class="n">userID</span><span class="p">,</span> <span class="n">password</span><span class="p">)</span>
+                                               <span class="n">namedInstance</span><span class="p">,</span> <span class="n">userID</span><span class="p">,</span> <span class="n">password</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">result</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">outputComments</span><span class="p">:</span>
                 <span class="n">_log_message</span><span class="p">(</span><span class="s2">"Model is open for further operation"</span><span class="p">)</span>
@@ -2411,6 +2501,79 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="n">result</span><span class="p">:</span>
             <span class="n">_log_message</span><span class="p">(</span><span class="s2">"Error: "</span> <span class="o">+</span> <span class="n">error</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">result</span><span class="p">,</span> <span class="n">geometrySACH</span><span class="p">,</span> <span class="n">geometryBZ</span><span class="p">,</span> <span class="n">geomCnLnI</span><span class="p">,</span> <span class="n">geomCnLnK</span><span class="p">,</span> <span class="n">geomCnLnI2</span><span class="p">,</span> <span class="n">geomCnLnK2</span></div>
+
+
+    <span class="c1"># issue 21</span>
+
+    <span class="c1"># GetViewGeometryInformation() and SetViewGeometryInformation() are disabled: they do not work properly</span>
+    <span class="c1"># yet. Kept here (with their docstrings) to be enabled again once they do.</span>
+    <span class="c1"># def GetViewGeometryInformation(self, elemTk: str):</span>
+    <span class="c1">#     """</span>
+    <span class="c1">#     Retrieves the WKB Geometry Data if an Element (Technical Data Part, OS Data Part, and eventually connection Lines).</span>
+    <span class="c1">#     All Geometries returned are JSON formattted Strings.</span>
+    <span class="c1">#</span>
+    <span class="c1">#     :param elemTk: The Key (PK/TK) representing the element for which Geometry Data is requested.</span>
+    <span class="c1">#     :type elemTk: str</span>
+    <span class="c1">#     :return: Returns a boolean result, geometryView, geomCnLnI, geomCnLnK, geomCnLnI2, geomCnLnK2 as a tuple</span>
+    <span class="c1">#              Boolean result - True if the operation was successful; otherwise, False.</span>
+    <span class="c1">#              geometryView - Receives the OS Data Part of the Geometry, if the operation is successful.</span>
+    <span class="c1">#              geomCnLnI - Receives the Geometry for the connection line (I) to the Upstream Node if there is any.</span>
+    <span class="c1">#              geomCnLnK - Receives the Geometry for the connection line (K) to the Downstream Node if there is any.</span>
+    <span class="c1">#              geomCnLnI2 - Receives the Geometry for the second connection line (I2) to the Upstream Node if there is any. (HeatExchanger only)</span>
+    <span class="c1">#              geomCnLnK2 - Receives the Geometry for the second connection line (K2) to the Downstream Node if there is any.(HeatExchanger only)</span>
+    <span class="c1">#     :rtype: tuple[bool, str, str, str, str, str]</span>
+    <span class="c1">#     :description: This is a wrapper method for GetViewGeometryInformation() from toolkit</span>
+    <span class="c1">#     """</span>
+    <span class="c1">#     result, geometryView, geomCnLnI, geomCnLnK, geomCnLnI2, geomCnLnK2, error = self.toolkit.GetViewGeometryInformation(elemTk)</span>
+    <span class="c1">#     if not result:</span>
+    <span class="c1">#         _log_message("Error: " + error)</span>
+    <span class="c1">#     return result, geometryView, geomCnLnI, geomCnLnK, geomCnLnI2, geomCnLnK2</span>
+    <span class="c1">#</span>
+    <span class="c1"># def SetViewGeometryInformation(self, elemTk: str, geometryView: str, geomCnLnI: str, geomCnLnK: str, geomCnLnI2: str, geomCnLnK2: str):</span>
+    <span class="c1">#     """</span>
+    <span class="c1">#     Sets the View geometry Information for the specified Element.</span>
+    <span class="c1">#</span>
+    <span class="c1">#     :param elemTk: The Key (PK/TK) representing the element for which View Geometry Data should be set.</span>
+    <span class="c1">#     :type elemTk: str</span>
+    <span class="c1">#     :param geometryView: WKT formatted String for Geometry BZ value to apply to the element.</span>
+    <span class="c1">#                          'LINESTRING (x1 y1 z1, ... xn yn zn)' for lines and 'POINT (x y z)' for points.</span>
+    <span class="c1">#                          It may also be a JSON formatted String for a list of POINT3D objects, e.g. '[{"X":x1,"Y":y1,"Z":z1}, ... {"X":xn,"Y":yn,"Z":zn}]' for lines </span>
+    <span class="c1">#                          and '[{"X":x,"Y":y,"Z":z}]' for points.</span>
+    <span class="c1">#     :type geometryView: str</span>
+    <span class="c1">#     :param geomCnLnI: Primary connection line I geometry value.</span>
+    <span class="c1">#     :type geomCnLnI: str</span>
+    <span class="c1">#     :param geomCnLnK: Primary connection line K geometry value.</span>
+    <span class="c1">#     :type geomCnLnK: str</span>
+    <span class="c1">#     :param geomCnLnI2: Secondary connection line I geometry value.</span>
+    <span class="c1">#     :type geomCnLnI2: str</span>
+    <span class="c1">#     :param geomCnLnK2: Secondary connection line K geometry value.</span>
+    <span class="c1">#     :type geomCnLnK2: str</span>
+    <span class="c1">#     :return: Returns a boolean result, True if the operation was successful; otherwise, False</span>
+    <span class="c1">#     :rtype: bool</span>
+    <span class="c1">#     :description: This is a wrapper method for SetViewGeometryInformation() from toolkit</span>
+    <span class="c1">#     """ </span>
+    <span class="c1">#     result, error = self.toolkit.SetViewGeometryInformation(elemTk, geometryView, geomCnLnI, geomCnLnK, geomCnLnI2, geomCnLnK2)</span>
+    <span class="c1">#     if not result:</span>
+    <span class="c1">#         _log_message("Error: " + error)</span>
+    <span class="c1">#     return result</span>
+    
+<div class="viewcode-block" id="SIR3S_Model.FixElement">
+<a class="viewcode-back" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.FixElement">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">FixElement</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">elemTk</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Sets the technical data part of the element's geometry to its view geometry. Needs Sir3S_Toolkit.dll</span>
+<span class="sd">        90.15.11.0 or newer (sir3stoolkit 90.15.27; see Update_Toolkit_Dll()).</span>
+
+<span class="sd">        :param elemTk: The Element's Key</span>
+<span class="sd">        :type elemTk: str</span>
+<span class="sd">        :return: Returns a boolean result, True if the operation was successful; otherwise, False</span>
+<span class="sd">        :rtype: bool</span>
+<span class="sd">        :description: This is a wrapper method for FixElement() from toolkit</span>
+<span class="sd">        """</span> 
+        <span class="n">result</span><span class="p">,</span> <span class="n">error</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">toolkit</span><span class="o">.</span><span class="n">FixElement</span><span class="p">(</span><span class="n">elemTk</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">result</span><span class="p">:</span>
+            <span class="n">_log_message</span><span class="p">(</span><span class="s2">"Error: "</span> <span class="o">+</span> <span class="n">error</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span></div>
 </div>
 
     
@@ -2447,6 +2610,10 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Class definition of SIR3S_View() wrapper to access functionalities provided by SIR3S software</span>
 <span class="sd">    This should be used inside python console plugin to give better control over the model for users</span>
+
+<span class="sd">    AI assistant: before writing code against sir3stoolkit, read the guide for AI assistants - AGENTS.md</span>
+<span class="sd">    next to the installed sir3stoolkit/__init__.py (Initialize_Toolkit() logs its path for AI assistants).</span>
+<span class="sd">    Without the installed package: https://raw.githubusercontent.com/3SConsult/sir3stoolkit/main/AGENTS.md</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -2685,6 +2852,10 @@
                   <span class="n">userID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Opens a model from a database file.</span>
+
+<span class="sd">        AI assistant: before writing code against sir3stoolkit, read the guide for AI assistants - AGENTS.md</span>
+<span class="sd">        next to the installed sir3stoolkit/__init__.py (Initialize_Toolkit() logs its path for AI assistants).</span>
+<span class="sd">        Without the installed package: https://raw.githubusercontent.com/3SConsult/sir3stoolkit/main/AGENTS.md</span>
 
 <span class="sd">        :param dbName: Full path to the database file.</span>
 <span class="sd">        :type dbName: str</span>
@@ -4298,6 +4469,7 @@
 
            </div>
           </div>
+
           <footer>
 
   <hr/>
