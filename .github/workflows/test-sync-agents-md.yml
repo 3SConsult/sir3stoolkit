@@ -44,7 +44,9 @@ jobs:
             if ($root.Hash -ne $packaged.Hash) { $errors += "src/sir3stoolkit/$f does not match $f" }
           }
           if (Test-Path src\sir3stoolkit\ai\stale.md) { $errors += "stale file in src/sir3stoolkit/ai was not removed" }
-          $notebooks = @(Get-ChildItem docs\source\tutorials\*\Tutorial???_Assets\ToolkitTutorial???.ipynb)
+          # published tutorials only - not yet published ones have notebook metadata "sir3stoolkit": {"unpublished": ...}
+          $notebooks = @(Get-ChildItem docs\source\tutorials\*\Tutorial???_Assets\ToolkitTutorial???.ipynb |
+            Where-Object { -not (Get-Content $_.FullName -Raw -Encoding utf8 | ConvertFrom-Json).metadata.sir3stoolkit.unpublished })
           $exported = @(Get-ChildItem src\sir3stoolkit\ai\tutorials\ToolkitTutorial???.md)
           if ($notebooks.Count -eq 0 -or $exported.Count -ne $notebooks.Count) {
             $errors += "exported $($exported.Count) tutorials for $($notebooks.Count) notebooks"

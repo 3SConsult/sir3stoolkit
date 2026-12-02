@@ -246,6 +246,8 @@ def test_sync_points_links_at_tag_and_exports_tutorials(tmp_path):
     assert "/main/docs/source/tutorials" not in tutorials and "/v90.15.999/docs/source/tutorials" in tutorials
     t057 = (tmp_path / "ai" / "tutorials" / "ToolkitTutorial057.md").read_text(encoding="utf-8")
     assert "```python" in t057 and '"outputs"' not in t057
+    # tutorials not published yet (notebook metadata "sir3stoolkit": {"unpublished": ...}) are left out
+    assert not (tmp_path / "ai" / "tutorials" / "ToolkitTutorial011.md").exists()
 
 
 def test_sync_without_version_copies_unchanged(tmp_path):

@@ -70,6 +70,13 @@ def notebook_to_markdown(notebook: Path, root: Path) -> str:
     return "\n\n".join(parts) + "\n"
 
 
+def _unpublished(notebook: Path) -> bool:
+    """A tutorial not published yet: notebook metadata "sir3stoolkit": {"unpublished": "<reason>"} - left out of the
+    package, like out of the tutorial archives (docs/source/tutorials/prepare_tutorials.py)."""
+    metadata = json.loads(_read(notebook)).get("metadata", {})
+    return bool((metadata.get("sir3stoolkit") or {}).get("unpublished"))
+
+
 def sync(root: Path, out: Path, version: str = "") -> dict:
     out_ai = out / "ai"
     if out_ai.exists():
@@ -80,6 +87,7 @@ def sync(root: Path, out: Path, version: str = "") -> dict:
     tutorials = sorted(root.glob(TUTORIAL_GLOB))
     if not tutorials:
         raise SystemExit(f"No tutorial notebooks found ({TUTORIAL_GLOB}) - did the folder layout change?")
+    tutorials = [nb for nb in tutorials if not _unpublished(nb)]
     for nb in tutorials:
         _write(out_ai / "tutorials" / (nb.stem + ".md"), notebook_to_markdown(nb, root))
 

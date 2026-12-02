@@ -56,6 +56,13 @@ def test_every_tutorial_is_listed(prep):
                 assert match.group(1) in prep.FILES, f"{folder.name} missing in FILES of prepare_tutorials.py"
 
 
+def test_unpublished_tutorials_are_recognized(prep):
+    # Tutorial 11 is not published yet (view geometry functions do not work properly) - not packed
+    folder = prep.TUTORIALS_DIR / "SIR3S_Model"
+    assert prep.unpublished_reason(folder / "Tutorial011_Assets" / "ToolkitTutorial011.ipynb")
+    assert prep.unpublished_reason(folder / "Tutorial002_Assets" / "ToolkitTutorial002.ipynb") is None
+
+
 def test_notebooks_open_only_packed_or_created_files(prep):
     # a notebook opening a file that is not packed would not run from the downloaded archive
     for nr in prep.FILES:

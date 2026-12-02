@@ -96,8 +96,6 @@ Core Methods: SIR3S_Model
 - :meth:`sir3stoolkit.core.wrapper.SIR3S_Model.SetSimulationTimeFrame`
 - :meth:`sir3stoolkit.core.wrapper.SIR3S_Model.GetSimulationTimeFrame`
 - :meth:`sir3stoolkit.core.wrapper.SIR3S_Model.GetGeometryData`
-- :meth:`sir3stoolkit.core.wrapper.SIR3S_Model.GetViewGeometryInformation`
-- :meth:`sir3stoolkit.core.wrapper.SIR3S_Model.SetViewGeometryInformation`
 - :meth:`sir3stoolkit.core.wrapper.SIR3S_Model.FixElement`
 
 Core Methods: SIR3S_View

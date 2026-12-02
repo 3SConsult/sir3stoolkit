@@ -12,7 +12,8 @@ Prepares the tutorial archives that are attached to each GitHub release (v<versi
    the mantle folders confidential models of real networks, which must never be published), so nothing
    else is packed. Plus the (empty) working directory folder of every packed model, see working_directory().
    A tutorial whose notebook opens a file that is neither listed nor in CREATED is not packed and the
-   script ends with exit code 1.
+   script ends with exit code 1. A tutorial whose notebook metadata says "sir3stoolkit": {"unpublished":
+   "<reason>"} is not packed either (not an error) - remove that entry to publish it.
 
 The model files listed in FILES are committed to git as exceptions to the *.db3 rule in .gitignore
 (listed one by one there as well; test/unit/test_prepare_tutorials.py checks both lists match).
@@ -118,6 +119,13 @@ def copy_network3():
     print(f"Network 3: copied into Tutorial{{{','.join(NETWORK3_TUTORIALS)}}}_Assets")
 
 
+def unpublished_reason(notebook):
+    """Why a tutorial is not published yet: its notebook metadata "sir3stoolkit": {"unpublished": "<reason>"}, else None.
+    The release build (.github/actions/sync-agents-md) leaves such tutorials out of the package as well."""
+    metadata = json.loads(notebook.read_text(encoding="utf-8")).get("metadata", {})
+    return (metadata.get("sir3stoolkit") or {}).get("unpublished")
+
+
 def notebook_files(notebook):
     """Files (name without directory) the notebook's code cells refer to."""
     cells = json.loads(notebook.read_text(encoding="utf-8"))["cells"]
@@ -160,7 +168,12 @@ def zip_tutorials(zip_dir):
         print(f"Zipping {group} -> {target}")
         packed = []
         for folder in sorted(p for p in group_dir.iterdir() if p.is_dir() and ASSET_FOLDER.match(p.name)):
-            entries = tutorial_entries(folder, ASSET_FOLDER.match(folder.name).group(1))
+            nr = ASSET_FOLDER.match(folder.name).group(1)
+            reason = unpublished_reason(folder / f"ToolkitTutorial{nr}.ipynb")
+            if reason:
+                print(f"  not published {folder.name}: {reason}")
+                continue
+            entries = tutorial_entries(folder, nr)
             if entries is None:
                 not_packed += 1
                 continue
