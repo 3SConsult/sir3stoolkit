@@ -3921,6 +3921,36 @@ them itself.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="sir3stoolkit.core.wrapper.Update_Toolkit_Dll">
+<span class="sig-prename descclassname"><span class="pre">sir3stoolkit.core.wrapper.</span></span><span class="sig-name descname"><span class="pre">Update_Toolkit_Dll</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../_modules/sir3stoolkit/core/wrapper.html#Update_Toolkit_Dll"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sir3stoolkit.core.wrapper.Update_Toolkit_Dll" title="Link to this definition"></a></dt>
+<dd><p>Copy the Sir3S_Toolkit.dll shipped with this sir3stoolkit version into the SirGraf directory.</p>
+<p>The SirGraf directory is the stored one - the one <code class="docutils literal notranslate"><span class="pre">Initialize_Toolkit()</span></code> uses without a path (store it with
+<code class="docutils literal notranslate"><span class="pre">Write_SirGraf_Config_Path()</span></code>, see <code class="docutils literal notranslate"><span class="pre">Read_SirGraf_Config_Path()</span></code>).</p>
+<p>Some sir3stoolkit versions need a newer Sir3S_Toolkit.dll than the one in the SirGraf directory (see the
+release notes); <code class="docutils literal notranslate"><span class="pre">Initialize_Toolkit()</span></code> warns if the DLL there differs from the shipped one. This function
+overwrites it with the shipped one (<code class="docutils literal notranslate"><span class="pre">lib/&lt;newest</span> <span class="pre">version&gt;/Sir3S_Toolkit.dll</span></code> in the package), <strong>without a
+backup</strong>. It is meant for the unmodified Sir3S_Toolkit.dll that comes with SIR 3S or sir3stoolkit - if you
+changed or replaced that DLL yourself, don’t call it. A DLL newer than the shipped one is not replaced -
+update sir3stoolkit instead.</p>
+<p>A loaded DLL cannot be replaced: close SirGraf, and call this in a new Python process before
+<code class="docutils literal notranslate"><span class="pre">Initialize_Toolkit()</span></code> (not in the SirGraf Python console). Writing into the SirGraf directory may need
+administrator rights.</p>
+<p>It changes the SIR 3S installation - AI assistant: tell the user to run it, don’t run it unasked.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#sir3stoolkit.core.wrapper.SIR3S_ToolkitError" title="sir3stoolkit.core.wrapper.SIR3S_ToolkitError"><strong>SIR3S_ToolkitError</strong></a> – If the DLL cannot be replaced (outside SirGraf; inside SirGraf the error is
+only logged, see <code class="docutils literal notranslate"><span class="pre">Set_Raise_On_Error()</span></code>) - the message says why and what to do.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the DLL was replaced, False if not (already the shipped version, or newer).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="sir3stoolkit.core.wrapper.Write_SirGraf_Config_Path">
 <span class="sig-prename descclassname"><span class="pre">sir3stoolkit.core.wrapper.</span></span><span class="sig-name descname"><span class="pre">Write_SirGraf_Config_Path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">basePath</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/sir3stoolkit/core/wrapper.html#Write_SirGraf_Config_Path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sir3stoolkit.core.wrapper.Write_SirGraf_Config_Path" title="Link to this definition"></a></dt>
 <dd><p>Store the SirGraf directory path, so <code class="docutils literal notranslate"><span class="pre">Initialize_Toolkit()</span></code> works without one.</p>

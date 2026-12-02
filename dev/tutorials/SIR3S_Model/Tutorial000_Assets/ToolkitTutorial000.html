@@ -189,6 +189,13 @@ can also be read with <a class="reference external" href="https://3sconsult.gith
 &#39;90.15.11.0&#39;
 </pre></div></div>
 </div>
+<p>If <code class="docutils literal notranslate"><span class="pre">Initialize_Toolkit()</span></code> warns that the DLL in the SirGraf directory differs from the shipped one, <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.Update_Toolkit_Dll">Update_Toolkit_Dll()</a> overwrites it with the shipped one - without a backup. It is meant for the unmodified Sir3S_Toolkit.dll that comes with SIR 3S or sir3stoolkit: if you changed that DLL yourself, don’t call it. A DLL newer than the shipped one is not replaced (update
+sir3stoolkit instead).</p>
+<p>A loaded DLL cannot be replaced: close SirGraf and run it in a new Python process before <code class="docutils literal notranslate"><span class="pre">Initialize_Toolkit()</span></code> - not in this notebook, which has already loaded the DLL above. Writing into the SirGraf directory may need administrator rights. For example in a command prompt:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>python -c "from sir3stoolkit.core import wrapper; wrapper.Update_Toolkit_Dll()"
+</pre></div>
+</div>
+<p>It uses the SirGraf directory stored with <code class="docutils literal notranslate"><span class="pre">Write_SirGraf_Config_Path()</span></code> (see below) - store it there first.</p>
 </section>
 <section id="Persisting-the-SirGraf-Path">
 <h2>Persisting the SirGraf Path<a class="headerlink" href="#Persisting-the-SirGraf-Path" title="Link to this heading"></a></h2>

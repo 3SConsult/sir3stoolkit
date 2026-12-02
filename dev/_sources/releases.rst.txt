@@ -15,7 +15,13 @@ There are two types of updates:
 
       pip install --upgrade sir3stoolkit==90.15.12 # for specific version
 
-2. **Core updates with DLL changes** - Requires manual replacement of ``Sir3S_Toolkit.dll`` in the SirGraf directory after pip upgrade (1). The newest version of the ``Sir3S_Toolkit.dll`` is shipped alongside the updated pure python code (.\\lib\\).
+2. **Core updates with DLL changes** - Requires replacing ``Sir3S_Toolkit.dll`` in the SirGraf directory after pip upgrade (1). The newest version of the ``Sir3S_Toolkit.dll`` is shipped alongside the updated pure python code (.\\lib\\). From 90.15.27 on, close SirGraf and run in a new Python process (writing into the SirGraf directory may need administrator rights):
+
+   .. code-block:: bash
+
+      python -c "from sir3stoolkit.core import wrapper; wrapper.Update_Toolkit_Dll()"
+
+   It overwrites the DLL in the SirGraf directory stored with ``Write_SirGraf_Config_Path()`` with the shipped one, without a backup - it is meant for the unmodified DLL that comes with SIR 3S or sir3stoolkit; if you changed that DLL yourself, don't use it. Before 90.15.27, copy the DLL manually.
 
 The release notes indicate whether a version includes changes to the C# side and therefore if (2) is necessary. 
 
@@ -119,6 +125,7 @@ Python Changes
 - new: ``python -m sir3stoolkit ai-setup`` adds a pointer to the guide for AI assistants (AGENTS.md shipped with the installed package) to a project's AGENTS.md (and CLAUDE.md, if there is one), so AI coding agents read it before writing code
 - new: ``python -m sir3stoolkit tutorials [folder]`` downloads the tutorials of the installed version - the notebooks and the SIR 3S models they use - from its GitHub release and unpacks them into a folder (``--only core|mantle``, ``--version``, ``--overwrite``; existing files are kept by default). The SirGraf folder configured with Write_SirGraf_Config_Path() (or given with ``--sirgraf-dir``) is set in the SIR3S_SIRGRAF_DIR line of the notebooks
 - Write_SirGraf_Config_Path() stores the SirGraf path in a per-user file outside the package, ``%LOCALAPPDATA%\sir3stoolkit\config.txt``, which is kept when sir3stoolkit is updated or reinstalled and applies to every Python environment of the Windows user (up to 90.15.26 it wrote config.txt inside the installed package, which every update replaced); only if that file cannot be written, it still writes config.txt in the package (with a warning). Read_SirGraf_Config_Path() and Initialize_Toolkit() read config.local.txt (developer override), then the per-user file, then the shipped config.txt (preset to the default SirGraf installation folder). **If you stored a SirGraf path with an earlier version, store it once more after updating** - a missing SirGraf folder in the config is reported with that hint.
+- new: Update_Toolkit_Dll() copies the Sir3S_Toolkit.dll shipped with the installed sir3stoolkit version into the stored SirGraf directory (Write_SirGraf_Config_Path()), overwriting the DLL there without a backup (meant for the unmodified DLL that comes with SIR 3S or sir3stoolkit); it refuses a DLL loaded in the same process or by SirGraf, and does not replace a newer DLL (update sir3stoolkit instead). The warning of Initialize_Toolkit() about a differing DLL now tells how to call it
 - Initialize_Toolkit(): when run by an AI coding agent (detected via AI_AGENT and agent-specific environment variables, override: SIR3STOOLKIT_AI_HINT=0/1), first logs the path of the guide for AI assistants (AGENTS.md of the installed package), once per process
 - py.typed: the package is marked as typed (PEP 561), so type checkers and IDEs use its type hints
 - type hints: plotting.py (plot_pipe_layer(), plot_node_layer(), plot_time_curves()) and alternative_models.py (SIR_3S_to_pandapipes(), SIR_3S_to_nx_graph(), get_object_type_enum()) are fully annotated

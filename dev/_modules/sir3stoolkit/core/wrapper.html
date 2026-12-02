@@ -114,6 +114,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
 
@@ -484,7 +485,9 @@
         <span class="k">elif</span> <span class="n">_version_tuple</span><span class="p">(</span><span class="n">installed</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">_version_tuple</span><span class="p">(</span><span class="n">bundled</span><span class="p">):</span>
             <span class="n">_log_message</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"[Initialization] </span><span class="si">{</span><span class="n">_TOOLKIT_DLL_NAME</span><span class="si">}</span><span class="s2"> in the SirGraf directory has file version </span><span class="si">{</span><span class="n">installed</span><span class="si">}</span><span class="s2">, but this "</span>
-                <span class="sa">f</span><span class="s2">"sir3stoolkit version needs </span><span class="si">{</span><span class="n">bundled</span><span class="si">}</span><span class="s2">: replace it with '</span><span class="si">{</span><span class="n">bundled_path</span><span class="si">}</span><span class="s2">' (see the release notes)."</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"sir3stoolkit version needs </span><span class="si">{</span><span class="n">bundled</span><span class="si">}</span><span class="s2">. To update it, close SirGraf and run in a new Python process "</span>
+                <span class="sa">f</span><span class="s2">"(before Initialize_Toolkit()): from sir3stoolkit.core import wrapper; wrapper.Update_Toolkit_Dll() - "</span>
+                <span class="sa">f</span><span class="s2">"or copy '</span><span class="si">{</span><span class="n">bundled_path</span><span class="si">}</span><span class="s2">' into the SirGraf directory yourself (see the release notes)."</span><span class="p">,</span>
                 <span class="n">level</span><span class="o">=</span><span class="s2">"warning"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">_log_message</span><span class="p">(</span>
@@ -493,6 +496,76 @@
                 <span class="n">level</span><span class="o">=</span><span class="s2">"warning"</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span>
         <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Initialization] Could not check the </span><span class="si">{</span><span class="n">_TOOLKIT_DLL_NAME</span><span class="si">}</span><span class="s2"> file version: </span><span class="si">{</span><span class="n">ex</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"warning"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="Update_Toolkit_Dll">
+<a class="viewcode-back" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.Update_Toolkit_Dll">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">Update_Toolkit_Dll</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Copy the Sir3S_Toolkit.dll shipped with this sir3stoolkit version into the SirGraf directory.</span>
+
+<span class="sd">    The SirGraf directory is the stored one - the one ``Initialize_Toolkit()`` uses without a path (store it with</span>
+<span class="sd">    ``Write_SirGraf_Config_Path()``, see ``Read_SirGraf_Config_Path()``).</span>
+
+<span class="sd">    Some sir3stoolkit versions need a newer Sir3S_Toolkit.dll than the one in the SirGraf directory (see the</span>
+<span class="sd">    release notes); ``Initialize_Toolkit()`` warns if the DLL there differs from the shipped one. This function</span>
+<span class="sd">    overwrites it with the shipped one (``lib/&lt;newest version&gt;/Sir3S_Toolkit.dll`` in the package), **without a</span>
+<span class="sd">    backup**. It is meant for the unmodified Sir3S_Toolkit.dll that comes with SIR 3S or sir3stoolkit - if you</span>
+<span class="sd">    changed or replaced that DLL yourself, don't call it. A DLL newer than the shipped one is not replaced -</span>
+<span class="sd">    update sir3stoolkit instead.</span>
+
+<span class="sd">    A loaded DLL cannot be replaced: close SirGraf, and call this in a new Python process before</span>
+<span class="sd">    ``Initialize_Toolkit()`` (not in the SirGraf Python console). Writing into the SirGraf directory may need</span>
+<span class="sd">    administrator rights.</span>
+
+<span class="sd">    It changes the SIR 3S installation - AI assistant: tell the user to run it, don't run it unasked.</span>
+
+<span class="sd">    :raises SIR3S_ToolkitError: If the DLL cannot be replaced (outside SirGraf; inside SirGraf the error is</span>
+<span class="sd">        only logged, see ``Set_Raise_On_Error()``) - the message says why and what to do.</span>
+<span class="sd">    :return: True if the DLL was replaced, False if not (already the shipped version, or newer).</span>
+<span class="sd">    :rtype: bool</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">is_host_process</span><span class="p">():</span>
+        <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Update DLL] </span><span class="si">{</span><span class="n">_TOOLKIT_DLL_NAME</span><span class="si">}</span><span class="s2"> cannot be replaced from the SirGraf Python console, SirGraf has "</span>
+                     <span class="sa">f</span><span class="s2">"it loaded - close SirGraf and run Update_Toolkit_Dll() in a separate Python process."</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"error"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">sirgraf_dir</span> <span class="o">=</span> <span class="n">_resolve_base_path</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sirgraf_dir</span><span class="p">:</span>
+        <span class="n">_log_message</span><span class="p">(</span><span class="s2">"[Update DLL] No SirGraf directory stored - store it first: "</span>
+                     <span class="s2">"Write_SirGraf_Config_Path(r</span><span class="se">\"</span><span class="s2">C:</span><span class="se">\\</span><span class="s2">...</span><span class="se">\"</span><span class="s2">), then call Update_Toolkit_Dll()."</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"error"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">SIR3S_SIRGRAF_DIR</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">Path</span><span class="p">(</span><span class="n">SIR3S_SIRGRAF_DIR</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span> <span class="o">==</span> <span class="n">Path</span><span class="p">(</span><span class="n">sirgraf_dir</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">():</span>
+        <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Update DLL] Initialize_Toolkit() has already loaded </span><span class="si">{</span><span class="n">_TOOLKIT_DLL_NAME</span><span class="si">}</span><span class="s2"> from '</span><span class="si">{</span><span class="n">sirgraf_dir</span><span class="si">}</span><span class="s2">' in "</span>
+                     <span class="sa">f</span><span class="s2">"this Python process, so it cannot be replaced - start a new Python process and call "</span>
+                     <span class="sa">f</span><span class="s2">"Update_Toolkit_Dll() before Initialize_Toolkit()."</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"error"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">bundled_path</span> <span class="o">=</span> <span class="n">_bundled_toolkit_dll_path</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">bundled_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Update DLL] This sir3stoolkit installation contains no </span><span class="si">{</span><span class="n">_TOOLKIT_DLL_NAME</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"error"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">bundled</span> <span class="o">=</span> <span class="n">Get_Toolkit_Dll_File_Version</span><span class="p">(</span><span class="n">bundled_path</span><span class="p">)</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">sirgraf_dir</span><span class="p">)</span> <span class="o">/</span> <span class="n">_TOOLKIT_DLL_NAME</span>
+    <span class="n">installed</span> <span class="o">=</span> <span class="n">Get_Toolkit_Dll_File_Version</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">target</span><span class="p">))</span> <span class="k">if</span> <span class="n">target</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">installed</span> <span class="o">==</span> <span class="n">bundled</span><span class="p">:</span>
+        <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Update DLL] </span><span class="si">{</span><span class="n">_TOOLKIT_DLL_NAME</span><span class="si">}</span><span class="s2"> in '</span><span class="si">{</span><span class="n">sirgraf_dir</span><span class="si">}</span><span class="s2">' already has file version </span><span class="si">{</span><span class="n">installed</span><span class="si">}</span><span class="s2"> - nothing to do."</span><span class="p">,</span>
+                     <span class="n">level</span><span class="o">=</span><span class="s2">"info"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">installed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">_version_tuple</span><span class="p">(</span><span class="n">installed</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">_version_tuple</span><span class="p">(</span><span class="n">bundled</span><span class="p">):</span>
+        <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Update DLL] </span><span class="si">{</span><span class="n">_TOOLKIT_DLL_NAME</span><span class="si">}</span><span class="s2"> in '</span><span class="si">{</span><span class="n">sirgraf_dir</span><span class="si">}</span><span class="s2">' has file version </span><span class="si">{</span><span class="n">installed</span><span class="si">}</span><span class="s2">, newer than </span><span class="si">{</span><span class="n">bundled</span><span class="si">}</span><span class="s2"> "</span>
+                     <span class="sa">f</span><span class="s2">"shipped with this sir3stoolkit version - not replaced: update sir3stoolkit instead "</span>
+                     <span class="sa">f</span><span class="s2">"(pip install --upgrade sir3stoolkit)."</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"warning"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">copy2</span><span class="p">(</span><span class="n">bundled_path</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span>
+        <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Update DLL] Could not replace '</span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">ex</span><span class="si">}</span><span class="s2">. Close SirGraf (and other Python processes using "</span>
+                     <span class="sa">f</span><span class="s2">"the toolkit); if access is denied, run Python as administrator - or copy '</span><span class="si">{</span><span class="n">bundled_path</span><span class="si">}</span><span class="s2">' into "</span>
+                     <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">sirgraf_dir</span><span class="si">}</span><span class="s2">' yourself."</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"error"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">_log_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Update DLL] Replaced </span><span class="si">{</span><span class="n">_TOOLKIT_DLL_NAME</span><span class="si">}</span><span class="s2"> in '</span><span class="si">{</span><span class="n">sirgraf_dir</span><span class="si">}</span><span class="s2">': file version </span><span class="si">{</span><span class="n">installed</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">bundled</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span>
+                 <span class="n">level</span><span class="o">=</span><span class="s2">"info"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">True</span></div>
+
 
 <span class="c1"># CAUTION: User should call this function before creating any instances of the classes provided through this library !!!</span>
 <span class="c1">#          Failed to do so will result in incorrect initialization of classes and object model that are key components</span>

@@ -227,6 +227,22 @@
   },
   {
    "cell_type": "markdown",
+   "id": "14a854da",
+   "metadata": {},
+   "source": [
+    "If `Initialize_Toolkit()` warns that the DLL in the SirGraf directory differs from the shipped one, [Update_Toolkit_Dll()](https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.Update_Toolkit_Dll) overwrites it with the shipped one - without a backup. It is meant for the unmodified Sir3S_Toolkit.dll that comes with SIR 3S or sir3stoolkit: if you changed that DLL yourself, don't call it. A DLL newer than the shipped one is not replaced (update sir3stoolkit instead).\n",
+    "\n",
+    "A loaded DLL cannot be replaced: close SirGraf and run it in a new Python process before `Initialize_Toolkit()` - not in this notebook, which has already loaded the DLL above. Writing into the SirGraf directory may need administrator rights. For example in a command prompt:\n",
+    "\n",
+    "```\n",
+    "python -c \"from sir3stoolkit.core import wrapper; wrapper.Update_Toolkit_Dll()\"\n",
+    "```\n",
+    "\n",
+    "It uses the SirGraf directory stored with `Write_SirGraf_Config_Path()` (see below) - store it there first."
+   ]
+  },
+  {
+   "cell_type": "markdown",
    "id": "bf6acf99",
    "metadata": {},
    "source": [
