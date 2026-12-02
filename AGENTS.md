@@ -76,12 +76,27 @@ The same reference ships with the package and can be queried per element type, w
 `["SIR3S_Model.AddNewPipe"]`, `["SIR3S_View.AddNewHouse"]` - `[]` means none is known, not that
 `InsertElement` works), `insertable_in` (network types), `number_of_end_nodes` (what `GetEndNodes` returns:
 1 bypass, 2 connecting, 4 heat exchanger, 0 none - the same in every network type), `properties` (name → value type) and
-`result_properties` (name → German `description`/`unit`). To query across all element types, read the
+`result_properties` (name → `description` (German title), `description_en`, `long_description`,
+`long_description_en`, `unit`, `unit_depends_on_model` - from SIR 3S's data point catalog; search
+`description_en`/`long_description_en` to map the user's wording, e.g. "flow time" → `DTTR`; the German
+texts take precedence, English titles marked "(unsure translation)" were corrected by hand). To query
+across all element types, read the
 JSON itself (`{"notice": [...], "object_types": {...}}`, keyed by `ObjectTypes` member name):
 `mantle/object_type_reference.json` in the installed package, or
 https://raw.githubusercontent.com/3SConsult/sir3stoolkit/main/src/sir3stoolkit/mantle/object_type_reference.json.
 Same caveat as the RST: at runtime, `GetPropertiesofElementType()`/`GetResultProperties_from_elementType()`
 remain authoritative for the installed SIR 3S version.
+
+**Units of results:** the `unit` in `result_properties` is SIR 3S's standard unit; `unit_depends_on_model: true`
+means it follows the model's input units (`GeneralSection` properties `Idqm` for flow, `Idph` for pressure, stored
+as codes) and the `unit` given is only an example (e.g. `[m3/h|t/h]` for flow). The unit of a result property
+in the open model, without calculating: `SIR3S_Model_Dataframes.get_result_property_unit(s3s.ObjectTypes.Pipe,
+"QMAV")` (e.g. `"[t/h]"`; resolves those codes with a table measured for SIR 3S 90-15). Which result properties a
+calculated model's result file actually holds, and in which units, comes from
+`SIR3S_Model_Dataframes.get_result_file_properties()` (needs an open, calculated model; columns `property`,
+`unit`, German `description`, `stored_for` - `"all elements"`, `"single elements"` (e.g. only time curves) or
+`"not splittable"`). Use it before relying on a result property being written, and to label units in output
+for the user. Model data properties (e.g. `L`, `Di`) have no units in the reference.
 
 ## Tutorials
 
@@ -92,8 +107,8 @@ them).
 
 **In the installed package, the code of every tutorial is next to this file as plain text:
 `ai/tutorials/ToolkitTutorialNNN.md` (e.g. `ai/tutorials/ToolkitTutorial057.md`; markdown and code cells,
-outputs left out) - of exactly the installed version, no download needed. Read these** instead of
-fetching the notebooks. (A repository checkout has only the notebooks, see
+each code cell followed by its output as text, abridged - e.g. what a returned DataFrame looks like) - of
+exactly the installed version, no download needed. Read these** instead of fetching the notebooks. (A repository checkout has only the notebooks, see
 [`ai/tutorials.md`](ai/tutorials.md).) To *run* a tutorial, the user needs the notebook and its models:
 `python -m sir3stoolkit tutorials <folder>` downloads those of the installed version (from its GitHub release).
 

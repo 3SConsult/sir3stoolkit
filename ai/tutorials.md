@@ -90,7 +90,8 @@ number/scope or the operation it teaches changes.
 - **[051](https://raw.githubusercontent.com/3SConsult/sir3stoolkit/main/docs/source/tutorials/SIR3S_Model_Mantle/Tutorial051_Assets/ToolkitTutorial051.ipynb)** ([docs page](https://github.com/3SConsult/sir3stoolkit/blob/main/docs/source/examples.rst#L153-L160)) How to build a pandas DataFrame of model data or calculation results for one element type
   (nodes, pipes, ...), by hand, property by property - incl. looking up an element type's properties,
   result properties (with standard units), category and how to create it in the shipped object type
-  reference. — `get_object_type_reference`, `generate_element_model_data_dataframe`,
+  reference, and the unit of a result property in the open model. — `get_object_type_reference`,
+  `get_result_property_unit`, `generate_element_model_data_dataframe`,
   `generate_element_results_dataframe`, `add_interior_points_to_start_end_sequence`,
   `convert_rows_to_single_tuple_row`.
 - **[052](https://raw.githubusercontent.com/3SConsult/sir3stoolkit/main/docs/source/tutorials/SIR3S_Model_Mantle/Tutorial052_Assets/ToolkitTutorial052.ipynb)** ([docs page](https://github.com/3SConsult/sir3stoolkit/blob/main/docs/source/examples.rst#L162-L169)) How to build the same kind of element DataFrame more generically, without listing properties

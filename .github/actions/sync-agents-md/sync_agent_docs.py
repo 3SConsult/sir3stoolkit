@@ -4,7 +4,8 @@ Copies the guide for AI assistants into the package, so it's included in the whe
 - AGENTS.md          -> <out>/AGENTS.md
 - ai/                -> <out>/ai/
 - the cell sources of each tutorial notebook (docs/source/tutorials/*/TutorialNNN_Assets/ToolkitTutorialNNN.ipynb,
-  markdown and code cells, outputs left out) -> <out>/ai/tutorials/ToolkitTutorialNNN.md
+  markdown and code cells, each code cell followed by its output as abridged text) ->
+  <out>/ai/tutorials/ToolkitTutorialNNN.md
 
 With --version, the GitHub links of the copied markdown files are pointed from main to the release tag
 v<version> - except releases.rst and CONTRIBUTING.md, which must stay on main - and a note saying so is added
@@ -26,6 +27,12 @@ TUTORIAL_GLOB = "docs/source/tutorials/*/Tutorial[0-9][0-9][0-9]_Assets/ToolkitT
 NOTE = ("> **This copy ships with the installed sir3stoolkit {version}.** Its GitHub links point at the release tag "
         "`{tag}` - the docs, tutorials and references of exactly this version. Only the links to `releases.rst` and "
         "`CONTRIBUTING.md` point at `main` (newer releases, current development state).")
+# outputs in the exported tutorials: log lines below WARNING are left out (they make up most of the output, e.g.
+# "[2026-12-02 12:50:34,947] INFO in sir3stoolkit.core.wrapper: ..."), and at most this much per code cell
+LOG_LINE_DROPPED = re.compile(r"^\[\d{4}-\d\d-\d\d [\d:,.]+\] (DEBUG|INFO) in ")
+ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+MAX_OUTPUT_LINES = 40
+MAX_OUTPUT_CHARS = 4000
 
 
 def _read(path: Path) -> str:
@@ -50,19 +57,64 @@ def add_note_below_title(text: str, version: str) -> str:
     return text[:i] + nl + NOTE.format(version=version, tag="v" + version) + nl + text[i:]
 
 
+def _text(value) -> str:
+    return "".join(value) if isinstance(value, list) else (value or "")
+
+
+def _output_lines(output: dict) -> list:
+    """The text lines of one cell output: stdout, log lines of level WARNING and above, the text form of results
+    (e.g. a DataFrame's repr), a placeholder for figures, the last line of an error."""
+    kind = output.get("output_type")
+    if kind == "stream":
+        lines = _text(output.get("text")).splitlines()
+        if output.get("name") == "stderr":
+            lines = [line for line in lines if not LOG_LINE_DROPPED.match(line)]
+        return lines
+    if kind == "error":
+        return [f"{output.get('ename', 'Error')}: {output.get('evalue', '')}"]
+    data = output.get("data", {})
+    if "text/plain" in data and not any(mime.startswith("image/") for mime in data):
+        return _text(data["text/plain"]).splitlines()
+    if any(mime.startswith("image/") for mime in data):
+        return ["[figure]"]
+    return ["[" + ", ".join(sorted(data)) + " output]"] if data else []
+
+
+def cell_output_text(cell: dict) -> str:
+    """All outputs of a code cell as text, capped at MAX_OUTPUT_LINES lines/MAX_OUTPUT_CHARS characters
+    ("" if there is nothing to show)."""
+    lines = [ANSI_ESCAPE.sub("", line).rstrip() for output in cell.get("outputs", []) for line in _output_lines(output)]
+    while lines and not lines[-1]:
+        lines.pop()
+    shown, size = [], 0
+    for line in lines:
+        if len(shown) == MAX_OUTPUT_LINES or size + len(line) > MAX_OUTPUT_CHARS:
+            shown.append(f"... ({len(lines) - len(shown)} more lines)")
+            break
+        shown.append(line)
+        size += len(line) + 1
+    return "\n".join(shown)
+
+
 def notebook_to_markdown(notebook: Path, root: Path) -> str:
-    """Markdown and code cells of a notebook as markdown, outputs left out."""
+    """Markdown and code cells of a notebook as markdown, each code cell followed by its output as text
+    (cell_output_text())."""
     nb = json.loads(notebook.read_text(encoding="utf-8"))
     rel = notebook.relative_to(root).as_posix()
-    parts = [f"# {notebook.stem} - cell sources",
-             f"Source: `{rel}` - markdown and code cells only, outputs left out. The notebook with its outputs "
-             "(GitHub, docs site) is linked from `ai/tutorials.md`."]
+    parts = [f"# {notebook.stem} - cell sources and outputs",
+             f"Source: `{rel}` - markdown and code cells, each code cell followed by its output from the notebook's "
+             f"last run as text, abridged: log lines below WARNING, figures and HTML left out, at most "
+             f"{MAX_OUTPUT_LINES} lines per cell. The notebook with its full outputs (GitHub, docs site) is linked "
+             "from `ai/tutorials.md`."]
     for cell in nb.get("cells", []):
         source = "".join(cell.get("source", [])).strip("\n")
         if not source.strip():
             continue
         if cell.get("cell_type") == "code":
             parts.append("```python\n" + source + "\n```")
+            output = cell_output_text(cell)
+            if output:
+                parts.append("Output:\n\n```text\n" + output.replace("```", "'''") + "\n```")
         elif cell.get("cell_type") == "markdown":
             parts.append(source)
         else:

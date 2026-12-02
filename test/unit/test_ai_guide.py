@@ -246,8 +246,32 @@ def test_sync_points_links_at_tag_and_exports_tutorials(tmp_path):
     assert "/main/docs/source/tutorials" not in tutorials and "/v90.15.999/docs/source/tutorials" in tutorials
     t057 = (tmp_path / "ai" / "tutorials" / "ToolkitTutorial057.md").read_text(encoding="utf-8")
     assert "```python" in t057 and '"outputs"' not in t057
+    # outputs as text after their code cell, e.g. the column levels of a results DataFrame - INFO log lines left out
+    assert "Output:\n\n```text\n" in t057 and "property" in t057
+    assert "] INFO in " not in t057
     # tutorials not published yet (notebook metadata "sir3stoolkit": {"unpublished": ...}) are left out
     assert not (tmp_path / "ai" / "tutorials" / "ToolkitTutorial011.md").exists()
+
+
+def test_cell_output_text_filters_and_caps():
+    sync = _load_sync_script()
+    cell = {"outputs": [
+        {"output_type": "stream", "name": "stderr", "text": [
+            "[2026-12-02 12:50:34,947] INFO in sir3stoolkit.core.wrapper: Model is open\n",
+            "[2026-12-02 12:50:35,001] WARNING in sir3stoolkit.mantle.dataframes: [model_data] SRID not defined\n"]},
+        {"output_type": "stream", "name": "stdout", "text": "\x1b[1mprinted\x1b[0m\n"},
+        {"output_type": "execute_result", "data": {"text/plain": ["tk  1\n", "property  PVEC"]}},
+        {"output_type": "display_data", "data": {"image/png": "...", "text/plain": ["<Figure size 640x480>"]}},
+        {"output_type": "error", "ename": "SIR3S_ToolkitError", "evalue": "Error: lies in a different View",
+         "traceback": ["\x1b[31m---long traceback---"]},
+    ]}
+    assert sync.cell_output_text(cell).splitlines() == [
+        "[2026-12-02 12:50:35,001] WARNING in sir3stoolkit.mantle.dataframes: [model_data] SRID not defined",
+        "printed", "tk  1", "property  PVEC", "[figure]", "SIR3S_ToolkitError: Error: lies in a different View"]
+    long = {"outputs": [{"output_type": "stream", "name": "stdout", "text": "".join(f"line {i}\n" for i in range(100))}]}
+    lines = sync.cell_output_text(long).splitlines()
+    assert len(lines) == sync.MAX_OUTPUT_LINES + 1 and lines[-1] == f"... ({100 - sync.MAX_OUTPUT_LINES} more lines)"
+    assert sync.cell_output_text({"outputs": []}) == ""
 
 
 def test_sync_without_version_copies_unchanged(tmp_path):

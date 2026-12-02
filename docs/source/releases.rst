@@ -101,6 +101,20 @@ Below the release history with all changes is given in detail.
 SIR 3S: 90-15-00-24-Upd2
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
+Version 90.15.28 (TO BE RELEASED)
+"""""""""""""""""""""""""""""""""
+
+Developed and tested using SIR 3S Version: 90-15-00-24-Upd2
+
+Python Changes
+~~~~~~~~~~~~~~
+
+- guide for AI assistants: the tutorials shipped as plain text (ai/tutorials/ToolkitTutorialNNN.md) also contain the output of each code cell from the notebook's last run, abridged (log lines below WARNING, figures and HTML left out, at most 40 lines per cell) - e.g. what a returned DataFrame looks like
+- object type reference (get_object_type_reference(), object_type_reference.json, API docs): result properties have English descriptions (description_en), German and English long descriptions (long_description, long_description_en) and unit_depends_on_model (unit follows the model's input units, GeneralSection properties Idqm/Idph - the unit given is then only an example, e.g. "[m3/h|t/h]" for flow), all from SIR 3S's data point catalog (SirDB-90-15.xml) instead of calculated test models; wrong English titles of the catalog corrected and marked as such (e.g. "Druck": "Print" -> "Pressure (unsure translation)"); the German texts take precedence; 5 more result properties described
+- new: get_result_property_unit(element_type, property) returns the unit of a result property in the open model without calculating it, e.g. "[t/h]" for (ObjectTypes.Pipe, "QMAV"): fixed units from the object type reference, flow and pressure units resolved from the model's input-unit codes (GeneralSection Idqm/Idph) with a table measured for SIR 3S 90-15 (same as the result file for all 138 result properties of Network 3); object type reference: new key unit_placeholder (the data point catalog's placeholder, e.g. "[IDPH,4]")
+- Tutorial 0: new section "Keeping sir3stoolkit and the DLL up to date" - one cell at the top of a notebook that installs a pinned sir3stoolkit version, updates the Sir3S_Toolkit.dll (Update_Toolkit_Dll()) and initializes the toolkit, with the conditions for it (fresh kernel, DLL not loaded elsewhere)
+- guide for AI assistants, docstrings of generate_element_results_dataframe() and get_object_type_reference(): point to get_result_file_properties() for the units a calculation actually used and the result properties its result file holds (the object type reference lists SIR 3S's standard units)
+
 Version 90.15.27
 """"""""""""""""
 

@@ -1,9 +1,10 @@
 Object Types, Properties, and Result Value Types
 ------------------------------------------------
 
-.. note:: Aggregated global view across configured network types.
+.. note:: The German descriptions always take precedence - the English ones are translations; those corrected by hand are marked (unsure translation).
+   Aggregated global view across configured network types.
    The below sections lists all table names from self.ObjectTypes_TableNames, along with their properties, result properties, and respective object type from self.ObjectTypes (needed for toolkit operations like self.InsertElement(), self.GetPropertiesOfElementType()).
-   Result properties additionally list a Description and Standard Physical Unit where known, sourced from SIR 3S's own .MX1 output plus a handful of manual additions (see result_props_descriptions.ipynb). Both are in German, as embedded in SIR 3S itself.
+   Result properties additionally list a German and English Description and the Standard Physical Unit where known, from SIR 3S's data point catalog (Common/SirDB-90-15.xml of the SIR 3S installation; wrong English titles corrected by hand, see result_props_descriptions.ipynb). Units marked (model setting) follow the model's input units (GeneralSection properties Idqm for flow, Idph for pressure) - the unit given there is only an example, from SIR 3S's test models.
    Use :meth:`sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_result_file_properties` to check what physical units were actually used in your local calculation, which can deviate from the standard physical units here.
    Each object type lists its Object Category - determined via the Toolkit API where possible, by hand otherwise, Unknown where neither was certain - and the toolkit method to create it, where one was shown to create a real instance of it (see object_types_categories.ipynb).
 
@@ -124,135 +125,179 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``CPUTIME``
      - ``CPU-Zeit seit Start``
+     - ``CPU time since start``
      - ``[s]``
    * - ``CVERSO``
      - ``Versionskennung``
+     - ``Version identifier``
      - ``[text]``
    * - ``EXSTAT``
      - ``Exit-Status der Berechnung``
+     - ``Exit status of the calculation``
      - ``[]``
    * - ``FWVB_DPHMIN``
      - ``Min. Differenzdruck aller Verbraucher``
-     - ``[bar]``
+     - ``Min. differential pressure of all consumers``
+     - ``[bar]`` (model setting)
    * - ``FWVB_TVLMIN``
      - ``Min. VL-Temperatur aller Verbraucher``
+     - ``Min. supply temperature of all consumers (unsure translation)``
      - ``[°C]``
    * - ``INTERAKTRG``
      - ``Anzahl benötigter Sign.-Durchläufe``
+     - ``Number of required signal model runs``
      - ``[]``
    * - ``INTERAKTTH``
      - ``Anzahl benötigter therm. Durchläufe``
+     - ``Number of required therm. runs``
      - ``[]``
    * - ``ITERHY``
      - ``Anzahl benötigter hydr. Iterationen``
+     - ``Number of required hydr. iterations``
      - ``[]``
    * - ``ITERTH``
      - ``Anzahl benötigter therm. Iterationen``
+     - ``Number of required therm. iterations``
      - ``[]``
    * - ``JWARN``
      - ``Warnstufe``
+     - ``Warning level``
      - ``[]``
    * - ``KNOT_PHMAX``
      - ``Max. Knotendruck im Netz``
-     - ``[bar]``
+     - ``Max. Node pressure in the network``
+     - ``[bar]`` (model setting)
    * - ``KNOT_PHMAX_R``
      - ``Max. Knotendruck im Netz RL``
-     - ``[bar]``
+     - ``Max. node pressure in the return network (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``KNOT_PHMAX_U``
      - ``Max. Knotendruck im Netz undef.``
-     - ``[bar]``
+     - ``Max. Node pressure in the network undef.``
+     - ``[bar]`` (model setting)
    * - ``KNOT_PHMAX_V``
      - ``Max. Knotendruck im Netz VL``
-     - ``[bar]``
+     - ``Max. node pressure in the supply network (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``KNOT_PHMIN``
      - ``Min. Knotendruck im Netz``
-     - ``[bar]``
+     - ``Min. node pressure in the net``
+     - ``[bar]`` (model setting)
    * - ``KNOT_PHMIN_R``
      - ``Min. Knotendruck im Netz RL``
-     - ``[bar]``
+     - ``Min. node pressure in the return network (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``KNOT_PHMIN_U``
      - ``Min. Knotendruck im Netz undef.``
-     - ``[bar]``
+     - ``Min. node pressure in the net undef.``
+     - ``[bar]`` (model setting)
    * - ``KNOT_PHMIN_V``
      - ``Min. Knotendruck im Netz VL``
-     - ``[bar]``
+     - ``Min. node pressure in the supply network (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``LFQSV``
      - ``Lastfaktor für Strangentnahmen``
+     - ``Load factor for line withdrawals (unsure translation)``
      - ``[]``
    * - ``LINEPACKGEOM``
      - ``Gesamt-Linepack Rohrinhalt``
+     - ``Total linepack pipe content (unsure translation)``
      - ``[(N)m3]``
    * - ``LINEPACKGES``
      - ``Gesamt-Linepack``
+     - ``Total Linepack``
      - ``[(N)m3]``
    * - ``LINEPACKRATE``
      - ``Gesamt-Linepack-Rate``
+     - ``Total linepack rate``
      - ``[(N)m3/h]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``MFVHYUV``
      - ``Fehlmenge FWVB aus hydr. Unterversorgung``
-     - ``[m3/h]``
+     - ``Shortfall FWVB from hydr. undersupply``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``MFVTHUV``
      - ``Fehlmenge FWVB aus ther. Unterversorgung``
-     - ``[m3/h]``
+     - ``Shortfall FWVB from ther. Undersupply``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``MKNUV``
      - ``Fehlmenge KNOT aus Unterversorgung``
-     - ``[m3/h]``
+     - ``Shortfall KNOT from undersupply``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``NETZABN``
      - ``Netzabnahme``
-     - ``[m3/h]``
+     - ``Network withdrawal (unsure translation)``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``NETZABNEXITS``
      - ``Netzabnahme ohne Druckränder``
-     - ``[m3/h]``
+     - ``Network withdrawal without pressure boundaries (unsure translation)``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``NETZBEZ``
      - ``Netzbezug``
-     - ``[m3/h]``
+     - ``Network supply (unsure translation)``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``NFEHL``
      - ``Anzahl Fehler im Berechnungsabschnitt``
+     - ``Number of errors in the calculation section``
      - ``[]``
    * - ``NFVHYUV``
      - ``Anzahl FWVB mit hydr. Unterversorgung``
+     - ``Number of FWVB with hydr. undersupply``
      - ``[]``
    * - ``NFVTHUV``
      - ``Anzahl FWVB mit ther. Unterversorgung``
+     - ``Number of FWVB with ther. Undersupply``
      - ``[]``
    * - ``NKNUV``
      - ``Anzahl KNOT mit Unterversorgung``
+     - ``Number of KNOTs with undersupply``
      - ``[]``
    * - ``NMELD``
      - ``Anzahl Meldungen im Berechnungsabschnitt``
+     - ``Number of messages in the calculation section``
      - ``[]``
    * - ``NPGREST``
      - ``Anzahl aktiver PGRP in Restriktion``
+     - ``Number of active PGRP in restriction``
      - ``[]``
    * - ``NWARN``
      - ``Anzahl Warnungen im Berechnungsabschnitt``
+     - ``Number of warnings in the calculation section``
      - ``[]``
    * - ``PAV``
      - ``Mittlerer Druck``
+     - ``Mean pressure (unsure translation)``
      - ``[bar,a]``
    * - ``RHOAV``
      - ``Mittlere Dichte``
+     - ``Mean density (unsure translation)``
      - ``[kg/m3]``
    * - ``SNAPSHOTTYPE``
      - ``Typ des Zeitpunktes/Ausgabedatensatzes``
+     - ``Type of time/output data set``
      - ``[text]``
    * - ``TAV``
      - ``Mittlere Temperatur``
+     - ``Average temperature``
      - ``[°C]``
    * - ``TIMESTAMP``
      - ``Zeitstempel nach ISO 8601``
+     - ``Time stamp according to ISO 8601``
      - ``[text]``
    * - ``TVMINMAX``
      - ``Maximum der erf. min. VL-Temperatur``
+     - ``Maximum of the required min. supply temperature (unsure translation)``
      - ``[°C]``
    * - ``USRTIME``
      - ``USR-Zeit seit Start``
+     - ``USR time since start``
      - ``[s]``
 
 ANTP
@@ -559,48 +604,63 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``IND``
      - ``Betriebszustand``
+     - ``Operating status``
      - ``[]``
    * - ``M``
      - ``Fluidmassenstrom``
+     - ``Fluid mass flow``
      - ``[kg/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``MLUFT``
      - ``Luftmassenstrom``
+     - ``Air mass flow``
      - ``[kg/s]``
    * - ``PHI``
      - ``Querschnitt Be- und Entlüftung``
+     - ``Cross-section ventilation and exhaust``
      - ``[%]``
    * - ``PLUFT``
      - ``Druck im Luftvolumen``
+     - ``Air volume pressure``
      - ``[bar,a]``
    * - ``QLUFT``
      - ``Luftvolumenstrom``
+     - ``Air volume flow``
      - ``[m3/s]``
    * - ``QM``
      - ``Durchfluss``
-     - ``[m3/h]``
+     - ``Flow rate``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QMLUFT``
      - ``Luftstrom``
-     - ``[m3/h]``
+     - ``Air flow``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``RHO``
      - ``Dichte``
+     - ``Density``
      - ``[kg/m3]``
    * - ``TLUFT``
      - ``Lufttemperatur``
+     - ``Air temperature``
      - ``[°C]``
    * - ``VLUFT``
      - ``Strömungsgeschwindigkeit Luft``
+     - ``Air flow velocity``
      - ``[m/s]``
    * - ``VOLLUFT``
      - ``Luftvolumen``
+     - ``Air volume``
      - ``[m3]``
 
 BEWI
@@ -687,54 +747,71 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``HLUFT``
      - ``Druckhöhe im Luftvolumen``
-     - ``[mNN]``
+     - ``Pressure head in the air volume``
+     - ``[mNN]`` (model setting)
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``IND``
      - ``Betriebszustand``
+     - ``Operating status``
      - ``[]``
    * - ``M``
      - ``Massenstrom``
+     - ``Mass flow``
      - ``[kg/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``PLUFT``
      - ``Druck im Luftvolumen``
+     - ``Air volume pressure``
      - ``[bar,a]``
    * - ``QM``
      - ``Durchfluss``
-     - ``[m3/h]``
+     - ``Flow rate``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``RHO``
      - ``Dichte``
+     - ``Density``
      - ``[kg/m3]``
    * - ``T``
      - ``Fluidtemperatur``
+     - ``Fluid temperature``
      - ``[°C]``
    * - ``TLUFT``
      - ``Temperatur im Luftvolumen``
+     - ``Air volume temperature``
      - ``[°C]``
    * - ``V``
      - ``Strömungsgeschwindigkeit Anschluss``
+     - ``Flow velocity connection``
      - ``[m/s]``
    * - ``VOL``
      - ``Wasservolumen``
+     - ``Water volume``
      - ``[m3]``
    * - ``VOLLUFT``
      - ``Luftvolumen``
+     - ``Air volume``
      - ``[m3]``
    * - ``VOLLUFT1``
      - ``Luftvolumen unter Tauchrohr``
+     - ``Air volume under immersion tube``
      - ``[m3]``
    * - ``WALTER``
      - ``Wasseralter``
+     - ``Water age``
      - ``[h]``
    * - ``WST``
      - ``Wasserstand``
+     - ``Water level``
      - ``[m]``
 
 BREF
@@ -1190,66 +1267,87 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``DH``
      - ``Differenzdruckhöhe``
-     - ``[m]``
+     - ``Differential pressure head``
+     - ``[m]`` (model setting)
    * - ``DP``
      - ``Differenzdruck``
+     - ``Differential pressure``
      - ``[bar]``
    * - ``DPH``
      - ``Reibungsdruckverlust/-druckverlusthöhe``
-     - ``[bar]``
+     - ``Friction pressure loss/head loss (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``DPHSOLL``
      - ``Sollwert Differenzdruck/-druckhöhe``
-     - ``[bar]``
+     - ``Setpoint differential pressure/pressure head``
+     - ``[bar]`` (model setting)
    * - ``DPSOLL``
      - ``Sollwert Differenzdruck``
+     - ``Differential pressure setpoint``
      - ``[bar]``
    * - ``DSI``
      - ``dynamische Stützkraft Knoten I``
+     - ``Dynamic support force Node I``
      - ``[N|kN|MN]``
    * - ``DSK``
      - ``dynamische Stützkraft Knoten K``
+     - ``Dynamic support force Node K``
      - ``[N|kN|MN]``
    * - ``FS``
      - ``dynamische axiale Last``
+     - ``Dynamic axial load``
      - ``[N|kN|MN]``
    * - ``HR``
      - ``Reibungsdruckverlusthöhe``
-     - ``[m]``
+     - ``Friction head loss (unsure translation)``
+     - ``[m]`` (model setting)
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``KV``
      - ``KV-Wert``
+     - ``KV value``
      - ``[m3/h]``
    * - ``M``
      - ``Massenstrom``
+     - ``Mass flow``
      - ``[kg/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``PHI``
      - ``Reglerstellung``
+     - ``Controller position``
      - ``[%]``
    * - ``PR``
      - ``Reibungsdruckverlust``
+     - ``Friction pressure loss``
      - ``[bar]``
    * - ``QM``
      - ``Durchfluss``
-     - ``[m3/h]``
+     - ``Flow rate``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``RHO``
      - ``Dichte``
+     - ``Density``
      - ``[kg/m3]``
    * - ``SWVT``
      - ``Name Sollwerttabelle``
+     - ``Name setpoint table``
      - ``[3Sname]``
    * - ``V``
      - ``Strömungsgeschwindigkeit``
+     - ``Flow velocity``
      - ``[m/s]``
    * - ``ZETA``
      - ``Verlustbeiwert, berechnet``
+     - ``Loss coefficient, calculated``
      - ``[]``
 
 DTRO
@@ -1843,24 +1941,31 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``OA``
      - ``Obere Alarmgrenze überschritten``
+     - ``Upper alarm limit exceeded``
      - ``[]``
    * - ``OW``
      - ``Obere Warngrenze überschritten``
+     - ``Upper warning limit exceeded``
      - ``[]``
    * - ``UA``
      - ``Untere Alarmgrenze unterschritten``
+     - ``Lower alarm limit undershot``
      - ``[]``
    * - ``UW``
      - ``Untere Warngrenze unterschritten``
+     - ``Lower warning limit undershot``
      - ``[]``
    * - ``WERT``
      - ``Sollwert``
+     - ``Set point``
      - ``[unitX]``
 
 FQPS
@@ -1967,42 +2072,55 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``SWVTCHLORID``
      - ``Name Sollwerttabelle Chlorid``
+     - ``Name Setpoint table chloride``
      - ``[3Sname]``
    * - ``SWVTEISENFILT``
-     - 
-     - 
+     - ``Name Sollw.-Tabelle Eisengehalt Filtrat``
+     - ``Name Target value table Iron content in filtrate``
+     - ``[3Sname]``
    * - ``SWVTEISENGES``
      - ``Name Sollwerttabelle Eisengehalt gesamt``
+     - ``Name Target value table Total iron content``
      - ``[3Sname]``
    * - ``SWVTHI``
      - ``Name Sollwerttabelle Heizwert``
+     - ``Name Setpoint table Calorific value``
      - ``[3Sname]``
    * - ``SWVTHS``
      - ``Name Sollwerttabelle Brennwert``
+     - ``Name Setpoint table Calorific value``
      - ``[3Sname]``
    * - ``SWVTLEITFAEH``
      - ``Name Sollwerttabelle Leitfähigkeit``
+     - ``Name Setpoint table conductivity``
      - ``[3Sname]``
    * - ``SWVTMN``
      - ``Name Sollwerttabelle Methanzahl``
+     - ``Name Setpoint table Methane number``
      - ``[3Sname]``
    * - ``SWVTPHWERT``
      - ``Name Sollwerttabelle PH-Wert``
+     - ``Name Setpoint table PH value``
      - ``[3Sname]``
    * - ``SWVTRHON``
      - ``Name Sollwerttabelle Normdichte``
+     - ``Name Setpoint table standard density``
      - ``[3Sname]``
    * - ``SWVTSULFAT``
      - ``Name Sollwerttabelle Sulfat``
+     - ``Name Setpoint table sulphate``
      - ``[3Sname]``
    * - ``SWVTTEMP``
      - ``Name Sollwerttabelle Temperatur``
+     - ``Name Setpoint table temperature``
      - ``[3Sname]``
 
 FQPS_BZ
@@ -2416,147 +2534,195 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``DH_KALT``
+     - 
      - 
      - 
    * - ``DH_MIX``
      - 
      - 
+     - 
    * - ``DH_WARM``
+     - 
      - 
      - 
    * - ``DPH_ES``
      - ``Differenzdruck Einspeiser``
-     - ``[bar]``
+     - ``Differential pressure feeder``
+     - ``[bar]`` (model setting)
    * - ``DPH_VB``
      - ``Differenzdruck Abnehmer``
-     - ``[bar]``
+     - ``Differential pressure consumer (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``DTLEER``
+     - 
      - 
      - 
    * - ``ETA_PU``
      - ``Wirkungsgrad Einspeisepumpe``
+     - ``Feed pump efficiency``
      - ``[]``
    * - ``GGLOB``
      - ``Globalstrahlung``
+     - ``Global radiation``
      - ``[W/m²]``
    * - ``GKOLL``
      - ``Strahlung auf Kollektorebene``
+     - ``Radiation on the collector plane (unsure translation)``
      - ``[W/m²]``
    * - ``H_MIX``
      - 
      - 
+     - 
    * - ``H_PU``
      - ``Förderhöhe Einspeisepumpe``
+     - ``Delivery head feed pump``
      - ``[m]``
    * - ``H_WS``
      - ``FreeTTES: Wasserstand``
+     - ``FreeTTES: water level (unsure translation)``
      - ``[m]``
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``MAINELEMENT``
+     - 
      - 
      - 
    * - ``MMAXBL``
      - 
      - 
+     - 
    * - ``MMAXEL``
+     - 
      - 
      - 
    * - ``MMIN``
      - 
      - 
+     - 
    * - ``N_PU``
      - ``Drehzahl Einspeisepumpe``
+     - ``Feed pump speed``
      - ``[1/min]``
    * - ``P_PU``
      - ``Hydraulische Leistung Einspeisepumpe``
+     - ``Hydraulic power feed pump``
      - ``[kW]``
    * - ``QM``
      - ``Durchfluss zum Netz``
-     - ``[t/h]``
+     - ``Flow to the network (unsure translation)``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QM_ES``
      - ``Durchfluss Einspeiser/Pumpe``
-     - ``[t/h]``
+     - ``Flow rate feeder/pump``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QM_PR``
      - ``Durchfluss Überströmer``
-     - ``[t/h]``
+     - ``Flow overflow``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QM_VB``
      - ``Durchfluss Abnehmer``
-     - ``[t/h]``
+     - ``Flow rate consumer``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QSP``
      - ``Wärmeinhalt``
+     - ``Heat content``
      - ``[kWh]``
    * - ``QSPREL``
      - ``Relativer Wärmeinhalt``
+     - ``Relative heat content``
      - ``[%]``
    * - ``QV_BODEN``
      - 
      - 
+     - 
    * - ``QV_DR``
      - ``FreeTTES: Wärmegewinn Dampfraum``
+     - ``FreeTTES: heat gain steam space (unsure translation)``
      - ``[kW]``
    * - ``QV_MANTEL``
+     - 
      - 
      - 
    * - ``QV_TOTAL``
      - 
      - 
+     - 
    * - ``Q_PU``
      - ``Volumenstrom Einspeisepumpe``
+     - ``Volume flow feed pump``
      - ``[m³/h]``
    * - ``TDIFFO``
+     - 
      - 
      - 
    * - ``TDIFFU``
      - 
      - 
+     - 
    * - ``TRL``
      - ``Rücklauftemperatur``
+     - ``Return temperature``
      - ``[°C]``
    * - ``TRS``
      - ``Rückspeisetemperatur``
+     - ``Return temperature``
      - ``[°C]``
    * - ``TSP``
      - ``Speisetemperatur``
+     - ``Feed temperature (unsure translation)``
      - ``[°C]``
    * - ``TVEC``
      - ``FreeTTES Speichergitter: Temp.-Profil``
+     - ``FreeTTES storage grid: temperature profile (unsure translation)``
      - ``[°C]``
    * - ``TVL``
      - ``Vorlauftemperatur``
+     - ``Flow temperature``
      - ``[°C]``
    * - ``T_KALT``
+     - 
      - 
      - 
    * - ``T_MIX``
      - 
      - 
+     - 
    * - ``T_WARM``
+     - 
      - 
      - 
    * - ``W``
      - ``Wärmeleistung zum Netz``
+     - ``Heat output to the network (unsure translation)``
      - ``[kW]``
    * - ``WKOLL``
      - ``Strahlungsleistung auf Kollektorfläche``
+     - ``Radiant power on collector surface``
      - ``[kW]``
    * - ``W_ES``
      - ``Wärmeleistung Einspeiser``
+     - ``Heat output feeder``
      - ``[kW]``
    * - ``W_FS``
      - ``Wärmeleistung Frostschutz``
+     - ``Heat output frost protection``
      - ``[kW]``
    * - ``W_PR``
      - ``Überschüssige Wärmeleistung``
+     - ``Excess heat output``
      - ``[kW]``
    * - ``W_RO``
      - ``Wärmeverlustleistung Rohrleitungen``
+     - ``Heat dissipation of pipelines``
      - ``[kW]``
    * - ``W_VB``
      - ``Wärmeleistung Abnehmer``
+     - ``Heat output consumer``
      - ``[kW]``
 
 FWES
@@ -2639,66 +2805,87 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``DH``
      - ``Differenzdruckhöhe``
-     - ``[m]``
+     - ``Differential pressure head``
+     - ``[m]`` (model setting)
    * - ``DP``
      - ``Differenzdruck``
+     - ``Differential pressure``
      - ``[bar]``
    * - ``DPH``
      - ``Reibungsdruckverlust/-druckverlusthöhe``
-     - ``[bar]``
+     - ``Friction pressure loss/head loss (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``IHYTYP``
      - ``Hydraulische Fahrweise``
+     - ``Hydraulic operating mode (unsure translation)``
      - ``[]``
    * - ``ITHTYP``
      - ``Thermische Fahrweise``
+     - ``Thermal operating mode (unsure translation)``
      - ``[]``
    * - ``M``
      - ``Massenstrom``
+     - ``Mass flow``
      - ``[kg/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``QM``
      - ``Durchfluss``
-     - ``[t/h]``
+     - ``Flow rate``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``RHOI``
      - ``Zulaufdichte``
+     - ``Feed density``
      - ``[kg/m3]``
    * - ``RHOK``
      - ``Speisedichte``
+     - ``Feed density``
      - ``[kg/m3]``
    * - ``TEVT``
      - ``Name Zeittabelle Speisetemperatur``
+     - ``Name time table feed temperature (unsure translation)``
      - ``[3Sname]``
    * - ``TI``
      - ``Zulauftemperatur``
+     - ``Inlet temperature``
      - ``[°C]``
    * - ``TK``
      - ``Speisetemperatur``
+     - ``Feed temperature (unsure translation)``
      - ``[°C]``
    * - ``TKON``
      - ``Konstante Speisetemperatur``
+     - ``Constant feed temperature``
      - ``[°C]``
    * - ``V``
      - ``Strömungsgeschwindigkeit``
+     - ``Flow velocity``
      - ``[m/s]``
    * - ``W``
      - ``Wärmeleistung``
+     - ``Heat output``
      - ``[kW]``
    * - ``W0``
      - ``Wärmeleistung konstant``
+     - ``Heat output constant``
      - ``[kW]``
    * - ``WEVT``
      - ``Name Zeittabelle Wärmeleistung``
+     - ``Name Time table Heat output``
      - ``[3Sname]``
    * - ``WSOLL``
      - ``Sollwert Wärmeleistung``
+     - ``Setpoint heat output``
      - ``[kW]``
 
 FWVB
@@ -2835,114 +3022,151 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``DH``
      - ``Differenzdruckhöhe``
-     - ``[m]``
+     - ``Differential pressure head``
+     - ``[m]`` (model setting)
    * - ``DP``
      - ``Differenzdruck``
+     - ``Differential pressure``
      - ``[bar]``
    * - ``DPH``
      - ``Reibungsdruckverlust/-druckverlusthöhe``
-     - ``[bar]``
+     - ``Friction pressure loss/head loss (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``INDUV``
      - ``Indikator Unterversorgung``
+     - ``Indicator undersupply``
      - ``[]``
    * - ``LFH``
      - ``Hydraulischer Lastfaktor``
+     - ``Hydraulic load factor``
      - ``[]``
    * - ``LFKT``
      - ``Name Lastgangtabelle``
+     - ``Name load profile table``
      - ``[3Sname]``
    * - ``LFT``
      - ``Thermischer Lastfaktor``
+     - ``Thermal load factor``
      - ``[]``
    * - ``M``
      - ``Massenstrom``
+     - ``Mass flow``
      - ``[kg/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``MHYUV``
      - ``Mengendefizit aus hydr. Unterversorgung``
-     - ``[t/h]``
+     - ``Quantity deficit from hydr. Undersupply``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``MSOLL``
      - ``Sollmassenstrom``
+     - ``Target mass flow``
      - ``[kg/s]``
    * - ``MTHUV``
      - ``Mengendefizit aus therm. Unterversorgung``
-     - ``[t/h]``
+     - ``Quantity deficit due to thermal undersupply``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``P1``
      - ``Druck hinter VL Armatur``
+     - ``Pressure behind supply valve (unsure translation)``
      - ``[bar]``
    * - ``P2``
      - ``Druck vor RL Armatur``
+     - ``Pressure before return valve (unsure translation)``
      - ``[bar]``
    * - ``P3``
      - ``Druck am kompressiblen Volumen``
+     - ``Pressure at compressible volume``
      - ``[bar]``
    * - ``PH1``
      - ``Druck hinter VL Armatur``
-     - ``[bar]``
+     - ``Pressure behind supply valve (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``PH2``
      - ``Druck vor RL Armatur``
-     - ``[bar]``
+     - ``Pressure before return valve (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``PH3``
      - ``Druck am kompressiblen Volumen``
-     - ``[bar]``
+     - ``Pressure at compressible volume``
+     - ``[bar]`` (model setting)
    * - ``PHIRL``
      - ``Stellung RL Armatur``
+     - ``Position return valve (unsure translation)``
      - ``[%]``
    * - ``PHIVL``
      - ``Stellung VL Armatur``
+     - ``Position supply valve (unsure translation)``
      - ``[%]``
    * - ``QM``
      - ``Durchfluss``
-     - ``[t/h]``
+     - ``Flow rate``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QM13``
      - ``Abzw. Durchfl. in Richtung kompress. Vol``
-     - ``[t/h]``
+     - ``Branching flow in the direction of compressible volume``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QM31``
      - ``Zulaufdurchfluss kompressibles Volumen``
-     - ``[t/h]``
+     - ``Inlet flow compressible volume``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QMI``
      - ``Durchfluss Vorlauf``
-     - ``[t/h]``
+     - ``Flow rate supply (unsure translation)``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QMK``
      - ``Durchfluss Rücklauf``
-     - ``[t/h]``
+     - ``Flow rate return``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QVAR``
      - ``Name Zeittabelle Durchfluss``
+     - ``Name Time table Flow rate``
      - ``[3Sname]``
    * - ``RHOI``
      - ``Dichte Vorlauf``
+     - ``Density supply (unsure translation)``
      - ``[kg/m3]``
    * - ``RHOK``
      - ``Dichte Rücklauf``
+     - ``Density return``
      - ``[kg/m3]``
    * - ``TI``
      - ``Vorlauftemperatur``
+     - ``Flow temperature``
      - ``[°C]``
    * - ``TK``
      - ``Rückspeisetemperatur``
+     - ``Return temperature``
      - ``[°C]``
    * - ``TVMIN``
      - ``Minimale Vorlauftemperatur``
+     - ``Minimum flow temperature``
      - ``[]``
    * - ``W``
      - ``Wärmeleistung``
+     - ``Heat output``
      - ``[kW]``
    * - ``WHYUV``
      - ``Wärmedefizit aus hydr. Unterversorgung``
+     - ``Heat deficit from hydr. Undersupply``
      - ``[kW]``
    * - ``WSOLL``
      - ``Sollwert Wärmeleistung``
+     - ``Setpoint heat output``
      - ``[kW]``
    * - ``WTHUV``
      - ``Wärmedefizit aus therm. Unterversorgung``
+     - ``Heat deficit from thermal undersupply``
      - ``[kW]``
 
 FWWU
@@ -3055,84 +3279,111 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``AKTIV``
      - ``Aktivitätszustand``
+     - ``Activity state``
      - ``[]``
    * - ``C1``
      - ``Verhältnis Wärmekapazitätsströme W1/W2``
+     - ``Ratio heat capacity flows W1/W2``
      - ``[]``
    * - ``C2``
      - ``Verhältnis Wärmekapazitätsströme W2/W1``
+     - ``Ratio heat capacity flows W2/W1``
      - ``[]``
    * - ``EPS1``
      - ``Temperaturänderung primär``
+     - ``Temperature change primary``
      - ``[]``
    * - ``EPS2``
      - ``Temperaturänderung sekundär``
+     - ``Temperature change secondary``
      - ``[]``
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``INDUV``
      - ``Indikator Unterversorgung``
+     - ``Indicator undersupply``
      - ``[]``
    * - ``KA``
      - ``Übertragungsfähigkeit``
+     - ``Transfer capability``
      - ``[kW/K]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``NTU1``
      - ``Übertragungsfähigkeit (NTU) primär``
+     - ``Transfer capability (NTU) primary``
      - ``[]``
    * - ``NTU2``
      - ``Übertragungsfähigkeit (NTU) sekundär``
+     - ``Transfer capability (NTU) secondary``
      - ``[]``
    * - ``NU1``
      - ``Nußelt-Zahl primär``
+     - ``Nusselt number primary``
      - ``[]``
    * - ``NU2``
      - ``Nußelt-Zahl sekundär``
+     - ``Nusselt number secondary``
      - ``[]``
    * - ``PR1``
      - ``Prandtl-Zahl primär``
+     - ``Prandtl number primary``
      - ``[]``
    * - ``PR2``
      - ``Prandtl-Zahl sekundär``
+     - ``Prandtl number secondary``
      - ``[]``
    * - ``Q``
      - ``Übertragungsleistung``
+     - ``Transmission power``
      - ``[kW]``
    * - ``RE1``
      - ``Reynolds-Zahl primär``
+     - ``Reynolds number primary``
      - ``[]``
    * - ``RE2``
      - ``Reynolds-Zahl sekundär``
+     - ``Reynolds number secondary``
      - ``[]``
    * - ``T1AUS``
      - ``Austrittstemperatur primär``
+     - ``Primary outlet temperature``
      - ``[°C]``
    * - ``T1EIN``
      - ``Eintrittstemperatur primär``
+     - ``Primary inlet temperature``
      - ``[°C]``
    * - ``T2AUS``
      - ``Austrittstemperatur sekundär``
+     - ``Outlet temperature secondary``
      - ``[°C]``
    * - ``T2EIN``
      - ``Eintrittstemperatur sekundär``
+     - ``Inlet temperature secondary``
      - ``[°C]``
    * - ``THETA``
      - ``Dimensionslose mittlere Temperaturdiff.``
+     - ``Dimensionless mean temperature diff.``
      - ``[]``
    * - ``TMLOG``
      - ``Mittlere Temperaturdifferenz``
+     - ``Mean temperature difference``
      - ``[K]``
    * - ``W1``
      - ``Wärmekapazitätsstrom primär``
+     - ``Heat capacity flow primary``
      - ``[kJ/(s K)]``
    * - ``W2``
      - ``Wärmekapazitätsstrom sekundär``
+     - ``Heat capacity flow secondary``
      - ``[kJ/(s K)]``
 
 GKMP
@@ -3481,39 +3732,51 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``EINAUS``
      - ``Heizer/Kühler ein/aus``
+     - ``Heater/cooler on/off``
      - ``[]``
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``M``
      - ``Massenstrom``
+     - ``Mass flow``
      - ``[kg/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``P``
      - ``Leistung``
+     - ``Power``
      - ``[kW]``
    * - ``PE``
      - ``Energieverbrauch``
+     - ``Energy consumption``
      - ``[kW]``
    * - ``PI``
      - ``Eingangsdruck``
+     - ``Inlet pressure``
      - ``[bar]``
    * - ``PK``
      - ``Ausgangsdruck``
+     - ``Outlet pressure``
      - ``[bar]``
    * - ``QN``
      - ``Durchfluss``
+     - ``Flow rate``
      - ``[Nm3/h]``
    * - ``TI``
      - ``Eingangstemperatur``
+     - ``Inlet temperature (unsure translation)``
      - ``[°C]``
    * - ``TK``
      - ``Ausgangstemperatur``
+     - ``Outlet temperature (unsure translation)``
      - ``[°C]``
 
 HAUS
@@ -3659,42 +3922,55 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``BCTYP``
      - ``Verhalten, Funktion, Bedingung``
+     - ``Behaviour, function, condition``
      - ``[]``
    * - ``IAKTIV``
      - ``Aktivität``
+     - ``Activity``
      - ``[]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``PHR``
      - ``Reibungsdruckverlust Hydrant``
+     - ``Friction pressure loss hydrant``
      - ``[bar]``
    * - ``PHR_ROHR``
      - ``Reibungsdruckverlust Anschlussleitung``
+     - ``Friction pressure loss connecting line``
      - ``[bar]``
    * - ``PHSOLL``
      - ``Solldruck am Einbindepunkt``
+     - ``Setpoint pressure at the connection point (unsure translation)``
      - ``[bar]``
    * - ``PH_EINB``
      - ``Druck am Einbindepunkt``
+     - ``Pressure at the connection point (unsure translation)``
      - ``[bar]``
    * - ``PH_ENTN``
      - ``Druck am Entnahmepunkt``
+     - ``Pressure at the tapping point``
      - ``[bar]``
    * - ``PH_MIN``
      - ``Mindest- oder Solldruck am Entnahmepunkt``
+     - ``Minimum or set pressure at the tapping point``
      - ``[bar]``
    * - ``QM``
      - ``Entnahmemenge``
+     - ``Withdrawal quantity``
      - ``[m3/h]``
    * - ``QSOLL``
      - ``Sollentnahmemenge``
+     - ``Target withdrawal quantity``
      - ``[m3/h]``
    * - ``UV``
      - ``Entnahmeleistung``
+     - ``Withdrawal capacity``
      - ``[%]``
 
 KLAP
@@ -3765,57 +4041,75 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``DH``
      - ``Differenzdruckhöhe``
-     - ``[m]``
+     - ``Differential pressure head``
+     - ``[m]`` (model setting)
    * - ``DP``
      - ``Differenzdruck``
+     - ``Differential pressure``
      - ``[bar]``
    * - ``DSI``
      - ``dynamische Stützkraft Knoten I``
+     - ``Dynamic support force Node I``
      - ``[N|kN|MN]``
    * - ``DSK``
      - ``dynamische Stützkraft Knoten K``
+     - ``Dynamic support force Node K``
      - ``[N|kN|MN]``
    * - ``FS``
      - ``dynamische axiale Last``
+     - ``Dynamic axial load``
      - ``[N|kN|MN]``
    * - ``HR``
      - ``Reibungsdruckverlusthöhe``
-     - ``[m]``
+     - ``Friction head loss (unsure translation)``
+     - ``[m]`` (model setting)
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``KV``
      - ``KV-Wert``
+     - ``KV value``
      - ``[m3/h]``
    * - ``M``
      - ``Massenstrom``
+     - ``Mass flow``
      - ``[kg/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``PHI``
      - ``Stellung``
+     - ``Position``
      - ``[%]``
    * - ``PHR``
      - ``Reibungsdruckverlust/-druckverlusthöhe``
-     - ``[bar]``
+     - ``Friction pressure loss/head loss (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``PR``
      - ``Reibungsdruckverlust``
+     - ``Friction pressure loss``
      - ``[bar]``
    * - ``QM``
      - ``Durchfluss``
-     - ``[m3/h]``
+     - ``Flow rate``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``RHO``
      - ``Dichte``
+     - ``Density``
      - ``[kg/m3]``
    * - ``V``
      - ``Strömungsgeschwindigkeit``
+     - ``Flow velocity``
      - ``[m/s]``
    * - ``ZETA``
      - ``Verlustbeiwert``
+     - ``Loss coefficient``
      - ``[]``
 
 KNOT
@@ -3916,225 +4210,299 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``BCIND``
      - ``Indikator Rand (Summencode)``
+     - ``Boundary indicator (sum code) (unsure translation)``
      - ``[]``
    * - ``BCIND_CALC``
      - ``Indikator Rand Berechnet``
+     - ``Boundary indicator calculated (unsure translation)``
      - ``[]``
    * - ``BCIND_FLOW``
      - ``Indikator Rand Durchfluss``
+     - ``Boundary indicator flow (unsure translation)``
      - ``[]``
    * - ``BCIND_MODEL``
      - ``Indikator Rand Modelliert``
+     - ``Boundary indicator modelled (unsure translation)``
      - ``[]``
    * - ``BCIND_SOURCE``
      - ``Indikator Rand Herkunft``
+     - ``Boundary indicator origin (unsure translation)``
      - ``[]``
    * - ``BCIND_TYPE``
      - ``Indikator Rand Typ``
+     - ``Boundary indicator type (unsure translation)``
      - ``[]``
    * - ``CHLORID``
      - ``Chlorid``
+     - ``Chloride``
      - ``[mg/l]``
    * - ``CP``
      - ``Spezifische Wärmekapazität``
+     - ``Specific heat capacity``
      - ``[kJ/kg/K]``
    * - ``DP``
      - ``Differenzdruck zwischen VL und RL``
-     - ``[bar]``
+     - ``Differential pressure between supply and return (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``DPH``
      - ``Differenzdruck zwischen VL und RL``
-     - ``[bar]``
+     - ``Differential pressure between supply and return (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``DYNVISKO``
      - ``Dynamische Viskosität``
+     - ``Dynamic viscosity``
      - ``[kg/m/s]``
    * - ``EH``
      - ``Energiehöhe``
+     - ``Energy head (unsure translation)``
      - ``[mNN]``
    * - ``EISENFILT``
      - ``Eisengehalt im Filtrat``
+     - ``Iron content in the filtrate``
      - ``[mg/l]``
    * - ``EISENGES``
      - ``Eisengehalt gesamt``
+     - ``Total iron content``
      - ``[mg/l]``
    * - ``ESQUELLSP``
      - ``Einspeiserquellspektrum``
+     - ``Feed source spectrum``
      - ``[%]``
    * - ``FITT_ANGLE``
      - ``Formstück: Winkel``
+     - ``Fitting: angle (unsure translation)``
      - ``[°]``
    * - ``FITT_BASTYPE``
      - ``Formstück: Typ``
+     - ``Fitting: Type``
      - ``[]``
    * - ``FITT_DP1``
      - ``Formstück: Druckverlust am VBEL1``
-     - ``[bar]``
+     - ``Fitting: Pressure loss at connecting element 1``
+     - ``[bar]`` (model setting)
    * - ``FITT_DP2``
      - ``Formstück: Druckverlust am VBEL 2``
-     - ``[bar]``
+     - ``Fitting: Pressure loss at the connecting element 2``
+     - ``[bar]`` (model setting)
    * - ``FITT_DP3``
      - ``Formstück: Druckverlust am VBEL 3``
-     - ``[bar]``
+     - ``Fitting: Pressure loss at the connecting element 3``
+     - ``[bar]`` (model setting)
    * - ``FITT_STATE``
      - ``Formstück: Indikator Fließzustand``
+     - ``Fitting: flow state indicator (unsure translation)``
      - ``[]``
    * - ``FITT_SUBTYPE``
      - ``Formstück: Details``
+     - ``Fitting: details (unsure translation)``
      - ``[3Sname]``
    * - ``FITT_VBTYPE1``
      - ``Formstück: Typ Verbindungselement 1``
+     - ``Fitting: Type Connecting element 1``
      - ``[3Sname]``
    * - ``FITT_VBTYPE2``
      - ``Formstück: Typ Verbindungselement 2``
+     - ``Fitting: Type Connecting element 2``
      - ``[3Sname]``
    * - ``FITT_VBTYPE3``
      - ``Formstück: Typ Verbindungselement 3``
+     - ``Fitting: Type Connecting element 3``
      - ``[3Sname]``
    * - ``FITT_ZETA1``
      - ``Formstück: Einzelverlustbeiw. am VBEL 1``
+     - ``Fitting: minor loss coefficient at connecting element 1 (unsure translation)``
      - ``[]``
    * - ``FITT_ZETA2``
      - ``Formstück: Einzelverlustbeiw. am VBEL 2``
+     - ``Fitting: minor loss coefficient at connecting element 2 (unsure translation)``
      - ``[]``
    * - ``FITT_ZETA3``
      - ``Formstück: Einzelverlustbeiw. am VBEL 3``
+     - ``Fitting: minor loss coefficient at connecting element 3 (unsure translation)``
      - ``[]``
    * - ``FSTF_NAME``
      - ``Name der Stoffwertegruppe``
+     - ``Name of the fluid property group (unsure translation)``
      - ``[3Sname]``
    * - ``GMIX_NAME``
      - ``Name des Gasgemisches``
+     - ``Name of the gas mixture``
      - ``[3Sname]``
    * - ``H``
      - ``Druckhöhe``
-     - ``[mNN]``
+     - ``Pressure head``
+     - ``[mNN]`` (model setting)
    * - ``HI``
      - ``Heizwert``
+     - ``Calorific value``
      - ``[kWh/Nm3]``
    * - ``HMAX_INST``
      - ``Druckhöhenmaximum instationär``
-     - ``[mNN]``
+     - ``Pressure head maximum transient``
+     - ``[mNN]`` (model setting)
    * - ``HMIN_INST``
      - ``Druckhöhenminimum instationär``
-     - ``[mNN]``
+     - ``Pressure head minimum transient``
+     - ``[mNN]`` (model setting)
    * - ``HS``
      - ``Brennwert``
+     - ``Calorific value``
      - ``[kWh/Nm3]``
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``INDUV``
      - ``Indikator Unterversorgung``
+     - ``Indicator undersupply``
      - ``[]``
    * - ``K``
      - ``Kompressibilitätszahl K``
+     - ``Compressibility number K``
      - ``[]``
    * - ``KP``
      - ``Kompressibilitätszahl Kp``
+     - ``Compressibility number Kp``
      - ``[]``
    * - ``KT``
      - ``Kompressibilitätszahl KT``
+     - ``Compressibility number KT``
      - ``[]``
    * - ``LEITFAEH``
      - ``Leitfähigkeit``
+     - ``Conductivity``
      - ``[muS/cm]``
    * - ``LFAKTAKT``
      - ``Aktueller Lastfaktor``
+     - ``Current load factor``
      - ``[]``
    * - ``LFKT``
      - ``Name Lastgangtabelle``
+     - ``Name load profile table``
      - ``[3Sname]``
    * - ``M``
      - ``Externer Massenstrom``
+     - ``External mass flow``
      - ``[kg/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``MN``
      - ``Methanzahl``
+     - ``Methane number``
      - ``[]``
    * - ``P``
      - ``Druck``
+     - ``Pressure (unsure translation)``
      - ``[bar,a]``
    * - ``PDAMPF``
      - ``Dampfdruck``
+     - ``Vapour pressure``
      - ``[bar,a]``
    * - ``PH``
      - ``Druck``
-     - ``[bar]``
+     - ``Pressure (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``PHMINMAXDIF``
      - ``Druckabweichung zum Mindestdruck``
-     - ``[bar]``
+     - ``Pressure deviation from the minimum pressure``
+     - ``[bar]`` (model setting)
    * - ``PHWERT``
      - ``pH-Wert``
+     - ``pH value``
      - ``[]``
    * - ``PH_EIN``
      - ``Druck in Eingabeeinheiten``
-     - ``[bar]``
+     - ``Pressure in input units``
+     - ``[bar]`` (model setting)
    * - ``PH_MIN``
      - ``Mindestknotendruck bei Entnahme``
-     - ``[bar]``
+     - ``Minimum node pressure at withdrawal (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``PMAX_INST``
      - ``Druckmaximum instationär``
+     - ``Pressure maximum transient``
      - ``[bar,a]``
    * - ``PMIN_INST``
      - ``Druckminimum instationär``
+     - ``Pressure minimum transient``
      - ``[bar,a]``
    * - ``PVAR``
      - ``Name Zeittabelle Druck-/Druckhöhe``
+     - ``Name Time table Pressure/pressure head``
      - ``[3Sname]``
    * - ``Q2``
      - ``Externer Volumenstrom (altern. Einheit)``
-     - ``[IDQM,5]``
+     - ``External volume flow (altern. unit)``
+     - (model setting)
    * - ``QM``
      - ``Externer Durchfluss``
-     - ``[m3/h]``
+     - ``External flow``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QMABS``
      - ``Externer Durchfluss Absolutbetrag``
-     - ``[m3/h]``
+     - ``External flow Absolute amount``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QVAR``
      - ``Name Zeittabelle Durchfluss``
+     - ``Name Time table Flow rate``
      - ``[3Sname]``
    * - ``RHO``
      - ``Dichte``
+     - ``Density``
      - ``[kg/m3]``
    * - ``RHON``
      - ``Normdichte``
+     - ``Standard density``
      - ``[kg/m3]``
    * - ``RHONQUAL``
      - ``Normdichte (Qualitätsparameter)``
+     - ``Standard density (quality parameter)``
      - ``[kg/m3]``
    * - ``SULFAT``
      - ``Sulfat``
+     - ``Sulphate``
      - ``[mg/l]``
    * - ``T``
      - ``Temperatur``
+     - ``Temperature``
      - ``[°C]``
    * - ``TE``
      - ``Einspeisetemperatur bei Zufluss``
+     - ``Inlet temperature at inflow``
      - ``[°C]``
    * - ``TEMP``
      - ``Temperatur (Wasserqualität)``
+     - ``Temperature (water quality)``
      - ``[°C]``
    * - ``TMAX_INST``
      - ``Temperaturmaximum instationär``
+     - ``Temperature maximum transient``
      - ``[°C]``
    * - ``TMIN_INST``
      - ``Temperaturminimum instationär``
+     - ``Temperature minimum transient``
      - ``[°C]``
    * - ``TTR``
      - ``Fluidalter``
+     - ``Fluid age``
      - ``[h]``
    * - ``VOLD``
      - ``Dampfvolumen``
+     - ``Steam volume``
      - ``[m3]``
    * - ``WALTER``
      - ``Wasseralter``
+     - ``Water age``
      - ``[h]``
    * - ``ZHKNR``
      - ``Nummer Zusammenhangskomponente``
+     - ``Connected component number (unsure translation)``
      - ``[]``
 
 KOMK
@@ -4315,72 +4683,95 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``DP``
      - ``Druckerhöhung``
+     - ``Pressure increase``
      - ``[bar]``
    * - ``DT``
      - ``Temperaturerhöhung``
+     - ``Temperature increase``
      - ``[K]``
    * - ``EINAUS``
      - ``Verdichter ein/aus``
+     - ``Compressor on/off``
      - ``[]``
    * - ``ETAP``
      - ``Prozess-Wirkungsgrad``
+     - ``Process efficiency``
      - ``[]``
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``IND``
      - ``Betriebsstatus``
+     - ``Operating status``
      - ``[]``
    * - ``INDANT``
      - ``Antriebsstatus``
+     - ``Drive status``
      - ``[]``
    * - ``M``
      - ``Massenstrom``
+     - ``Mass flow``
      - ``[kg/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``N``
      - ``Drehzahl``
+     - ``Speed``
      - ``[1/min]``
    * - ``P``
      - ``Leistung``
+     - ``Power``
      - ``[kW]``
    * - ``PE``
      - ``Energieverbrauch``
+     - ``Energy consumption``
      - ``[kW]``
    * - ``PI``
      - ``Ansaugdruck``
+     - ``Intake pressure``
      - ``[bar]``
    * - ``PK``
      - ``Ausgangsdruck``
+     - ``Outlet pressure``
      - ``[bar]``
    * - ``PMAX``
      - ``Maximal verfügbare Antriebsleistung``
+     - ``Maximum available drive power``
      - ``[kW]``
    * - ``PRATIO``
      - ``Verdichtungsverhältnis``
+     - ``Compression ratio``
      - ``[]``
    * - ``QN``
      - ``Durchfluss``
+     - ``Flow rate``
      - ``[(N)m3/h]``
    * - ``QNBG``
      - ``Brenngasverbrauch``
+     - ``Fuel gas consumption``
      - ``[(N)m3/h]``
    * - ``QNGES``
      - ``Durchfluss Kompressor Gesamtsystem``
+     - ``Flow rate compressor total system``
      - ``[(N)m3/h]``
    * - ``TI``
      - ``Ansaugtemperatur``
+     - ``Intake temperature``
      - ``[°C]``
    * - ``TK``
      - ``Ausgangstemperatur``
+     - ``Outlet temperature (unsure translation)``
      - ``[°C]``
    * - ``YP``
      - ``Prozess-Referenzarbeit``
+     - ``Process Reference Work``
      - ``[kJ/kg]``
 
 LAYR
@@ -4460,33 +4851,43 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``FWVB_DPHMIN``
      - ``Min. Differenzdruck Verbrauchergruppe``
-     - ``[bar]``
+     - ``Min. differential pressure consumer group``
+     - ``[bar]`` (model setting)
    * - ``FWVB_TVLMIN``
      - ``Min. VL-Temperatur Verbrauchergruppe``
+     - ``Min. supply temperature consumer group (unsure translation)``
      - ``[°C]``
    * - ``LF``
      - ``Tabellensollwert Lastfaktor``
+     - ``Table setpoint Load factor``
      - ``[]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``MFVHYUV``
      - ``Fehlmenge aus hydr. UV in VERB-Gruppe``
-     - ``[t/h]``
+     - ``Shortfall due to hydr. undersupply in the consumer group``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``MFVTHUV``
      - ``Fehlmenge aus therm. UV in VERB-Gruppe``
-     - ``[t/h]``
+     - ``Shortfall from ther. Undersupply in the consumer group``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``NFVHYUV``
      - ``Anzahl FWVB mit hydr. UV in VERB-Gruppe``
+     - ``Number of FWVB with hydr. undersupply in the consumer group``
      - ``[]``
    * - ``NFVTHUV``
      - ``Anzahl FWVB mit ther. UV in VERB-Gruppe``
+     - ``Number of FWVB with ther. Undersupply in the consumer group``
      - ``[]``
    * - ``TVMINMAX``
      - ``Max der erf. min. VL-Temp in VERB-Gruppe``
+     - ``Maximum of the required min. supply temperature in the consumer group (unsure translation)``
      - ``[°C]``
 
 LFKT_ROWT
@@ -4637,75 +5038,99 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``DH``
      - ``Differenzdruckhöhe``
-     - ``[m]``
+     - ``Differential pressure head``
+     - ``[m]`` (model setting)
    * - ``DP``
      - ``Differenzdruck``
+     - ``Differential pressure``
      - ``[bar]``
    * - ``DPH``
      - ``Reibungsdruckverlust/-druckverlusthöhe``
-     - ``[bar]``
+     - ``Friction pressure loss/head loss (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``DSI``
      - ``dynamische Stützkraft Knoten I``
+     - ``Dynamic support force Node I``
      - ``[N|kN|MN]``
    * - ``DSK``
      - ``dynamische Stützkraft Knoten K``
+     - ``Dynamic support force Node K``
      - ``[N|kN|MN]``
    * - ``FS``
      - ``dynamische axiale Last``
+     - ``Dynamic axial load``
      - ``[N|kN|MN]``
    * - ``HR``
      - ``Reibungsdruckverlusthöhe``
-     - ``[m]``
+     - ``Friction head loss (unsure translation)``
+     - ``[m]`` (model setting)
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``IND``
      - ``Betriebsart``
+     - ``Operating mode``
      - ``[]``
    * - ``KV``
      - ``KV-Wert``
+     - ``KV value``
      - ``[m3/h]``
    * - ``M``
      - ``Massenstrom``
+     - ``Mass flow``
      - ``[kg/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``PHI``
      - ``Reglerstellung``
+     - ``Controller position``
      - ``[%]``
    * - ``PHISOLL``
      - ``Sollwert Reglerstellung``
+     - ``Setpoint controller position``
      - ``[%]``
    * - ``PR``
      - ``Reibungsdruckverlust``
+     - ``Friction pressure loss``
      - ``[bar]``
    * - ``Q``
      - ``Volumenstrom``
+     - ``Volume flow``
      - ``[m3/s]``
    * - ``QM``
      - ``Durchfluss``
-     - ``[m3/h]``
+     - ``Flow rate``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QMSOLL``
      - ``Konstanter Sollwert Menge``
-     - ``[m3/h]``
+     - ``Constant setpoint quantity``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``RHO``
      - ``Dichte``
+     - ``Density``
      - ``[kg/m3]``
    * - ``SWVTPHI``
      - ``Name Sollwerttabelle Stellung``
+     - ``Name Setpoint table Position``
      - ``[3Sname]``
    * - ``SWVTQM``
      - ``Name Sollwerttabelle Durchfluss``
+     - ``Name Flow rate setpoint table``
      - ``[3Sname]``
    * - ``V``
      - ``Strömungsgeschwindigkeit``
+     - ``Flow velocity``
      - ``[m/s]``
    * - ``ZETA``
      - ``Verlustbeiwert``
+     - ``Loss coefficient``
      - ``[]``
 
 NRCV
@@ -4851,12 +5276,15 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``STELLUNG``
      - ``Stellung Auf/Zu``
+     - ``Open/Close position``
      - ``[]``
 
 OBEH
@@ -4945,54 +5373,71 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``DWST_DT``
      - ``Wasserstandsänderung``
+     - ``Water level change``
      - ``[m/h]``
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``M``
      - ``Massenstrom``
+     - ``Mass flow``
      - ``[kg/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``MEXT``
      - ``Massenstrom aus Behälterbefüllung``
+     - ``Mass flow from tank filling``
      - ``[kg/s]``
    * - ``QM``
      - ``Durchfluss``
-     - ``[m3/h]``
+     - ``Flow rate``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QMEXT``
      - ``Durchfluss aus Behälterbefüllung``
-     - ``[m3/h]``
+     - ``Flow from tank filling``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``RHO``
      - ``Dichte``
+     - ``Density``
      - ``[kg/m3]``
    * - ``T``
      - ``Fluidtemperatur``
+     - ``Fluid temperature``
      - ``[°C]``
    * - ``T0``
      - ``Anfangsfluidtemperatur``
+     - ``Initial fluid temperature``
      - ``[°C]``
    * - ``V``
      - ``Strömungsgeschwindigkeit Anschluss``
+     - ``Flow velocity connection``
      - ``[m/s]``
    * - ``VOL``
      - ``Wasservolumen``
+     - ``Water volume``
      - ``[m3]``
    * - ``WALTER``
      - ``Wasseralter``
+     - ``Water age``
      - ``[h]``
    * - ``WALTER0``
      - ``Anfangswasseralter``
+     - ``Initial water age``
      - ``[h]``
    * - ``WST``
      - ``Wasserstand``
+     - ``Water level``
      - ``[m]``
    * - ``WST0``
      - ``Anfangswasserstand``
+     - ``Initial water level``
      - ``[m]``
 
 OVAL
@@ -5212,63 +5657,83 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``BK``
      - ``Betriebskosten``
+     - ``Operating costs``
      - ``[EUR/h]``
    * - ``DH``
      - ``Förderhöhe``
+     - ``Pump head (unsure translation)``
      - ``[m]``
    * - ``DP``
      - ``Druckerhöhung``
+     - ``Pressure increase``
      - ``[bar]``
    * - ``DPH``
      - ``Druckerhöhung/Förderhöhe``
-     - ``[bar]``
+     - ``Pressure increase/head``
+     - ``[bar]`` (model setting)
    * - ``ETA``
      - ``Wirkungsgrad``
+     - ``Efficiency``
      - ``[]``
    * - ``IAKTIV``
      - ``Aktivität``
+     - ``Activity``
      - ``[]``
    * - ``INDPG``
      - ``Betriebsart``
+     - ``Operating mode``
      - ``[]``
    * - ``INDSTD``
      - ``Indikator Regelungsart``
+     - ``Indicator Control type``
      - ``[]``
    * - ``IZSTPG``
      - ``Zustand Restriktion``
+     - ``State Restriction``
      - ``[]``
    * - ``M``
      - ``Gesamtmassenstrom``
+     - ``Total mass flow``
      - ``[kg/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``NPUMPIST``
      - ``Anzahl eingesetzter Pumpen``
+     - ``Number of pumps used``
      - ``[]``
    * - ``NPUMPSOLL``
      - ``Anzahl aktiver Pumpen``
+     - ``Number of active pumps``
      - ``[]``
    * - ``PE``
      - ``Gesamtklemmleistung``
+     - ``Total electrical input power (unsure translation)``
      - ``[kW]``
    * - ``QM``
      - ``Gesamtdurchfluss``
-     - ``[m3/h]``
+     - ``Total flow``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``RART``
      - ``Name Regelungsart``
+     - ``Name Control type``
      - ``[3Sname]``
    * - ``RHO``
      - ``Dichte``
+     - ``Density``
      - ``[kg/m3]``
    * - ``W``
      - ``Sollwert zur Regelungsart``
+     - ``Setpoint for control mode``
      - ``[unitX]``
    * - ``X``
      - ``Istwert zur Regelungsart``
+     - ``Actual value for control mode``
      - ``[unitX]``
 
 PGRP_PUMP
@@ -5313,11 +5778,14 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``IAKTIV``
      - ``Aktivität``
+     - ``Activity``
      - ``[]``
    * - ``MAINELEMENT``
+     - 
      - 
      - 
 
@@ -5359,12 +5827,15 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``PHI``
      - ``Tabellensollwert Stellung``
+     - ``Table setpoint position``
      - ``[%]``
 
 PHI1_ROWT
@@ -5598,39 +6069,51 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``DH``
      - ``Differenzdruckhöhe``
-     - ``[m]``
+     - ``Differential pressure head``
+     - ``[m]`` (model setting)
    * - ``DP``
      - ``Differenzdruck``
+     - ``Differential pressure``
      - ``[bar]``
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``MI``
      - ``Massenstrom Knoten I``
+     - ``Mass flow node I``
      - ``[kg/s]``
    * - ``MK``
      - ``Massenstrom Knoten K``
+     - ``Mass flow node K``
      - ``[kg/s]``
    * - ``Q``
      - ``Volumenstrom``
+     - ``Volume flow``
      - ``[m3/s]``
    * - ``QM``
      - ``Durchfluss Knoten I``
-     - ``[m3/h]``
+     - ``Flow rate node I``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``RHOI``
      - ``Dichte Knoten I``
+     - ``Density node I``
      - ``[kg/m3]``
    * - ``RHOK``
      - ``Dichte Knoten K``
+     - ``Density node K (unsure translation)``
      - ``[kg/m3]``
    * - ``V``
      - ``Strömungsgeschwindigkeit``
+     - ``Flow velocity``
      - ``[m/s]``
 
 PLYG
@@ -5797,69 +6280,91 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``DH``
      - ``Differenzdruckhöhe``
-     - ``[m]``
+     - ``Differential pressure head``
+     - ``[m]`` (model setting)
    * - ``DP``
      - ``Differenzdruck``
+     - ``Differential pressure``
      - ``[bar]``
    * - ``DPH``
      - ``Reibungsdruckverlust/-druckverlusthöhe``
-     - ``[bar]``
+     - ``Friction pressure loss/head loss (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``DSI``
      - ``dynamische Stützkraft Knoten I``
+     - ``Dynamic support force Node I``
      - ``[N|kN|MN]``
    * - ``DSK``
      - ``dynamische Stützkraft Knoten K``
+     - ``Dynamic support force Node K``
      - ``[N|kN|MN]``
    * - ``FS``
      - ``dynamische axiale Last``
+     - ``Dynamic axial load``
      - ``[N|kN|MN]``
    * - ``HR``
      - ``Reibungsdruckverlusthöhe``
-     - ``[m]``
+     - ``Friction head loss (unsure translation)``
+     - ``[m]`` (model setting)
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``KV``
      - ``KV-Wert``
+     - ``KV value``
      - ``[m3/h]``
    * - ``M``
      - ``Massenstrom``
+     - ``Mass flow``
      - ``[kg/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``PH``
      - ``Istwert Druck/Druckhöhe``
-     - ``[bar]``
+     - ``Actual value pressure/pressure head``
+     - ``[bar]`` (model setting)
    * - ``PHI``
      - ``Reglerstellung``
+     - ``Controller position``
      - ``[%]``
    * - ``PHSOLL``
      - ``Sollwert Druck/Druckhöhe``
-     - ``[bar]``
+     - ``Setpoint pressure/pressure head``
+     - ``[bar]`` (model setting)
    * - ``PR``
      - ``Reibungsdruckverlust``
+     - ``Friction pressure loss``
      - ``[bar]``
    * - ``PSOLL``
      - ``Sollwert Druck``
+     - ``Set point pressure``
      - ``[bar,a]``
    * - ``QM``
      - ``Durchfluss``
-     - ``[m3/h]``
+     - ``Flow rate``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``RHO``
      - ``Dichte``
+     - ``Density``
      - ``[kg/m3]``
    * - ``SWVT``
      - ``Name Sollwerttabelle Druck``
+     - ``Name Setpoint table pressure``
      - ``[3Sname]``
    * - ``V``
      - ``Strömungsgeschwindigkeit``
+     - ``Flow velocity``
      - ``[m/s]``
    * - ``ZETA``
      - ``Verlustbeiwert``
+     - ``Loss coefficient``
      - ``[]``
 
 PUMD
@@ -5900,12 +6405,15 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``N``
      - ``Tabellensollwert Drehzahl``
+     - ``Table setpoint speed``
      - ``[1/min]``
 
 PUMD_ROWT
@@ -6291,111 +6799,147 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``BK``
      - ``Betriebskosten``
+     - ``Operating costs``
      - ``[EUR/h]``
    * - ``DH``
      - ``Förderhöhe``
+     - ``Pump head (unsure translation)``
      - ``[m]``
    * - ``DP``
      - ``Druckerhöhung``
+     - ``Pressure increase``
      - ``[bar]``
    * - ``DPH``
      - ``Druckerhöhung/Förderhöhe``
-     - ``[bar]``
+     - ``Pressure increase/head``
+     - ``[bar]`` (model setting)
    * - ``EINAUS``
      - ``Pumpe ein/aus``
+     - ``Pump on/off``
      - ``[]``
    * - ``ETA``
      - ``Wirkungsgrad``
+     - ``Efficiency``
      - ``[]``
    * - ``ETAW``
      - ``Wellenwirkungsgrad``
+     - ``Shaft efficiency``
      - ``[]``
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``IND``
      - ``Betriebsstatus``
+     - ``Operating status``
      - ``[]``
    * - ``M``
      - ``Massenstrom``
+     - ``Mass flow``
      - ``[kg/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``MOM``
      - ``Drehmoment``
+     - ``Torque``
      - ``[Nm]``
    * - ``N``
      - ``Drehzahl``
+     - ``Speed``
      - ``[1/min]``
    * - ``NMINMAXDIF``
      - ``Drehzahlabweichung zum Arbeitsbereich``
+     - ``Speed deviation from the working range``
      - ``[1/min]``
    * - ``NPSH``
      - ``NPSH aktuell``
+     - ``NPSH available (unsure translation)``
      - ``[m]``
    * - ``NPSHDIF``
      - ``NPSH Abstand``
+     - ``NPSH margin (unsure translation)``
      - ``[m]``
    * - ``NPSHMIN``
      - ``NPSH erforderlich``
+     - ``NPSH required``
      - ``[m]``
    * - ``NSOLLTURB``
      - ``Sollwert Turbinendrehzahl``
+     - ``Setpoint turbine speed``
      - ``[1/min]``
    * - ``PA``
      - ``Pumpenantriebsleistung``
+     - ``Pump drive power``
      - ``[kW]``
    * - ``PE``
      - ``Klemmleistung``
+     - ``Electrical input power (unsure translation)``
      - ``[kW]``
    * - ``PE_RUECK``
      - ``Leistung aus Energie-Rückgewinnung``
+     - ``Power from energy recovery``
      - ``[kW]``
    * - ``PHSOLL``
      - ``Sollwert Druck/Druckhöhe``
-     - ``[bar]``
+     - ``Setpoint pressure/pressure head``
+     - ``[bar]`` (model setting)
    * - ``PP``
      - ``Pumpenleistung, Wellenleistung``
+     - ``Pump output, shaft output``
      - ``[kW]``
    * - ``PUMD``
      - ``Name Drehzahltabelle``
+     - ``Name Speed table``
      - ``[3Sname]``
    * - ``QM``
      - ``Durchfluss``
-     - ``[m3/h]``
+     - ``Flow rate``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QMSOLL``
      - ``Solldurchfluss Pumpe``
-     - ``[m3/h]``
+     - ``Set flow rate pump``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QMSOLLTURB``
      - ``Solldurchfluss Turbine``
-     - ``[m3/h]``
+     - ``Set flow rate turbine``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QN0``
      - ``Durchfluss bei Nenndrehzahl``
-     - ``[m3/h]``
+     - ``Flow rate at nominal speed``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``RCPU_IND``
      - ``Betriebsstatus RCPU-Zugriff``
+     - ``Operating status RCPU access``
      - ``[]``
    * - ``RCPU_W``
      - ``Sollwert aus Regelung``
+     - ``Setpoint from control``
      - ``[unitX]``
    * - ``RCPU_X``
      - ``Istwert aus Regelung``
+     - ``Actual value from control``
      - ``[unitX]``
    * - ``RCPU_XD``
      - ``Regeldifferenz aus Regelung``
+     - ``Control difference from control``
      - ``[unitX]``
    * - ``RHO``
      - ``Dichte``
+     - ``Density``
      - ``[kg/m3]``
    * - ``STOERUNG``
      - ``Pumpenstörung``
+     - ``Pump malfunction``
      - ``[]``
    * - ``SWVT``
      - ``Name Sollwerttabelle``
+     - ``Name setpoint table``
      - ``[3Sname]``
 
 PVAR
@@ -6436,13 +6980,16 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``PH``
      - ``Tabellensollwert Druck``
-     - ``[bar]``
+     - ``Table setpoint pressure``
+     - ``[bar]`` (model setting)
 
 PVAR_ROWT
 ^^^^^^^^^
@@ -6566,33 +7113,43 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``FWVB_DPHMIN``
      - ``Min. Differenzdruck Verbrauchergruppe``
-     - ``[bar]``
+     - ``Min. differential pressure consumer group``
+     - ``[bar]`` (model setting)
    * - ``FWVB_TVLMIN``
      - ``Min. VL-Temperatur Verbrauchergruppe``
+     - ``Min. supply temperature consumer group (unsure translation)``
      - ``[°C]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``MFVHYUV``
      - ``Fehlmenge aus hydr. UV Verbrauchergruppe``
-     - ``[t/h]``
+     - ``Shortfall due to hydr. undersupply Consumer group``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``MFVTHUV``
      - ``Fehlmenge aus therm. UV. VERB-Gruppe``
-     - ``[t/h]``
+     - ``Shortfall from ther. Undersupply Consumer group``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``NFVHYUV``
      - ``Anzahl FWVB mit hydr. UV. VERB-Gruppe``
+     - ``Number of FWVB with hydr. undersupply Consumer group``
      - ``[]``
    * - ``NFVTHUV``
      - ``Anzahl FWVB mit therm. UV. VERB-Gruppe``
+     - ``Number of FWVB with ther. Undersupply Consumer group``
      - ``[]``
    * - ``QM``
      - ``Tabellensollwert Durchfluss``
-     - ``[m3/h]``
+     - ``Table setpoint flow rate``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``TVMINMAX``
      - ``Max der erf. min. VL-Temp VERB-Gruppe``
+     - ``Maximum of the required min. supply temperature, consumer group (unsure translation)``
      - ``[°C]``
 
 QVAR_ROWT
@@ -6686,18 +7243,23 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``XA``
      - ``Signalwert am Ausgang``
+     - ``Signal value at the output``
      - ``[signal]``
    * - ``XE1``
      - ``Signalwert am Eingang 1``
+     - ``Signal value at input 1``
      - ``[signal]``
    * - ``XE2``
      - ``Signalwert am Eingang 2``
+     - ``Signal value at input 2``
      - ``[signal]``
 
 RART
@@ -6760,18 +7322,23 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``RCPL``
      - ``Name Regelpunktliste``
+     - ``Name control point list (unsure translation)``
      - ``[3Sname]``
    * - ``SWVT``
      - ``Name Sollwerttabelle``
+     - ``Name setpoint table``
      - ``[3Sname]``
    * - ``W``
      - ``Sollwert zur Regelungsart``
+     - ``Setpoint for control mode``
      - ``[unitX]``
 
 RCPL
@@ -6812,22 +7379,28 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``KNOT``
      - ``Name Schlechtpunkt``
+     - ``Name critical point (unsure translation)``
      - ``[3Sname]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``W``
      - ``Sollwert Druck/Druckhöhe Schlechtpunkt``
-     - ``[bar]``
+     - ``Setpoint pressure/pressure head critical point (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``X``
      - ``Istwert Druck/Druckhöhe Schlechtpunkt``
-     - ``[bar]``
+     - ``Actual value pressure/pressure head critical point (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``XD``
      - ``Regeldiff. Druck/Druckhöhe Schlechtpunkt``
-     - ``[bar]``
+     - ``Control difference pressure/pressure head critical point (unsure translation)``
+     - ``[bar]`` (model setting)
 
 RCPL_ROWT
 ^^^^^^^^^
@@ -6869,19 +7442,24 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``W``
-     - 
-     - 
+     - ``Sollwert``
+     - ``Set point``
+     - ``[bar]`` (model setting)
    * - ``X``
-     - 
-     - 
+     - ``Istwert``
+     - ``Actual value``
+     - ``[bar]`` (model setting)
    * - ``XD``
-     - 
-     - 
+     - ``Regelabweichung``
+     - ``Control deviation``
+     - ``[bar]`` (model setting)
 
 RDIV
 ^^^^
@@ -6941,18 +7519,23 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``XA``
      - ``Signalwert am Ausgang``
+     - ``Signal value at the output``
      - ``[signal]``
    * - ``XE1``
      - ``Signalwert am Eingang 1``
+     - ``Signal value at input 1``
      - ``[signal]``
    * - ``XE2``
      - ``Signalwert am Eingang 2``
+     - ``Signal value at input 2``
      - ``[signal]``
 
 RECT
@@ -7103,72 +7686,95 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``DH``
      - ``Differenzdruckhöhe``
-     - ``[m]``
+     - ``Differential pressure head``
+     - ``[m]`` (model setting)
    * - ``DP``
      - ``Differenzdruck``
+     - ``Differential pressure``
      - ``[bar]``
    * - ``DPH``
      - ``Reibungsdruckverlust/-druckverlusthöhe``
-     - ``[bar]``
+     - ``Friction pressure loss/head loss (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``DSI``
      - ``dynamische Stützkraft Knoten I``
+     - ``Dynamic support force Node I``
      - ``[N|kN|MN]``
    * - ``DSK``
      - ``dynamische Stützkraft Knoten K``
+     - ``Dynamic support force Node K``
      - ``[N|kN|MN]``
    * - ``FS``
      - ``dynamische axiale Last``
+     - ``Dynamic axial load``
      - ``[N|kN|MN]``
    * - ``HR``
      - ``Reibungsdruckverlusthöhe``
-     - ``[m]``
+     - ``Friction head loss (unsure translation)``
+     - ``[m]`` (model setting)
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``INDSTD``
      - ``Indikator aus Regelungsart``
+     - ``Indicator from control type``
      - ``[]``
    * - ``KV``
      - ``KV-Wert``
+     - ``KV value``
      - ``[m3/h]``
    * - ``M``
      - ``Massenstrom``
+     - ``Mass flow``
      - ``[kg/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``PHI``
      - ``Reglerstellung``
+     - ``Controller position``
      - ``[%]``
    * - ``PR``
      - ``Reibungsdruckverlust``
+     - ``Friction pressure loss``
      - ``[bar]``
    * - ``Q2``
      - ``Volumenstrom (altern. Einheit)``
-     - ``[IDQM,5]``
+     - ``Volume flow (altern. unit)``
+     - (model setting)
    * - ``QM``
      - ``Durchfluss``
-     - ``[m3/h]``
+     - ``Flow rate``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``RART``
      - ``Name Regelungsart``
+     - ``Name Control type``
      - ``[3Sname]``
    * - ``RHO``
      - ``Dichte``
+     - ``Density``
      - ``[kg/m3]``
    * - ``V``
      - ``Strömungsgeschwindigkeit``
+     - ``Flow velocity``
      - ``[m/s]``
    * - ``W``
      - ``Sollwert zur Regelungsart``
+     - ``Setpoint for control mode``
      - ``[unitX]``
    * - ``X``
      - ``Istwert zur Regelungsart``
+     - ``Actual value for control mode``
      - ``[unitX]``
    * - ``ZETA``
      - ``Verlustbeiwert``
+     - ``Loss coefficient``
      - ``[]``
 
 RFKT
@@ -7229,18 +7835,23 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``LFKT``
      - ``Name der verwendeten Tabelle``
+     - ``Name of the table used``
      - ``[3Sname]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``XA``
      - ``Signalwert am Ausgang``
+     - ``Signal value at the output``
      - ``[signal]``
    * - ``XE``
      - ``Signalwert am Eingang``
+     - ``Signal value at input``
      - ``[signal]``
 
 RHYS
@@ -7303,21 +7914,27 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``XA``
      - ``Signalwert am Ausgang``
+     - ``Signal value at the output``
      - ``[signal]``
    * - ``XE``
      - ``Signalwert am Eingang``
+     - ``Signal value at input``
      - ``[signal]``
    * - ``XO``
      - ``Wert oberer Schaltpunkt``
+     - ``Value upper switching point``
      - ``[signal]``
    * - ``XU``
      - ``Wert unterer Schaltpunkt``
+     - ``Value lower switching point``
      - ``[signal]``
 
 RINT
@@ -7376,15 +7993,19 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``XA``
      - ``Signalwert am Ausgang``
+     - ``Signal value at the output``
      - ``[signal]``
    * - ``XE``
      - ``Signalwert am Eingang``
+     - ``Signal value at input``
      - ``[signal]``
 
 RLSR
@@ -7441,18 +8062,23 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``XA``
      - ``Signalwert am Ausgang``
+     - ``Signal value at the output``
      - ``[signal]``
    * - ``XE1``
      - ``Signalwert am Eingang 1``
+     - ``Signal value at input 1``
      - ``[signal]``
    * - ``XE2``
      - ``Signalwert am Eingang 2``
+     - ``Signal value at input 2``
      - ``[signal]``
 
 RLVG
@@ -7511,18 +8137,23 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``XA``
      - ``Signalwert am Ausgang``
+     - ``Signal value at the output``
      - ``[signal]``
    * - ``XE1``
      - ``Signalwert am Eingang 1``
+     - ``Signal value at input 1``
      - ``[signal]``
    * - ``XE2``
      - ``Signalwert am Eingang 2``
+     - ``Signal value at input 2``
      - ``[signal]``
 
 RMES
@@ -7597,18 +8228,23 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``XA``
      - ``Signalwert am Ausgang``
+     - ``Signal value at the output``
      - ``[signal]``
    * - ``XM``
      - ``Physikalischer Messwert``
+     - ``Physical measured value``
      - ``[unitX]``
    * - ``XU``
      - ``Messwert nach Funktionsgeber``
+     - ``Measured value after function generator``
      - ``[signal]``
 
 RMES_DPTS
@@ -7716,18 +8352,23 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``XA``
      - ``Signalwert am Ausgang``
+     - ``Signal value at the output``
      - ``[signal]``
    * - ``XE1``
      - ``Signalwert am Eingang 1``
+     - ``Signal value at input 1``
      - ``[signal]``
    * - ``XE2``
      - ``Signalwert am Eingang 2``
+     - ``Signal value at input 2``
      - ``[signal]``
 
 RMUL
@@ -7788,21 +8429,27 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``MULT``
      - ``Multiplikator``
+     - ``Multiplier``
      - ``[]``
    * - ``XA``
      - ``Signalwert am Ausgang``
+     - ``Signal value at the output``
      - ``[signal]``
    * - ``XE1``
      - ``Signalwert am Eingang 1``
+     - ``Signal value at input 1``
      - ``[signal]``
    * - ``XE2``
      - ``Signalwert am Eingang 2``
+     - ``Signal value at input 2``
      - ``[signal]``
 
 ROHR
@@ -7921,252 +8568,335 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``A``
      - ``Schallgeschwindigkeit verwendet``
+     - ``Speed of sound used``
      - ``[m/s]``
    * - ``ACALC``
      - ``Schallgeschwindigkeit berechnet``
+     - ``Speed of sound calculated``
      - ``[m/s]``
    * - ``CPI``
      - ``Spezifische Wärmekapazität Rohranfang``
+     - ``Specific heat capacity Start of pipe``
      - ``[kJ/kg/K]``
    * - ``CPK``
      - ``Spezifische Wärmekapazität Rohrende``
+     - ``Specific heat capacity pipe end``
      - ``[kJ/kg/K]``
    * - ``DH``
      - ``Differenzdruckhöhe``
-     - ``[m]``
+     - ``Differential pressure head``
+     - ``[m]`` (model setting)
    * - ``DP``
      - ``Differenzdruck``
+     - ``Differential pressure``
      - ``[bar]``
    * - ``DRAGRED``
      - ``Widerstands-Reduzierung (DRA)``
+     - ``Resistance Reduction (DRA)``
      - ``[%]``
    * - ``DRAKONZ``
      - ``Fließverbesserer-Konzentration``
+     - ``Flow improver concentration``
      - ``[ppm]``
    * - ``DSI``
      - ``dynamische Stützkraft Knoten I``
+     - ``Dynamic support force Node I``
      - ``[N|kN|MN]``
    * - ``DSK``
      - ``dynamische Stützkraft Knoten K``
+     - ``Dynamic support force Node K``
      - ``[N|kN|MN]``
    * - ``DTTR``
      - ``Fließdauer durch das Rohr``
+     - ``Flow time through the pipe``
      - ``[h]``
    * - ``DWVERL``
      - ``Spezifischer Wärmeverlust``
+     - ``Specific heat loss``
      - ``[W/m]``
    * - ``DWVERLABS``
      - ``Wärmeverlust``
+     - ``Heat loss``
      - ``[kW]``
    * - ``ETAAV``
      - ``Mittlere dynamische Viskosität``
+     - ``Average dynamic viscosity``
      - ``[kg/(m*s)]``
    * - ``FS``
      - ``dynamische axiale Last``
+     - ``Dynamic axial load``
      - ``[N|kN|MN]``
    * - ``HR``
      - ``Reibungsdruckverlusthöhe``
-     - ``[m]``
+     - ``Friction head loss (unsure translation)``
+     - ``[m]`` (model setting)
    * - ``HVEC``
      - ``Druckhöhen Rohrgitter``
-     - ``[mNN]``
+     - ``Pressure heads Pipe grids``
+     - ``[mNN]`` (model setting)
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``IRTRENN``
      - ``Rohrtrennung``
+     - ``Pipe separation``
      - ``[]``
    * - ``JV``
      - ``Spezifischer Reibungsdruckverlust``
+     - ``Specific friction pressure loss``
      - ``[bar/km]``
    * - ``JV2``
      - ``Spezifischer Reibungsdruckverlust``
+     - ``Specific friction pressure loss``
      - ``[Pa/m]``
    * - ``LAMBDA``
      - ``Reibungsbeiwert``
+     - ``Coefficient of friction``
      - ``[]``
    * - ``LECKEINAUS``
      - ``Rohrleck aktivieren/deaktivieren``
+     - ``Activate/deactivate pipe leak``
      - ``[]``
    * - ``LECKMENGE``
      - ``Leckmenge``
-     - ``[m3/h]``
+     - ``Leakage volume``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``LECKORT``
      - ``Leckort``
+     - ``Leak location``
      - ``[m]``
    * - ``LINEPACK``
+     - ``Linepack``
      - ``Linepack``
      - ``[(N)m3]``
    * - ``LINEPACKGEOM``
      - ``Linepack Rohrinhalt``
+     - ``Linepack pipe content (unsure translation)``
      - ``[(N)m3]``
    * - ``LINEPACKRATE``
      - ``Linepack-Rate``
+     - ``Linepack rate``
      - ``[(N)m3/h]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``MAV``
      - ``Mittlerer Massenstrom``
+     - ``Average mass flow``
      - ``[kg/s]``
    * - ``MI``
      - ``Massenstrom Knoten I``
+     - ``Mass flow node I``
      - ``[kg/s]``
    * - ``MK``
      - ``Massenstrom Knoten K``
+     - ``Mass flow node K``
      - ``[kg/s]``
    * - ``MKOND``
-     - 
-     - 
+     - ``Kondensatmenge aus Dampf``
+     - ``Condensate quantity from steam``
+     - ``[kg/h]``
    * - ``MMAX_INST``
      - ``Massenstrommaximum instationär``
+     - ``Mass flow maximum transient``
      - ``[kg/s]``
    * - ``MMIN_INST``
      - ``Massenstromminimum instationär``
+     - ``Mass flow minimum transient``
      - ``[kg/s]``
    * - ``MVEC``
      - ``Massenströme Rohrgitter``
+     - ``Mass flows pipe grid``
      - ``[kg/s]``
    * - ``MVECMAX_INST``
      - ``Massenstrommaxima Rohrgitter instationär``
+     - ``Mass flow maxima pipe grid transient``
      - ``[kg/s]``
    * - ``MVECMIN_INST``
      - ``Massenstromminima Rohrgitter instationär``
+     - ``Mass flow minima pipe grid transient``
      - ``[kg/s]``
    * - ``PAV``
      - ``Mittlerer Druck``
+     - ``Mean pressure (unsure translation)``
      - ``[bar,a]``
    * - ``PDAMPF``
      - ``Mittleres Dampfdruckniveau``
+     - ``Average vapour pressure level``
      - ``[bar,a]``
    * - ``PHR``
      - ``Reibungsdruckverlust/-druckverlusthöhe``
-     - ``[bar]``
+     - ``Friction pressure loss/head loss (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``PHVEC``
      - ``Drücke Rohrgitter``
-     - ``[bar]``
+     - ``Pressures pipe grid (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``PMAX``
      - ``Größter Druck``
+     - ``Greatest pressure``
      - ``[bar,a]``
    * - ``PMIN``
      - ``Kleinster Druck``
+     - ``Smallest pressure``
      - ``[bar,a]``
    * - ``PR``
      - ``Reibungsdruckverlust``
+     - ``Friction pressure loss``
      - ``[bar]``
    * - ``PVEC``
      - ``Drücke Rohrgitter``
+     - ``Pressures pipe grid (unsure translation)``
      - ``[bar,a]``
    * - ``PVECMAX_INST``
      - ``Druckmaxima Rohrgitter instationär``
+     - ``Pressure maxima pipe grid transient``
      - ``[bar,a]``
    * - ``PVECMIN_INST``
      - ``Druckminima Rohrgitter instationär``
+     - ``Pressure minima pipe grid transient``
      - ``[bar,a]``
    * - ``QI2``
      - ``Volumenstrom Knoten I (altern. Einheit)``
-     - ``[IDQM,5]``
+     - ``Volume flow node I (altern. unit)``
+     - (model setting)
    * - ``QK2``
      - ``Volumenstrom Knoten K (altern. Einheit)``
-     - ``[IDQM,5]``
+     - ``Volume flow node K (altern. unit)``
+     - (model setting)
    * - ``QMAV``
      - ``Mittlerer Volumenstrom``
-     - ``[m3/h]``
+     - ``Average volume flow``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QMI``
      - ``Durchfluss Knoten I``
-     - ``[m3/h]``
+     - ``Flow rate node I``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QMK``
      - ``Durchfluss Knoten K``
-     - ``[m3/h]``
+     - ``Flow rate node K``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QMMAX_INST``
      - ``Durchflussmaximum instationär``
-     - ``[m3/h]``
+     - ``Flow maximum transient``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QMMIN_INST``
      - ``Durchflussminimum instationär``
-     - ``[m3/h]``
+     - ``Flow minimum transient``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QMVEC``
      - ``Durchfluss Rohrgitter``
-     - ``[m3/h]``
+     - ``Flow rate pipe grid``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QSVB``
      - ``Strangabnahme``
-     - ``[m3/h/m]``
+     - ``Line withdrawal (unsure translation)``
+     - ``[m3/h/m|t/h/m]`` (model setting)
    * - ``RHOAV``
      - ``Mittlere Dichte``
+     - ``Mean density (unsure translation)``
      - ``[kg/m3]``
    * - ``RHOI``
      - ``Dichte Rohranfang``
+     - ``Density pipe start (unsure translation)``
      - ``[kg/m3]``
    * - ``RHOK``
      - ``Dichte Rohrende``
+     - ``Density pipe end (unsure translation)``
      - ``[kg/m3]``
    * - ``RHOVEC``
      - ``Dichten Rohrgitter``
+     - ``Densities pipe grid (unsure translation)``
      - ``[kg/m3]``
    * - ``SVEC``
      - ``Weglängen Rohrgitter``
+     - ``Path lengths pipe grids``
      - ``[m]``
    * - ``TAV``
      - ``Mittlere Temperatur``
+     - ``Average temperature``
      - ``[°C]``
    * - ``TI``
      - ``Temperatur Rohranfang``
+     - ``Temperature at start of pipe``
      - ``[°C]``
    * - ``TK``
      - ``Temperatur Rohrende``
+     - ``Temperature pipe end``
      - ``[°C]``
    * - ``TTRVEC``
      - ``Fluidalter Rohrgitter``
+     - ``Fluid age pipe grid (unsure translation)``
      - ``[h]``
    * - ``TVEC``
      - ``Temperaturen Rohrgitter``
+     - ``Temperatures pipe grid``
      - ``[°C]``
    * - ``TVECMAX_INST``
      - ``Temperaturmaxima Rohrgitter instationär``
+     - ``Temperature maxima pipe grid transient``
      - ``[°C]``
    * - ``TVECMIN_INST``
      - ``Temperaturminima Rohrgitter instationär``
+     - ``Temperature minima pipe grid transient``
      - ``[°C]``
    * - ``VAV``
      - ``Mittlere Strömungsgeschwindigkeit``
+     - ``Mean flow velocity``
      - ``[m/s]``
    * - ``VI``
      - ``Strömungsgeschwindigkeit Knoten I``
+     - ``Flow velocity node I``
      - ``[m/s]``
    * - ``VK``
      - ``Strömungsgeschwindigkeit Knoten K``
+     - ``Flow velocity Node K``
      - ``[m/s]``
    * - ``VMAX_INST``
      - ``Geschwindigkeitsmaximum instationär``
+     - ``Velocity maximum transient``
      - ``[m/s]``
    * - ``VMIN_INST``
      - ``Geschwindigkeitsminimum instationär``
+     - ``Velocity minimum transient``
      - ``[m/s]``
    * - ``VOLDA``
      - ``Dampfvolumen``
+     - ``Steam volume``
      - ``[m3]``
    * - ``WALTERI``
      - ``Wasseralter am Rohranfang``
+     - ``Water age at the beginning of the pipe``
      - ``[h]``
    * - ``WALTERK``
      - ``Wasseralter am Rohrende``
+     - ``Water age at the end of the pipe``
      - ``[h]``
    * - ``WVL``
      - ``Wärmestrom Vorlauf``
+     - ``Heat flow supply (unsure translation)``
      - ``[kW]``
    * - ``ZAUS``
      - ``Einzelverlustbeiwert am Ausstromrand``
+     - ``Minor loss coefficient at the outflow boundary (unsure translation)``
      - ``[]``
    * - ``ZEIN``
      - ``Einzelverlustbeiwert am Einstromrand``
+     - ``Minor loss coefficient at the inflow boundary (unsure translation)``
      - ``[]``
    * - ``ZHKNR``
      - ``Teilgebietsnummer``
+     - ``Sub-area number``
      - ``[]``
    * - ``ZVEC``
      - ``Geodätische Höhen Rohrgitter``
+     - ``Geodetic heights Pipe grids``
      - ``[m]``
 
 ROHR_VRTX
@@ -8209,45 +8939,59 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``H``
      - ``Druckhöhe``
-     - ``[mNN]``
+     - ``Pressure head``
+     - ``[mNN]`` (model setting)
    * - ``M``
      - ``Massenstrom``
+     - ``Mass flow``
      - ``[kg/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``MMAX_INST``
      - ``Massenstrommaximum instationär``
+     - ``Mass flow maximum transient``
      - ``[kg/s]``
    * - ``MMIN_INST``
      - ``Massenstromminimum instationär``
+     - ``Mass flow minimum transient``
      - ``[kg/s]``
    * - ``P``
      - ``Druck``
+     - ``Pressure (unsure translation)``
      - ``[bar,a]``
    * - ``PH``
      - ``Druck``
-     - ``[bar]``
+     - ``Pressure (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``PMAX_INST``
      - ``Druckmaximum instationär``
+     - ``Pressure maximum transient``
      - ``[bar,a]``
    * - ``PMIN_INST``
      - ``Druckminimum instationär``
+     - ``Pressure minimum transient``
      - ``[bar,a]``
    * - ``RHO``
      - ``Dichte``
+     - ``Density``
      - ``[kg/m3]``
    * - ``T``
      - ``Temperatur``
+     - ``Temperature``
      - ``[°C]``
    * - ``TMAX_INST``
      - ``Temperaturmaximum instationär``
+     - ``Temperature maximum transient``
      - ``[°C]``
    * - ``TMIN_INST``
      - ``Temperaturminimum instationär``
+     - ``Temperature minimum transient``
      - ``[°C]``
 
 RPFL
@@ -8377,30 +9121,39 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``DYDT``
      - ``Verstellgeschwindigkeit gesamt``
+     - ``Total adjustment speed``
      - ``[unitY/s]``
    * - ``DYDTD``
      - ``Verstellgeschwindigkeit differentiell``
+     - ``Differential adjustment speed``
      - ``[unitY/s]``
    * - ``DYDTI``
      - ``Verstellgeschwindigkeit integral``
+     - ``Adjustment speed integral``
      - ``[unitY/s]``
    * - ``DYDTP``
      - ``Verstellgeschwindigkeit proportional``
+     - ``Adjustment speed proportional``
      - ``[unitY/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``XA``
      - ``Signalwert am Ausgang``
+     - ``Signal value at the output``
      - ``[signal]``
    * - ``XE1``
      - ``Signalwert am Eingang 1``
+     - ``Signal value at input 1``
      - ``[signal]``
    * - ``XE2``
      - ``Signalwert am Eingang 2``
+     - ``Signal value at input 2``
      - ``[signal]``
 
 RPT1
@@ -8459,15 +9212,19 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``XA``
      - ``Signalwert am Ausgang``
+     - ``Signal value at the output``
      - ``[signal]``
    * - ``XE``
      - ``Signalwert am Eingang``
+     - ``Signal value at input``
      - ``[signal]``
 
 RRCT
@@ -8587,39 +9344,51 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``LFKT``
      - ``Name Lastgangtabelle``
+     - ``Name load profile table``
      - ``[3Sname]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``SLWKON``
      - ``Sollwert konstant``
+     - ``Setpoint constant``
      - ``[unitX]``
    * - ``SWVT``
      - ``Name Sollwerttabelle``
+     - ``Name setpoint table``
      - ``[3Sname]``
    * - ``W``
      - ``Vorgegebener Sollwert``
+     - ``Preset set point``
      - ``[unitX]``
    * - ``WAKT``
      - ``Aktueller Sollwert``
+     - ``Current setpoint``
      - ``[unitX]``
    * - ``WE``
      - ``Normierter vorgegebener Sollwert``
+     - ``Standardised preset setpoint``
      - ``[]``
    * - ``WEAKT``
      - ``Normierter aktueller Sollwert``
+     - ``Normalised current setpoint``
      - ``[]``
    * - ``WERCK``
      - ``Normierter rückgemeldeter Sollwert``
+     - ``Standardised feedback setpoint``
      - ``[]``
    * - ``WRCK``
      - ``Rückgemeldeter Sollwert``
+     - ``Feedback setpoint``
      - ``[unitX]``
    * - ``XA``
      - ``Signalwert am Ausgang``
+     - ``Signal value at the output``
      - ``[signal]``
 
 RSTE
@@ -8772,42 +9541,55 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``DYDT1``
      - ``Stellgrößenänderung Element 1``
+     - ``Change of manipulated variable Element 1``
      - ``[unitY/s]``
    * - ``DYDT2``
      - ``Stellgrößenänderung Element 2``
+     - ``Change of manipulated variable Element 2``
      - ``[unitY/s]``
    * - ``DYDT3``
      - ``Stellgrößenänderung Element 3``
+     - ``Change of manipulated variable Element 3``
      - ``[unitY/s]``
    * - ``DYDT4``
      - ``Stellgrößenänderung Element 4``
+     - ``Change of manipulated variable Element 4``
      - ``[unitY/s]``
    * - ``DYDT5``
      - ``Stellgrößenänderung Element 5``
+     - ``Change of manipulated variable Element 5``
      - ``[unitY/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``XE1``
      - ``Signalwert am Eingang 1``
+     - ``Signal value at input 1``
      - ``[signal]``
    * - ``YS1``
      - ``Stellgröße Element 1``
+     - ``Manipulated variable element 1 (unsure translation)``
      - ``[unitY]``
    * - ``YS2``
      - ``Stellgröße Element 2``
+     - ``Manipulated variable element 2 (unsure translation)``
      - ``[unitY]``
    * - ``YS3``
      - ``Stellgröße Element 3``
+     - ``Manipulated variable element 3 (unsure translation)``
      - ``[unitY]``
    * - ``YS4``
      - ``Stellgröße Element 4``
+     - ``Manipulated variable element 4 (unsure translation)``
      - ``[unitY]``
    * - ``YS5``
      - ``Stellgröße Element 5``
+     - ``Manipulated variable element 5 (unsure translation)``
      - ``[unitY]``
 
 RSTN
@@ -8938,42 +9720,55 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``LFKT``
      - ``Name Lastgangtabelle``
+     - ``Name load profile table``
      - ``[3Sname]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``PHI1``
      - ``Name Zeittabelle Stellung``
+     - ``Name Time Table Position``
      - ``[3Sname]``
    * - ``PUMD``
      - ``Name Drehzahltabelle``
+     - ``Name Speed table``
      - ``[3Sname]``
    * - ``PVAR``
      - ``Name Zeittabelle Druck-/Druckhöhe``
+     - ``Name Time table Pressure/pressure head``
      - ``[3Sname]``
    * - ``QVAR``
      - ``Name Sollwerttabelle Durchfluss``
+     - ``Name Flow rate setpoint table``
      - ``[3Sname]``
    * - ``SWVT``
      - ``Name Sollwerttabelle``
+     - ``Name setpoint table``
      - ``[3Sname]``
    * - ``TEVT``
      - ``Name Zeittabelle Speisetemperatur``
+     - ``Name time table feed temperature (unsure translation)``
      - ``[3Sname]``
    * - ``TRGCOUNT``
      - ``Trigger Stellbefehl``
+     - ``Trigger control command``
      - ``[]``
    * - ``WEVT``
      - ``Name Zeittabelle Wärmeleistung``
+     - ``Name Time table Heat output``
      - ``[3Sname]``
    * - ``XE1``
      - ``Signalwert am Eingang 1``
+     - ``Signal value at input 1``
      - ``[signal]``
    * - ``XE2``
      - ``Signalwert am Eingang 2``
+     - ``Signal value at input 2``
      - ``[signal]``
 
 RTOT
@@ -9030,15 +9825,19 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``XA``
      - ``Signalwert am Ausgang``
+     - ``Signal value at the output``
      - ``[signal]``
    * - ``XE``
      - ``Signalwert am Eingang``
+     - ``Signal value at input``
      - ``[signal]``
 
 RUES
@@ -9164,57 +9963,75 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``DH``
      - ``Differenzdruckhöhe``
-     - ``[m]``
+     - ``Differential pressure head``
+     - ``[m]`` (model setting)
    * - ``DP``
      - ``Differenzdruck``
+     - ``Differential pressure``
      - ``[bar]``
    * - ``DPH``
      - ``Reibungsdruckverlust/-druckverlusthöhe``
-     - ``[bar]``
+     - ``Friction pressure loss/head loss (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``DSI``
      - ``dynamische Stützkraft Knoten I``
+     - ``Dynamic support force Node I``
      - ``[N|kN|MN]``
    * - ``DSK``
      - ``dynamische Stützkraft Knoten K``
+     - ``Dynamic support force Node K``
      - ``[N|kN|MN]``
    * - ``FS``
      - ``dynamische axiale Last``
+     - ``Dynamic axial load``
      - ``[N|kN|MN]``
    * - ``HR``
      - ``Reibungsdruckverlusthöhe``
-     - ``[m]``
+     - ``Friction head loss (unsure translation)``
+     - ``[m]`` (model setting)
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``M``
      - ``Massenstrom``
+     - ``Mass flow``
      - ``[kg/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``PHI``
      - ``Stellung``
+     - ``Position``
      - ``[%]``
    * - ``PHSCH``
      - ``Schaltdruck``
-     - ``[bar]``
+     - ``Switching pressure``
+     - ``[bar]`` (model setting)
    * - ``PR``
      - ``Reibungsdruckverlust``
+     - ``Friction pressure loss``
      - ``[bar]``
    * - ``QM``
      - ``Durchfluss``
-     - ``[m3/h]``
+     - ``Flow rate``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``RHO``
      - ``Dichte``
+     - ``Density``
      - ``[kg/m3]``
    * - ``V``
      - ``Strömungsgeschwindigkeit``
+     - ``Flow velocity``
      - ``[m/s]``
    * - ``ZETA``
      - ``Verlustbeiwert``
+     - ``Loss coefficient``
      - ``[]``
 
 SOKO
@@ -9612,42 +10429,55 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``M``
      - ``Massenstrom``
+     - ``Mass flow``
      - ``[kg/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``MUEB``
      - ``Massenstrom Überfall``
+     - ``Mass flow overflow (unsure translation)``
      - ``[kg/s]``
    * - ``QM``
      - ``Durchfluss``
-     - ``[m3/h]``
+     - ``Flow rate``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``QMUEB``
      - ``Durchfluss Überfall``
-     - ``[m3/h]``
+     - ``Flow rate overflow (unsure translation)``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``RHO``
      - ``Dichte``
+     - ``Density``
      - ``[kg/m3]``
    * - ``T``
      - ``Fluidtemperatur``
+     - ``Fluid temperature``
      - ``[°C]``
    * - ``V``
      - ``Strömungsgeschwindigkeit Anschluss``
+     - ``Flow velocity connection``
      - ``[m/s]``
    * - ``VOL``
      - ``Wasservolumen``
+     - ``Water volume``
      - ``[m3]``
    * - ``WALTER``
      - ``Wasseralter``
+     - ``Water age``
      - ``[h]``
    * - ``WST``
      - ``Wasserstand``
+     - ``Water level``
      - ``[m]``
 
 SWVT
@@ -9688,12 +10518,15 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``W``
      - ``Tabellensollwert generisch``
+     - ``Table setpoint generic``
      - ``[unitX]``
 
 SWVT_ROWT
@@ -9769,12 +10602,15 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``T``
      - ``Tabellensollwert Temperatur``
+     - ``Table setpoint temperature``
      - ``[°C]``
 
 TEVT_ROWT
@@ -10287,87 +11123,115 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``AUF``
      - ``Auffahren/Endlage Auf``
+     - ``Opening/end position open (unsure translation)``
      - ``[]``
    * - ``AUFZU``
      - ``Ventil auf/zu``
+     - ``Valve open/closed``
      - ``[]``
    * - ``DH``
      - ``Differenzdruckhöhe``
-     - ``[m]``
+     - ``Differential pressure head``
+     - ``[m]`` (model setting)
    * - ``DP``
      - ``Differenzdruck``
+     - ``Differential pressure``
      - ``[bar]``
    * - ``DSI``
      - ``dynamische Stützkraft Knoten I``
+     - ``Dynamic support force Node I``
      - ``[N|kN|MN]``
    * - ``DSK``
      - ``dynamische Stützkraft Knoten K``
+     - ``Dynamic support force Node K``
      - ``[N|kN|MN]``
    * - ``FREIGABE``
      - ``Status Freigabe``
+     - ``Enable status (unsure translation)``
      - ``[]``
    * - ``FS``
      - ``dynamische axiale Last``
+     - ``Dynamic axial load``
      - ``[N|kN|MN]``
    * - ``HR``
      - ``Reibungsdruckverlusthöhe``
-     - ``[m]``
+     - ``Friction head loss (unsure translation)``
+     - ``[m]`` (model setting)
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``KV``
      - ``KV-Wert``
+     - ``KV value``
      - ``[m3/h]``
    * - ``LAEUFT``
      - ``Öffnet oder schließt``
+     - ``Opens or closes``
      - ``[]``
    * - ``M``
      - ``Massenstrom``
+     - ``Mass flow``
      - ``[kg/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``OEFFNET``
      - ``Öffnet``
+     - ``Opens``
      - ``[]``
    * - ``PHI``
      - ``Stellung``
+     - ``Position``
      - ``[%]``
    * - ``PHI1``
      - ``Name Zeittabelle Stellung``
+     - ``Name Time Table Position``
      - ``[3Sname]``
    * - ``PHR``
      - ``Reibungsdruckverlust/-druckverlusthöhe``
-     - ``[bar]``
+     - ``Friction pressure loss/head loss (unsure translation)``
+     - ``[bar]`` (model setting)
    * - ``PR``
      - ``Reibungsdruckverlust``
+     - ``Friction pressure loss``
      - ``[bar]``
    * - ``Q2``
      - ``Volumenstrom (altern. Einheit)``
-     - ``[IDQM,5]``
+     - ``Volume flow (altern. unit)``
+     - (model setting)
    * - ``QM``
      - ``Durchfluss``
-     - ``[m3/h]``
+     - ``Flow rate``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``RHO``
      - ``Dichte``
+     - ``Density``
      - ``[kg/m3]``
    * - ``SCHLIESST``
      - ``Schließt``
+     - ``Closes``
      - ``[]``
    * - ``STOERUNG``
      - ``Ventilstörung``
+     - ``Valve malfunction``
      - ``[]``
    * - ``V``
      - ``Strömungsgeschwindigkeit``
+     - ``Flow velocity``
      - ``[m/s]``
    * - ``ZETA``
      - ``Verlustbeiwert``
+     - ``Loss coefficient``
      - ``[]``
    * - ``ZU``
      - ``Zufahren/Endlage Zu``
+     - ``Closing/end position closed (unsure translation)``
      - ``[]``
 
 VERB
@@ -10617,39 +11481,51 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``WES``
      - ``Einspeiseleistung``
+     - ``Feed-in power``
      - ``[KW|MW]``
    * - ``WRAND``
      - ``Wärmestrom Gebietsrand``
+     - ``Heat flow at the area boundary (unsure translation)``
      - ``[KW|MW]``
    * - ``WSPEI``
      - ``Gespeicherte Leistung Rohrnetz``
+     - ``Stored power pipe network``
      - ``[KW|MW]``
    * - ``WSPEI_SP``
      - ``Gespeicherte Leistung Wärmespeicher``
+     - ``Stored power heat storage``
      - ``[KW|MW]``
    * - ``WVB``
      - ``Verbrauchsleistung Istwert``
+     - ``Consumption power actual value``
      - ``[KW|MW]``
    * - ``WVB_0``
      - ``Verbrauchsleistung Auslegung``
+     - ``Consumption power design``
      - ``[KW|MW]``
    * - ``WVB_W``
      - ``Verbrauchsleistung Sollwert``
+     - ``Consumption power target value``
      - ``[KW|MW]``
    * - ``WVB_XD``
      - ``Verbrauchsleistung Defizit``
+     - ``Consumption power deficit``
      - ``[KW|MW]``
    * - ``WVERL``
      - ``Verlustleistung Rohrnetz``
+     - ``Power loss pipe network``
      - ``[KW|MW]``
    * - ``WWU``
      - ``Wärmestrom Wärmeübertrager``
+     - ``Heat flow heat exchanger``
      - ``[KW|MW]``
 
 WEVT
@@ -10690,12 +11566,15 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``W``
      - ``Tabellensollwert Wärmeleistung``
+     - ``Table setpoint heat output``
      - ``[kW]``
 
 WEVT_ROWT
@@ -10819,48 +11698,63 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``HLUFT``
      - ``Druckhöhe im Gasvolumen``
-     - ``[mNN]``
+     - ``Pressure head in the gas volume``
+     - ``[mNN]`` (model setting)
    * - ``IAKTIV``
      - ``Netztrennstatus``
+     - ``Network separation status (unsure translation)``
      - ``[]``
    * - ``M``
      - ``Massenstrom``
+     - ``Mass flow``
      - ``[kg/s]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``PLUFT``
      - ``Druck im Gasvolumen``
+     - ``Pressure in the gas volume``
      - ``[bar,a]``
    * - ``QM``
      - ``Durchfluss``
-     - ``[m3/h]``
+     - ``Flow rate``
+     - ``[m3/h|t/h]`` (model setting)
    * - ``RHO``
      - ``Dichte``
+     - ``Density``
      - ``[kg/m3]``
    * - ``T``
      - ``Fluidtemperatur``
+     - ``Fluid temperature``
      - ``[°C]``
    * - ``V``
      - ``Strömungsgeschwindigkeit``
+     - ``Flow velocity``
      - ``[m/s]``
    * - ``VOL``
      - ``Wasservolumen``
+     - ``Water volume``
      - ``[m3]``
    * - ``VOLDA``
      - ``Dampfvolumen``
+     - ``Steam volume``
      - ``[m3]``
    * - ``VOLGAS``
      - ``Gasvolumen``
+     - ``Gas volume``
      - ``[m3]``
    * - ``WALTER``
      - ``Wasseralter``
+     - ``Water age``
      - ``[h]``
    * - ``WST``
      - ``Wasserstand``
+     - ``Water level``
      - ``[m]``
 
 WTTR
@@ -10909,21 +11803,27 @@ Result Properties
 
    * - Name
      - Description
+     - Description (English)
      - Standard Physical Unit
    * - ``GDIFF``
      - ``Diffusstrahlung``
+     - ``Diffuse radiation``
      - ``[W/m²]``
    * - ``GGLOB``
      - ``Globalstrahlung``
+     - ``Global radiation``
      - ``[W/m²]``
    * - ``MAINELEMENT``
      - 
      - 
+     - 
    * - ``TEMP``
      - ``Lufttemperatur``
+     - ``Air temperature``
      - ``[°C]``
    * - ``WIND``
      - ``Windgeschwindigkeit``
+     - ``Wind speed``
      - ``[m/s]``
 
 WTTR_ROWT

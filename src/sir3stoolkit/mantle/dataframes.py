@@ -55,6 +55,34 @@ def _load_object_type_reference() -> dict:
         return json.load(f)
 
 
+# Units of results whose unit in SIR 3S's data point catalog is a placeholder for the model's input units: flow
+# "[IDQM]" (and "[IDQM/m]") by the model's flow code (GeneralSection property Idqm), pressure "[IDPH]", "[IDPH,<n>]"
+# by its pressure code (Idph) - each variant <n> differently. Neither SIR 3S's catalog nor the model maps the codes to
+# units; measured with SIR 3S 90-15 by setting each code in a Water, a Gas and a District Heating model and reading the
+# units SirCalc wrote into the result file (.MX1) - the same in all three network types. "[IDQM,5]" (an alternative
+# unit) stays a placeholder even in the result file.
+_FLOW_UNITS = {1: "m3/s", 2: "m3/h", 3: "l/s", 4: "kg/s", 5: "t/h", 6: "kg/s", 7: "m3/min", 8: "m3/d",
+               10: "(N)m3/h", 11: "kg/s", 12: "t/h"}
+_PRESSURE_UNITS = {
+    "[IDPH]": {1: "bar,a", 2: "bar", 3: "mNN", 4: "m", 5: "bar", 6: "bar,B", 10: "bar", 11: "mbar", 12: "bar,a"},
+    "[IDPH,4]": {1: "bar,a", 2: "bar", 3: "bar", 4: "m", 5: "bar", 6: "bar", 10: "bar", 11: "bar", 12: "bar,a"},
+    "[IDPH,6]": {1: "mNN", 2: "mNN", 3: "mNN", 4: "mNN", 5: "bar,B", 6: "bar,B", 10: "mbar", 11: "mbar", 12: "mNN"},
+    "[IDPH,15]": {1: "bar", 2: "bar", 3: "m", 4: "m", 5: "bar", 6: "bar", 10: "bar", 11: "mbar", 12: "bar"},
+    "[IDPH,16]": {1: "m", 2: "m", 3: "m", 4: "m", 5: "m", 6: "m", 10: "mbar", 11: "mbar", 12: "m"},
+}
+
+
+def _resolve_unit_placeholder(placeholder: str, flow_code: Optional[int], pressure_code: Optional[int]) -> Optional[str]:
+    """The unit a unit placeholder of the data point catalog (e.g. "[IDQM]", "[IDPH,4]") stands for with the given flow
+    (Idqm) and pressure (Idph) codes of a model, e.g. ("[IDQM]", 5, 5) -> "[t/h]"; None if unknown (an unmeasured code,
+    "[IDQM,5]", an unknown placeholder)."""
+    if placeholder in ("[IDQM]", "[IDQM/m]"):
+        unit = _FLOW_UNITS.get(flow_code)
+        return None if unit is None else f"[{unit}{'/m' if placeholder == '[IDQM/m]' else ''}]"
+    unit = _PRESSURE_UNITS.get(placeholder, {}).get(pressure_code)
+    return None if unit is None else f"[{unit}]"
+
+
 class SIR3S_Model_Dataframes(SIR3S_Model_MX):
     """
     This class is supposed to extend the general SIR3S_Model class with the possibility of using pandas dataframes when working with SIR 3S. Getting dataframes, inserting elements via dataframes, running algorithms on dataframes should be made possible.
@@ -526,6 +554,9 @@ class SIR3S_Model_Dataframes(SIR3S_Model_MX):
         :description:
         Generates a DataFrame containing time-dependent result vectors for all selected devices and timestamps.
         Supports both timestamp strings and index-based selection. Produces a MultiIndex-column DataFrame grouped by device, name, end-nodes, and property.
+        Units and availability: which result properties the result file holds, and in which physical units the
+        calculation stored them, is listed by get_result_file_properties() (the units can deviate from the standard
+        units in the object type reference, get_object_type_reference()).
         """
         # TODO: vec_format defaults to "str" for backwards compatibility; revisit (and clean up the
         # str/multiindex conversions downstream, e.g. add_interior_points_*) later.
@@ -1378,7 +1409,15 @@ class SIR3S_Model_Dataframes(SIR3S_Model_MX):
                   (1 bypass elements, 2 connecting elements, 4 heat exchangers, 0 for types without end nodes,
                   None where unknown) - the same in every network type
                 - properties: property name -> value type (e.g. {"DN": "String", ...})
-                - result_properties: result property name -> {"description", "unit"} (German, None where unknown)
+                - result_properties: result property name -> {"description" (German title), "description_en",
+                  "long_description", "long_description_en", "unit", "unit_depends_on_model", "unit_placeholder"}
+                  from SIR 3S's data point catalog (None where unknown). The German texts take precedence - the
+                  English ones are translations, those corrected by hand marked "(unsure translation)". unit: SIR
+                  3S's standard unit; unit_depends_on_model: True if it follows the model's input units
+                  (GeneralSection properties Idqm/Idph) - then unit is only an example (e.g. "[m3/h|t/h]" for flow)
+                  and unit_placeholder the catalog's placeholder (e.g. "[IDPH,4]"). The unit in an open model:
+                  get_result_property_unit(); the units a calculation actually used, and which result properties its
+                  result file holds: get_result_file_properties()
                 Empty dict if the element type isn't in the reference.
         :rtype: dict
         :description: A snapshot of SIR 3S 90-15. For the installed SIR 3S version, GetPropertiesofElementType()
@@ -1391,6 +1430,84 @@ class SIR3S_Model_Dataframes(SIR3S_Model_MX):
             logger.error(f"[object type reference] element type {element_type} is not in the object type reference.")
             return {}
         return copy.deepcopy(reference["object_types"][name])
+
+    def get_result_property_unit(self, element_type: Enum, property: str) -> Optional[str]:
+        """
+        The unit of a result property in the open model, without calculating it - e.g. "[t/h]" for
+        (self.ObjectTypes.Pipe, "QMAV") in a model with flow in t/h.
+
+        Most result properties have a fixed unit (e.g. "DTTR": "[h]", "PVEC": "[bar,a]"), taken from the object type
+        reference (get_object_type_reference()) - for these no model needs to be open. Flow and pressure results
+        follow the model's input units instead (unit_depends_on_model in the reference): their unit is looked up from
+        the flow and pressure codes of the open model (GeneralSection properties Idqm and Idph, of its first
+        GeneralSection element) in a table measured with SIR 3S 90-15 (SIR 3S documents the codes only in its
+        dialog).
+
+        Once the model is calculated, verify the units against the result file with get_result_file_properties(),
+        see the description below.
+
+        :param element_type: Element type, e.g. self.ObjectTypes.Pipe.
+        :type element_type: Enum
+        :param property: Result property name, exactly as in the reference (e.g. "QMAV").
+        :type property: str
+        :return: The unit as SIR 3S writes it, e.g. "[t/h]", "[bar,a]"; "[]" for results without a unit; for a few
+                 results the alternatives SIR 3S gives itself, e.g. "[N|kN|MN]" (also in the result file). None if
+                 unknown - the element type or result property isn't in the reference or has no unit there, the
+                 model's code isn't in the measured table, or the unit is SIR 3S's "alternative unit" "[IDQM,5]"; the
+                 reason is logged as a warning.
+        :rtype: Optional[str]
+        :description: Verifying after a calculation: get_result_file_properties() reads the result file (.MX1) of the
+                open model's most recent calculation and lists, per element type and result property, the unit
+                SirCalc actually wrote (column "unit") and whether the file holds the property at all (column
+                "stored_for") - it raises FileNotFoundError if the model hasn't been calculated yet. Where the two
+                differ, the result file is authoritative: e.g. a calculation with unit settings changed afterwards, or
+                a result file written by an older SIR 3S version (see below).
+
+                Heat balances (self.ObjectTypes.WBLZ_ThermalBalance, table WBLZ): their power results ("WVB", "WVERL",
+                "WES", ...) are "[KW|MW]" - each heat balance element has its own unit setting (property Idim), so the unit
+                is per element, not per element type. In result files, a channel of a single heat balance element
+                carries that element's unit (Idim 1: "[MW]"), a channel of all elements keeps "[KW|MW]".
+
+                The units are those of SIR 3S 90-15's data point catalog - the same since 90-13. Result files written
+                against an older catalog can differ: 7 to 8 data points in 90-11/90-12 (e.g. BEVE "PLUFT" "[bar]"
+                instead of "[bar,a]"), 46 in 90-10 (e.g. FWVB "DH" "[bar,B]" instead of "[IDPH,16]").
+        """
+        reference = _load_object_type_reference()["object_types"]
+        name = getattr(element_type, "name", element_type)
+        if name not in reference:
+            logger.warning(f"[unit] Element type {element_type} is not in the object type reference.")
+            return None
+        entry = reference[name]["result_properties"].get(property)
+        if entry is None:
+            logger.warning(f"[unit] {name} has no result property {property!r} in the object type reference "
+                           f"(names must match exactly, e.g. 'QMAV').")
+            return None
+        if not entry["unit_depends_on_model"]:
+            if entry["unit"] is None:
+                logger.warning(f"[unit] {name} {property}: no unit known (not in SIR 3S's data point catalog).")
+            return entry["unit"]
+
+        placeholder = entry["unit_placeholder"]
+        tks = self.GetTksofElementType(ElementType=self.ObjectTypes.GeneralSection)
+        if not tks:
+            logger.warning(f"[unit] {name} {property} ({placeholder}) follows the model's input units, but no "
+                           f"GeneralSection was found - is a model open?")
+            return None
+        codes = {}
+        for setting in ("Idqm", "Idph"):
+            values = [self.GetValue(tk, setting)[0] for tk in tks]
+            try:
+                codes[setting] = int(values[0])
+            except (TypeError, ValueError):
+                codes[setting] = None
+            if len(set(values)) > 1:
+                logger.warning(f"[unit] The model has {len(tks)} GeneralSection elements with different {setting} "
+                               f"({values}); using the first one's.")
+        unit = _resolve_unit_placeholder(placeholder, codes["Idqm"], codes["Idph"])
+        if unit is None:
+            logger.warning(f"[unit] {name} {property}: unit {placeholder} unknown for this model (Idqm={codes['Idqm']}, "
+                           f"Idph={codes['Idph']}) - see get_result_file_properties() after a calculation.")
+        return unit
 
     def merge_model_data_and_results(self, df_model_data, df_results, place_holder_value: float = 99999.0):
         """
