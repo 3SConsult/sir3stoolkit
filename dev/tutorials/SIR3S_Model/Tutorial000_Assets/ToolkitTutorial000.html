@@ -196,6 +196,23 @@ sir3stoolkit instead).</p>
 </pre></div>
 </div>
 <p>It uses the SirGraf directory stored with <code class="docutils literal notranslate"><span class="pre">Write_SirGraf_Config_Path()</span></code> (see below) - store it there first.</p>
+<section id="Keeping-sir3stoolkit-and-the-DLL-up-to-date">
+<h3>Keeping sir3stoolkit and the DLL up to date<a class="headerlink" href="#Keeping-sir3stoolkit-and-the-DLL-up-to-date" title="Link to this heading"></a></h3>
+<p>Updating sir3stoolkit and the Sir3S_Toolkit.dll can be done in one cell at the very top of your own notebook - as the first cell after starting the kernel, before anything of sir3stoolkit is imported (not in this notebook, which has already imported and initialized it above):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="s2">"sir3stoolkit[mantle]==90.15.27"</span>  <span class="c1"># the sir3stoolkit version your notebook is written for</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">sir3stoolkit.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">wrapper</span>
+<span class="n">wrapper</span><span class="o">.</span><span class="n">Update_Toolkit_Dll</span><span class="p">()</span>  <span class="c1"># does nothing (returns False) if the DLL is already the shipped one</span>
+<span class="n">wrapper</span><span class="o">.</span><span class="n">Initialize_Toolkit</span><span class="p">()</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">%pip</span></code> installs into the environment of the running kernel. A package already imported in the kernel stays the old version until the kernel is restarted - hence the first cell of a fresh kernel.</p></li>
+<li><p>Pin the version (<code class="docutils literal notranslate"><span class="pre">==...</span></code>) rather than <code class="docutils literal notranslate"><span class="pre">--upgrade</span></code>: then the notebook always runs with the version it was written for, and updating it is a deliberate change of that number. <code class="docutils literal notranslate"><span class="pre">--upgrade</span></code> would install whatever is newest on every run (also newer pandas, geopandas, … with it) and needs a connection to PyPI each time.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Update_Toolkit_Dll()</span></code> can only replace the DLL while no process has it loaded: close SirGraf and other notebooks or scripts that have already called <code class="docutils literal notranslate"><span class="pre">Initialize_Toolkit()</span></code>. Otherwise it raises an error - but only when an update is actually needed.</p></li>
+<li><p>The DLL is shared by every Python environment using this SirGraf installation, and <code class="docutils literal notranslate"><span class="pre">Update_Toolkit_Dll()</span></code> never replaces a newer DLL: with several environments on different sir3stoolkit versions, the older ones keep the newer DLL (<code class="docutils literal notranslate"><span class="pre">Initialize_Toolkit()</span></code> then warns about the difference).</p></li>
+</ul>
+</section>
 </section>
 <section id="Persisting-the-SirGraf-Path">
 <h2>Persisting the SirGraf Path<a class="headerlink" href="#Persisting-the-SirGraf-Path" title="Link to this heading"></a></h2>
