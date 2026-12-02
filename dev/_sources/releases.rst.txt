@@ -106,9 +106,16 @@ Version 90.15.27 (TO BE RELEASED)
 
 Developed and tested using SIR 3S Version: 90-15-00-24-Upd2
 
+C# Changes
+~~~~~~~~~~
+
+- Sir3S_Toolkit.dll file version 90.15.11.0
+- new: FixElement() sets the technical data part of an element's geometry to its view geometry
+
 Python Changes
 ~~~~~~~~~~~~~~
 
+- wrapper.py: new SIR3S_Model.FixElement(elemTk), see C# Changes (needs Sir3S_Toolkit.dll 90.15.11.0)
 - generate_element_results_dataframe(bulk=True): fix: text (CHAR) results are decoded with the encoding the .MX1 declares (Windows-1252) instead of UTF-8 - non-ASCII characters such as umlauts came back as U+FFFD ("X�Y" instead of "XÜY") and differed from bulk=False; fixed https://github.com/3SConsult/sir3stoolkit/issues/29
 - generate_element_results_dataframe(): new param include_name_and_end_nodes (default True): False leaves out the name/end_nodes column levels (columns: tk, property[, interior points]) and saves the two Toolkit API calls per element they cost (~8 s for 68,000 pipes, while the bulk=True read itself takes ~0.1 s)
 - generate_element_results_dataframe(): building the column MultiIndex is much faster for many columns (property level built once, name/end_nodes mapped per element instead of per column) - same output; e.g. 68,000 pipes with all 75 result properties: 65 s -> 11.5 s
@@ -149,7 +156,6 @@ Other Changes
 - Tutorials: each release has its tutorials (notebooks and the models they open, nothing else) attached to its GitHub release v<version>, packed by the release workflow (docs/source/tutorials/prepare_tutorials.py, replaces Tutorial-Zipping.py); the tutorial pages link no longer to single zip archives but explain ``python -m sir3stoolkit tutorials``. Each archive contains the empty working directory folder of its models: a model opened by file name only (relative dbName) without that folder got an empty working directory, and SirCalc wrote its results to \\B1\\... on the current drive
 - Tutorial 0: how the SirGraf path is resolved and stored - per-user config file kept across updates, the order the config files are read in, the shipped default, storing it once more after updating from 90.15.26 or earlier
 - Tutorial 5: new section on connecting elements across containers (block connections via block connection nodes, VKNO)
-- Tutorial 11: opens its own model and the standard SirGraf path instead of files on a developer's machine
 - Tutorial 57: output factors of Network 3 (small = 1, large = 2)
 - Tutorial 71: time curves over the whole simulated day
 
