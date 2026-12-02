@@ -16,7 +16,7 @@ from __future__ import annotations
 from collections import OrderedDict
 from typing import Any, Callable, Collection, Dict, Literal, Optional, Sequence, Tuple
 
-from sir3stoolkit.dependency_check import require_packages
+from sir3stoolkit._dependency_check import require_packages
 require_packages(__name__, "matplotlib", "pandas", "shapely")
 
 import numpy as np

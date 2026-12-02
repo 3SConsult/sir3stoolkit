@@ -7,7 +7,7 @@ import tempfile
 
 from pathlib import Path
 
-from sir3stoolkit import ai_guide, tutorials
+from sir3stoolkit import _ai_guide, _tutorials
 
 
 def main(argv=None) -> int:
@@ -31,9 +31,9 @@ def main(argv=None) -> int:
                     "from the GitHub release of the installed version and unpacks them into a folder "
                     "(SIR3S_Model/TutorialNNN_Assets, SIR3S_Model_Mantle/TutorialNNN_Assets). Run the tutorials "
                     "from there: they change their models and write calculation results next to them.")
-    tut.add_argument("folder", nargs="?", default=tutorials.DEFAULT_FOLDER,
-                     help=f"folder to unpack into (default: ./{tutorials.DEFAULT_FOLDER})")
-    tut.add_argument("--only", choices=sorted(tutorials.GROUPS),
+    tut.add_argument("folder", nargs="?", default=_tutorials.DEFAULT_FOLDER,
+                     help=f"folder to unpack into (default: ./{_tutorials.DEFAULT_FOLDER})")
+    tut.add_argument("--only", choices=sorted(_tutorials.GROUPS),
                      help="only the core tutorials (0-49) or only the mantle tutorials (50-99)")
     tut.add_argument("--version", help="sir3stoolkit version whose tutorials to download (default: the installed one)")
     tut.add_argument("--overwrite", action="store_true",
@@ -44,20 +44,20 @@ def main(argv=None) -> int:
 
     args = parser.parse_args(argv)
     if args.command == "tutorials":
-        groups = [args.only] if args.only else list(tutorials.GROUPS)
+        groups = [args.only] if args.only else list(_tutorials.GROUPS)
         if args.sirgraf_dir and not Path(args.sirgraf_dir).is_dir():
             print(f"SirGraf folder not found: {args.sirgraf_dir}", file=sys.stderr)
             return 1
-        sirgraf_dir = args.sirgraf_dir or tutorials.get_configured_sirgraf_dir() or ""
+        sirgraf_dir = args.sirgraf_dir or _tutorials.get_configured_sirgraf_dir() or ""
         target = Path(args.folder).resolve()
         try:
-            urls = [tutorials.get_tutorials_url(group, args.version) for group in groups]
+            urls = [_tutorials.get_tutorials_url(group, args.version) for group in groups]
             target.mkdir(parents=True, exist_ok=True)
             with tempfile.TemporaryFile(dir=target):  # writable? - checked before downloading
                 pass
             print(f"Downloading {', '.join(url.rsplit('/', 1)[1] for url in urls)} "
                   f"(release {urls[0].rsplit('/', 2)[1]}) into {target} ...", flush=True)
-            result = tutorials.download_tutorials(target, groups=groups, version=args.version,
+            result = _tutorials.download_tutorials(target, groups=groups, version=args.version,
                                                   overwrite=args.overwrite, sirgraf_dir=sirgraf_dir)
         except (ValueError, ConnectionError) as e:
             print(e, file=sys.stderr)
@@ -77,7 +77,7 @@ def main(argv=None) -> int:
         return 0
     if args.command == "ai-setup":
         try:
-            results = ai_guide.ai_setup(args.project_dir, remove=args.remove)
+            results = _ai_guide.ai_setup(args.project_dir, remove=args.remove)
         except (ValueError, NotADirectoryError) as e:
             print(e, file=sys.stderr)
             return 1

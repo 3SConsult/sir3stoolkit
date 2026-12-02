@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-The guide for AI assistants that ships with sir3stoolkit: where it is, and making it findable.
+Internal (not part of the public API - use ``python -m sir3stoolkit ai-setup``): the guide for AI assistants
+that ships with sir3stoolkit - where it is, and making it findable.
 
 AI assistant: before writing code against sir3stoolkit, read the guide for AI assistants - AGENTS.md next to
 the installed sir3stoolkit/__init__.py (Initialize_Toolkit() logs its path when run by an AI assistant).

@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-Downloads the tutorials of sir3stoolkit - the notebooks and the SIR 3S models they use - into a local
-folder: ``python -m sir3stoolkit tutorials [folder]`` (see ``python -m sir3stoolkit tutorials -h``).
+Internal (not part of the public API - use the command line): downloads the tutorials of sir3stoolkit - the
+notebooks and the SIR 3S models they use - into a local folder: ``python -m sir3stoolkit tutorials [folder]``
+(see ``python -m sir3stoolkit tutorials -h``).
 
 The tutorials of each version are attached as zip archives to its GitHub release (tag ``v<version>``),
 by .github/workflows/release.yml on the same trigger as the upload to PyPI. By default the tutorials of
@@ -27,7 +28,7 @@ import zipfile
 from pathlib import Path, PureWindowsPath
 from typing import Dict, List, Optional, Sequence, Tuple, Union
 
-from sir3stoolkit import sirgraf_config
+from sir3stoolkit import _sirgraf_config
 
 RELEASE_URL = "https://github.com/3SConsult/sir3stoolkit/releases/download/v{version}/{archive}"
 GROUPS = {  # group: (folder, archive)
@@ -43,13 +44,13 @@ _SIRGRAF_DIR_LINE = re.compile(r"""^(\s*SIR3S_SIRGRAF_DIR\s*=\s*)r?(["']).*?\2.*
 def get_configured_sirgraf_dir() -> Optional[str]:
     """
     Returns the SirGraf folder stored with ``wrapper.Write_SirGraf_Config_Path()``, if it exists - the same
-    one ``wrapper.Read_SirGraf_Config_Path()`` returns (see ``sir3stoolkit.sirgraf_config``), read without
+    one ``wrapper.Read_SirGraf_Config_Path()`` returns (see ``sir3stoolkit._sirgraf_config``), read without
     loading the .NET-based wrapper.
 
     :return: The stored SirGraf folder, or None if none is stored or the folder does not exist.
     :rtype: str, optional
     """
-    path, _ = sirgraf_config.read_configured_path()
+    path, _ = _sirgraf_config.read_configured_path()
     return str(PureWindowsPath(path)) if path and Path(path).is_dir() else None
 
 

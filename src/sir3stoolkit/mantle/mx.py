@@ -33,7 +33,7 @@ from decimal import Decimal, Context, ROUND_HALF_UP
 from enum import Enum
 from typing import Dict, List, Optional, Sequence, Tuple, Union
 
-from sir3stoolkit.dependency_check import require_packages
+from sir3stoolkit._dependency_check import require_packages
 require_packages(__name__, "numpy", "pandas")
 
 import numpy as np

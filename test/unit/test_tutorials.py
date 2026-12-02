@@ -5,7 +5,7 @@ import zipfile
 
 import pytest
 
-from sir3stoolkit import sirgraf_config, tutorials
+from sir3stoolkit import _sirgraf_config, _tutorials as tutorials
 from sir3stoolkit.__main__ import main as cli_main
 
 
@@ -31,7 +31,7 @@ ARCHIVES = {
 @pytest.fixture(autouse=True)
 def no_sirgraf_config(monkeypatch, tmp_path_factory):
     """Isolates the tests from the SirGraf folder stored on the machine running them."""
-    monkeypatch.setattr(sirgraf_config, "PACKAGE_DIR", tmp_path_factory.mktemp("package"))
+    monkeypatch.setattr(_sirgraf_config, "PACKAGE_DIR", tmp_path_factory.mktemp("package"))
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path_factory.mktemp("LocalAppData")))
 
 
@@ -194,14 +194,14 @@ def test_configured_sirgraf_dir(tmp_path):
     sirgraf.mkdir()
     default.mkdir()
     assert tutorials.get_configured_sirgraf_dir() is None
-    sirgraf_config.get_package_config_file().write_text(default.as_posix(), encoding="utf-8")  # shipped default
+    _sirgraf_config.get_package_config_file().write_text(default.as_posix(), encoding="utf-8")  # shipped default
     assert tutorials.get_configured_sirgraf_dir() == str(default)
-    user_file = sirgraf_config.get_user_config_file()
+    user_file = _sirgraf_config.get_user_config_file()
     user_file.parent.mkdir(parents=True)
     user_file.write_text(f"# comment\n\n{sirgraf.as_posix()}\n", encoding="utf-8")
     assert tutorials.get_configured_sirgraf_dir() == str(sirgraf)
     # the developer override takes precedence; a folder that does not exist is not used
-    sirgraf_config.get_developer_config_file().write_text(str(tmp_path / "missing"), encoding="utf-8")
+    _sirgraf_config.get_developer_config_file().write_text(str(tmp_path / "missing"), encoding="utf-8")
     assert tutorials.get_configured_sirgraf_dir() is None
 
 

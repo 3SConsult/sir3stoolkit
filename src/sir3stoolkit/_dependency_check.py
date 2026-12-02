@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Shared helper for sir3stoolkit's optional ("mantle") third-party dependencies.
+Internal (not part of the public API): shared helper for sir3stoolkit's optional ("mantle") third-party dependencies.
 
 Each sir3stoolkit.mantle module calls require_packages() with its own actual requirements as the
 first thing it does (before any of the third-party imports it's checking for), so a missing package

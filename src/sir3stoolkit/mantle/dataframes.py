@@ -27,7 +27,7 @@ from typing import List, Tuple, Any, Set
 from collections import defaultdict
 from datetime import datetime
 
-from sir3stoolkit.dependency_check import require_packages
+from sir3stoolkit._dependency_check import require_packages
 require_packages(__name__, "attrs", "pytoolconfig", "pandas", "geopandas", "shapely")
 
 from attrs import field

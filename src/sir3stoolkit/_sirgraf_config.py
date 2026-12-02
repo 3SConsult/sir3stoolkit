@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-Where sir3stoolkit stores the SirGraf folder, so that ``wrapper.Initialize_Toolkit()`` works without a path.
+Internal (not part of the public API - use ``wrapper.Read_SirGraf_Config_Path()``/``Write_SirGraf_Config_Path()``):
+where sir3stoolkit stores the SirGraf folder, so that ``wrapper.Initialize_Toolkit()`` works without a path.
 
 ``wrapper.Write_SirGraf_Config_Path()`` stores it in a per-user file outside the package,
 ``%LOCALAPPDATA%\\sir3stoolkit\\config.txt`` - it is kept when sir3stoolkit is updated or reinstalled

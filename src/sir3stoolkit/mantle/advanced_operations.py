@@ -14,7 +14,7 @@ Without the installed package: https://raw.githubusercontent.com/3SConsult/sir3s
 from typing import List, Tuple, Any
 from datetime import datetime
 
-from sir3stoolkit.dependency_check import require_packages
+from sir3stoolkit._dependency_check import require_packages
 require_packages(__name__, "pandas")
 
 import pandas as pd

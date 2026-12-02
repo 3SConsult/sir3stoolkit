@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from sir3stoolkit import ai_guide
+from sir3stoolkit import _ai_guide as ai_guide
 from sir3stoolkit.__main__ import main as cli_main
 
 ROOT = Path(__file__).resolve().parents[2]

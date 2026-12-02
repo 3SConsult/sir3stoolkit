@@ -14,7 +14,7 @@ Without the installed package: https://raw.githubusercontent.com/3SConsult/sir3s
 from enum import Enum
 from typing import TYPE_CHECKING, List, Optional
 
-from sir3stoolkit.dependency_check import require_packages
+from sir3stoolkit._dependency_check import require_packages
 require_packages(__name__, "pandas", "shapely", "networkx")
 
 # pandapipes is imported in SIR_3S_to_pandapipes() only: importing it loads pandapipes.plotting, which

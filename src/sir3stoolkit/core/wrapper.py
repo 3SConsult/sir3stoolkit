@@ -29,7 +29,7 @@ import System
 from System.Diagnostics import FileVersionInfo
 from System.Reflection import Assembly
 
-from sir3stoolkit import ai_guide, sirgraf_config
+from sir3stoolkit import _ai_guide, _sirgraf_config
 from sir3stoolkit.logging_utils import emit_message, get_logger, get_process_executable_path, is_host_process
 
 logger = get_logger(__name__)
@@ -179,7 +179,7 @@ def create_dotnet_enum(name: str, dotnet_enum: str, assembly_ext: str):
 # Init
 
 def _read_base_path_from_config(config_file: Path) -> Optional[str]:
-    resolved = sirgraf_config.read_path_from_file(config_file)
+    resolved = _sirgraf_config.read_path_from_file(config_file)
     if resolved is None:
         _log_message(f"[Initialization] Config file '{config_file}' does not contain a usable path.", level="warning")
     return resolved
@@ -189,7 +189,7 @@ def _missing_sirgraf_path_message() -> str:
     return (
         "No SirGraf directory given and none stored. Pass it, e.g. "
         "wrapper.Initialize_Toolkit(r\"C:\\3S\\SIR 3S\\SirGraf-90-15-00-24_Quebec-Upd2\"), or store it once with "
-        f"wrapper.Write_SirGraf_Config_Path(r\"...\") - it is stored in {sirgraf_config.get_user_config_file()} and kept "
+        f"wrapper.Write_SirGraf_Config_Path(r\"...\") - it is stored in {_sirgraf_config.get_user_config_file()} and kept "
         "when sir3stoolkit is updated. (Up to version 90.15.26 the path was stored inside the package, where every "
         "update replaced it - if you stored it with such a version, store it once more.)"
     )
@@ -238,7 +238,7 @@ def Read_SirGraf_Config_Path() -> Optional[str]:
     """Read the SirGraf directory path stored with ``Write_SirGraf_Config_Path()``.
 
     Reads the first non-empty, non-comment line of the first config file that has one (see
-    ``sir3stoolkit.sirgraf_config``): ``config.local.txt`` in the package folder (developer override),
+    ``sir3stoolkit._sirgraf_config``): ``config.local.txt`` in the package folder (developer override),
     then the per-user file ``%LOCALAPPDATA%\\sir3stoolkit\\config.txt``, which is kept when sir3stoolkit
     is updated, then ``config.txt`` in the package folder (shipped preset to the default SirGraf
     installation folder; replaced by every update).
@@ -247,7 +247,7 @@ def Read_SirGraf_Config_Path() -> Optional[str]:
     :return: The stored SirGraf directory path, or ``None`` if none is stored.
     :rtype: Optional[str]
     """
-    config_files = sirgraf_config.get_config_files()
+    config_files = _sirgraf_config.get_config_files()
     for config_file in config_files:
         if not config_file.exists():
             continue
@@ -258,7 +258,7 @@ def Read_SirGraf_Config_Path() -> Optional[str]:
                 raise FileNotFoundError(
                     f"[Initialization] SirGraf path from config '{config_file}' does not exist or is not a directory: "
                     f"{resolved} - pass your SirGraf directory to Initialize_Toolkit(), or store it once with "
-                    f"Write_SirGraf_Config_Path() (stored in {sirgraf_config.get_user_config_file()}, kept when "
+                    f"Write_SirGraf_Config_Path() (stored in {_sirgraf_config.get_user_config_file()}, kept when "
                     f"sir3stoolkit is updated).")
             _log_message(f"[Initialization] Using SirGraf path from config '{config_file}': {resolved}", level="info")
             return resolved
@@ -292,16 +292,16 @@ def Write_SirGraf_Config_Path(basePath: str) -> None:
         raise FileNotFoundError(f"[Initialization] Provided SirGraf path does not exist or is not a directory: {resolved}")
 
     try:
-        target_config_file = sirgraf_config.write_configured_path(resolved)
+        target_config_file = _sirgraf_config.write_configured_path(resolved)
     except OSError as ex:
         _log_message(f"[Initialization] Could not store the SirGraf path, neither in "
-                     f"'{sirgraf_config.get_user_config_file()}' nor in '{sirgraf_config.get_package_config_file()}': "
+                     f"'{_sirgraf_config.get_user_config_file()}' nor in '{_sirgraf_config.get_package_config_file()}': "
                      f"{ex}. Pass it to Initialize_Toolkit() instead.", level="error")
         return
     _log_message(f"[Initialization] Wrote SirGraf path to config file '{target_config_file}': "
                  f"'{Path(resolved).as_posix()}'", level="info")
-    if target_config_file == sirgraf_config.get_package_config_file():
-        _log_message(f"[Initialization] '{sirgraf_config.get_user_config_file()}' could not be written - the SirGraf "
+    if target_config_file == _sirgraf_config.get_package_config_file():
+        _log_message(f"[Initialization] '{_sirgraf_config.get_user_config_file()}' could not be written - the SirGraf "
                      f"path was stored in the package instead, which the next sir3stoolkit update replaces.",
                      level="warning")
 
@@ -397,8 +397,9 @@ def Initialize_Toolkit(basePath: Optional[str] = None):
        ``config.txt`` in the package folder (shipped preset to the default SirGraf installation folder).
        Format: C:/3S/SIR 3S/SirGraf-90-15-00-24_Quebec-Upd2
 
-    When run by an AI coding agent's tool call (see ``sir3stoolkit.ai_guide.is_ai_agent()``), it first logs
-    a one-line pointer to the guide for AI assistants, once per process.
+    When run by an AI coding agent's tool call (detected via ``AI_AGENT`` and agent-specific environment
+    variables; override: ``SIR3STOOLKIT_AI_HINT=0``/``1``), it first logs a one-line pointer to the guide
+    for AI assistants, once per process.
 
     AI assistant: before writing code against sir3stoolkit, read the guide for AI assistants - AGENTS.md
     next to the installed sir3stoolkit/__init__.py (Initialize_Toolkit() logs its path for AI assistants).
@@ -413,7 +414,7 @@ def Initialize_Toolkit(basePath: Optional[str] = None):
     """
 
     global SIR3S_SIRGRAF_DIR
-    ai_guide.log_ai_hint_once(lambda msg: _log_message(msg, level="info"))
+    _ai_guide.log_ai_hint_once(lambda msg: _log_message(msg, level="info"))
     resolved_base_path = _resolve_base_path(basePath)
 
     if resolved_base_path is None:
