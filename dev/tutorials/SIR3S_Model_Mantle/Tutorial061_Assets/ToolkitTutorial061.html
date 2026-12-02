@@ -7,11 +7,13 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tutorial 61: nx-Graph &mdash; sir3stoolkit  documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-codeautolink.css?v=b2176991" />
       <link rel="stylesheet" type="text/css" href="../../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=9421d89a" />
 
   
     <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
@@ -21,7 +23,7 @@
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
-      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/copybutton.js?v=399867e4"></script>
       <script>let toggleHintShow = 'Click to show';</script>
       <script>let toggleHintHide = 'Click to hide';</script>
       <script>let toggleOpenOnPrint = 'true';</script>
@@ -30,9 +32,12 @@
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
       <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
       <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../../../_static/custom.js?v=044e557b"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
-    <link rel="search" title="Search" href="../../../search.html" /> 
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Tutorial 62: Pandapipes" href="../Tutorial062_Assets/ToolkitTutorial062.html" />
+    <link rel="prev" title="Tutorial 57: Bulk Result Read, Output Factors, and Time Curve Data" href="../Tutorial057_Assets/ToolkitTutorial057.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -55,9 +60,40 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul>
+<ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../../started.html">Getting Started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../examples.html">Tutorials</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../examples.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../examples.html#getting-the-tutorials">Getting the tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples.html#sir3s-model">SIR3S_Model()</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../examples.html#sir3s-model-mantle">SIR3S_Model_Mantle()</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial050_Assets/ToolkitTutorial050.html">Tutorial 50: Mantle Import</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial051_Assets/ToolkitTutorial051.html">Tutorial 51: Manual Creation of Element Dataframes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial052_Assets/ToolkitTutorial052.html">Tutorial 52: General Creation of Element Dataframes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial053_Assets/ToolkitTutorial053.html">Tutorial 53: Creation of Longitudinal Section - and Edge Dataframe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial054_Assets/ToolkitTutorial054.html">Tutorial 54: Time Tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial055_Assets/ToolkitTutorial055.html">Tutorial 55: Compare Calculations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial056_Assets/ToolkitTutorial056.html">Tutorial 56: Nominal Diameter Tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial057_Assets/ToolkitTutorial057.html">Tutorial 57: Bulk Result Read, Output Factors, and Time Curve Data</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Tutorial 61: nx-Graph</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#SIR-3S-Installation">SIR 3S Installation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Imports">Imports</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Initialization">Initialization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Open-Model">Open Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Calculate-Model">Calculate Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Generate-nx-Graph">Generate nx Graph</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#View-generated-Graph">View generated Graph</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Add-properities-to-graph">Add properities to graph</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial062_Assets/ToolkitTutorial062.html">Tutorial 62: Pandapipes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial071_Assets/ToolkitTutorial071.html">Tutorial 71: Time Curves</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial072_Assets/ToolkitTutorial072.html">Tutorial 72: Longitudinal Sections (work in progress)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial073_Assets/ToolkitTutorial073.html">Tutorial 73: Network Color Depiction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial081_Assets/ToolkitTutorial081.html">Tutorial 81: Groups</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../../../modules.html">API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../releases.html">Releases</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../developers.html">For Developers</a></li>
@@ -77,6 +113,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../examples.html">Tutorials</a></li>
       <li class="breadcrumb-item active">Tutorial 61: nx-Graph</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../../../_sources/tutorials/SIR3S_Model_Mantle/Tutorial061_Assets/ToolkitTutorial061.ipynb.txt" rel="nofollow"> View page source</a>
@@ -96,29 +133,32 @@
   
            <div itemprop="articleBody">
              
-  <section id="Tutorial-61:-nx-Graph">
+  <div class="nb-prolog docutils container">
+<p>This tutorial is a Jupyter notebook, shown with its saved outputs. To run it yourself, download it with its
+models: <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">sir3stoolkit</span> <span class="pre">tutorials</span> <span class="pre">&lt;folder&gt;</span></code> (see <a class="reference internal" href="../../../examples.html#tutorials-download-label"><span class="std std-ref">Getting the tutorials</span></a>).</p>
+</div>
+<section id="Tutorial-61:-nx-Graph">
 <h1>Tutorial 61: nx-Graph<a class="headerlink" href="#Tutorial-61:-nx-Graph" title="Link to this heading"></a></h1>
 <p>This example demonstrates how to use the SIR_3S_to_nx_graph() of the SIR 3S Toolkit to generate a nx-Graph based on a SIR 3S model.</p>
-</section>
 <section id="SIR-3S-Installation">
-<h1>SIR 3S Installation<a class="headerlink" href="#SIR-3S-Installation" title="Link to this heading"></a></h1>
+<h2>SIR 3S Installation<a class="headerlink" href="#SIR-3S-Installation" title="Link to this heading"></a></h2>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>SIR3S_SIRGRAF_DIR = r"C:\3S\SIR 3S\SirGraf-90-15-00-24_Quebec-Upd2" #change to local path
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">SIR3S_SIRGRAF_DIR</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\3S\SIR 3S\SirGraf-90-15-00-24_Quebec-Upd2"</span> <span class="c1">#change to local path</span>
 </pre></div>
 </div>
 </div>
 </section>
 <section id="Imports">
-<h1>Imports<a class="headerlink" href="#Imports" title="Link to this heading"></a></h1>
+<h2>Imports<a class="headerlink" href="#Imports" title="Link to this heading"></a></h2>
 <p>Note: The SIR 3S Toolkit requires the Sir3S_Toolkit.dll included in SIR 3S installations (version Quebec and higher).</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>import sir3stoolkit
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.html#module-sir3stoolkit"><span class="nn">sir3stoolkit</span></a>
 </pre></div>
 </div>
 </div>
@@ -127,7 +167,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>from sir3stoolkit.core import wrapper
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#module-sir3stoolkit.core"><span class="nn">sir3stoolkit.core</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#module-sir3stoolkit.core.wrapper" title="sir3stoolkit.core.wrapper"><span class="n">wrapper</span></a>
 </pre></div>
 </div>
 </div>
@@ -135,7 +175,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>from sir3stoolkit.mantle.alternative_models import SIR3S_Model_Alternative_Models
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#module-sir3stoolkit.mantle.alternative_models"><span class="nn">sir3stoolkit.mantle.alternative_models</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.alternative_models.SIR3S_Model_Alternative_Models" title="sir3stoolkit.mantle.alternative_models.SIR3S_Model_Alternative_Models"><span class="n">SIR3S_Model_Alternative_Models</span></a>
 </pre></div>
 </div>
 </div>
@@ -143,7 +183,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>sir3stoolkit
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.html#module-sir3stoolkit"><span class="n">sir3stoolkit</span></a>
 </pre></div>
 </div>
 </div>
@@ -153,7 +193,7 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-&lt;module &#39;sir3stoolkit&#39; from &#39;C:\\Users\\aUsername\\3S\\sir3stoolkit\\src\\sir3stoolkit\\__init__.py&#39;&gt;
+&lt;module 'sir3stoolkit' from 'C:\\Users\\aUsername\\3S\\sir3stoolkit\\src\\sir3stoolkit\\__init__.py'&gt;
 </pre></div></div>
 </div>
 <p>The wrapper package has to be initialized with reference to a SIR 3S (SirGraf) installation.</p>
@@ -161,7 +201,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>wrapper.Initialize_Toolkit(SIR3S_SIRGRAF_DIR)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.Initialize_Toolkit" title="sir3stoolkit.core.wrapper.Initialize_Toolkit"><span class="n">wrapper</span><span class="o">.</span><span class="n">Initialize_Toolkit</span></a><span class="p">(</span><span class="n">SIR3S_SIRGRAF_DIR</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -177,26 +217,26 @@
 </pre></div></div>
 </div>
 <section id="Additional-imports">
-<h2>Additional imports<a class="headerlink" href="#Additional-imports" title="Link to this heading"></a></h2>
+<h3>Additional imports<a class="headerlink" href="#Additional-imports" title="Link to this heading"></a></h3>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>import networkx as nx
-import matplotlib.pyplot as plt
-import logging
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 </pre></div>
 </div>
 </div>
 </section>
 </section>
 <section id="Initialization">
-<h1>Initialization<a class="headerlink" href="#Initialization" title="Link to this heading"></a></h1>
+<h2>Initialization<a class="headerlink" href="#Initialization" title="Link to this heading"></a></h2>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s = SIR3S_Model_Alternative_Models()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.alternative_models.SIR3S_Model_Alternative_Models" title="sir3stoolkit.mantle.alternative_models.SIR3S_Model_Alternative_Models"><span class="n">s3s</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.alternative_models.SIR3S_Model_Alternative_Models" title="sir3stoolkit.mantle.alternative_models.SIR3S_Model_Alternative_Models"><span class="n">SIR3S_Model_Alternative_Models</span></a><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -210,14 +250,14 @@ import logging
 </div>
 </section>
 <section id="Open-Model">
-<h1>Open Model<a class="headerlink" href="#Open-Model" title="Link to this heading"></a></h1>
+<h2>Open Model<a class="headerlink" href="#Open-Model" title="Link to this heading"></a></h2>
 <p>The tutorial uses <em>Network 3</em>, a fictional district heating network shared by the mantle tutorials: a heat plant (in its own container “Heizwerk”), about 180 consumers, a ring road and two longitudinal sections, calculated over one day. It is built from scratch with the SIR 3S Toolkit by <a class="reference external" href="https://github.com/3SConsult/sir3stoolkit/blob/main/docs/source/networks/Network3.py">Network3.py</a>; <code class="docutils literal notranslate"><span class="pre">Network3.db3</span></code> is included in the tutorial’s ZIP archive.</p>
-<p>Its elements have unique ID references (IDREFERENZ), e.g. <code class="docutils literal notranslate"><span class="pre">VL-HS-01</span></code> for the first supply pipe of the main street. They are used below to look up tks with <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetTkFromIDReference">GetTkFromIDReference()</a> - the tks themselves differ between builds of the model.</p>
+<p>Its elements have unique ID references (IDREFERENZ), e.g. <code class="docutils literal notranslate"><span class="pre">VL-HS-01</span></code> for the first supply pipe of the main street. They are used below to look up tks with <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetTkFromIDReference">GetTkFromIDReference()</a> - the tks themselves differ between builds of the model.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>dbFilePath=r"Network3.db3"
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dbFilePath</span><span class="o">=</span><span class="sa">r</span><span class="s2">"Network3.db3"</span>
 </pre></div>
 </div>
 </div>
@@ -225,13 +265,13 @@ import logging
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.OpenModel(dbName=dbFilePath,
-              providerType=s3s.ProviderTypes.SQLite,
-              Mid="M-1-0-1",
-              saveCurrentlyOpenModel=False,
-              namedInstance="",
-              userID="",
-              password="")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.OpenModel" title="sir3stoolkit.core.wrapper.SIR3S_Model.OpenModel"><span class="n">s3s</span><span class="o">.</span><span class="n">OpenModel</span></a><span class="p">(</span><span class="n">dbName</span><span class="o">=</span><span class="n">dbFilePath</span><span class="p">,</span>
+              <span class="n">providerType</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ProviderTypes</span><span class="o">.</span><span class="n">SQLite</span><span class="p">,</span>
+              <span class="n">Mid</span><span class="o">=</span><span class="s2">"M-1-0-1"</span><span class="p">,</span>
+              <span class="n">saveCurrentlyOpenModel</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+              <span class="n">namedInstance</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+              <span class="n">userID</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+              <span class="n">password</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -245,12 +285,12 @@ import logging
 </div>
 </section>
 <section id="Calculate-Model">
-<h1>Calculate Model<a class="headerlink" href="#Calculate-Model" title="Link to this heading"></a></h1>
+<h2>Calculate Model<a class="headerlink" href="#Calculate-Model" title="Link to this heading"></a></h2>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.ExecCalculation(True) # To ensure result data
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.ExecCalculation" title="sir3stoolkit.core.wrapper.SIR3S_Model.ExecCalculation"><span class="n">s3s</span><span class="o">.</span><span class="n">ExecCalculation</span></a><span class="p">(</span><span class="kc">True</span><span class="p">)</span> <span class="c1"># To ensure result data</span>
 </pre></div>
 </div>
 </div>
@@ -264,13 +304,13 @@ import logging
 </div>
 </section>
 <section id="Generate-nx-Graph">
-<h1>Generate nx Graph<a class="headerlink" href="#Generate-nx-Graph" title="Link to this heading"></a></h1>
-<p>We can use the <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.alternative_models.SIR3S_Model_Alternative_Models.SIR_3S_to_nx_graph">SIR_3S_to_nx_graph()</a> method to create a nx graph representing a SIR 3S model.</p>
+<h2>Generate nx Graph<a class="headerlink" href="#Generate-nx-Graph" title="Link to this heading"></a></h2>
+<p>We can use the <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.alternative_models.SIR3S_Model_Alternative_Models.SIR_3S_to_nx_graph">SIR_3S_to_nx_graph()</a> method to create a nx graph representing a SIR 3S model.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>logging.disable(logging.INFO)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">logging</span><span class="o">.</span><span class="n">disable</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -278,7 +318,7 @@ import logging
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>G=s3s.SIR_3S_to_nx_graph()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">G</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.alternative_models.SIR3S_Model_Alternative_Models.SIR_3S_to_nx_graph" title="sir3stoolkit.mantle.alternative_models.SIR3S_Model_Alternative_Models.SIR_3S_to_nx_graph"><span class="n">s3s</span><span class="o">.</span><span class="n">SIR_3S_to_nx_graph</span></a><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -300,13 +340,13 @@ import logging
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>logging.disable(logging.NOTSET)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">logging</span><span class="o">.</span><span class="n">disable</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">NOTSET</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </section>
 <section id="View-generated-Graph">
-<h1>View generated Graph<a class="headerlink" href="#View-generated-Graph" title="Link to this heading"></a></h1>
+<h2>View generated Graph<a class="headerlink" href="#View-generated-Graph" title="Link to this heading"></a></h2>
 <p>As you can see below the graph does not contain any additional properties or result values.</p>
 <p>Note the current limitations of the graph:</p>
 <ul class="simple">
@@ -314,11 +354,13 @@ import logging
 <li><p>The graph is an <code class="docutils literal notranslate"><span class="pre">nx.DiGraph</span></code>, which holds only one edge per node pair: elements in parallel between the same two nodes (e.g. several consumers on one supply/return pair, parallel pipes) overwrite each other, so edges can be missing (<a class="reference external" href="https://github.com/3SConsult/sir3stoolkit/issues/25">#25</a>). In Network 3 the two parallel network pumps of the heat plant are affected: one of 775 edge elements is missing. Compare <code class="docutils literal notranslate"><span class="pre">G.number_of_edges()</span></code> with the number of edge elements to check your model.</p></li>
 <li><p>The graph needs a calculated model (<a class="reference external" href="https://github.com/3SConsult/sir3stoolkit/issues/26">#26</a>), hence the calculation above.</p></li>
 </ul>
+<section id="Node-and-Edge-Attributes">
+<h3>Node and Edge Attributes<a class="headerlink" href="#Node-and-Edge-Attributes" title="Link to this heading"></a></h3>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>node_attrs = {n: data for n, data in G.nodes(data=True)}
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">node_attrs</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">data</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">G</span><span class="o">.</span><span class="n">nodes</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="kc">True</span><span class="p">)}</span>
 </pre></div>
 </div>
 </div>
@@ -326,10 +368,10 @@ import logging
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span># the first two supply nodes of the main street, as int like the node ids of the graph
-node_a = int(s3s.GetTkFromIDReference("V-HS-00", s3s.ObjectTypes.Node))
-node_b = int(s3s.GetTkFromIDReference("V-HS-01", s3s.ObjectTypes.Node))
-node_attrs[node_a]
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># the first two supply nodes of the main street, as int like the node ids of the graph</span>
+<span class="n">node_a</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetTkFromIDReference" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetTkFromIDReference"><span class="n">s3s</span><span class="o">.</span><span class="n">GetTkFromIDReference</span></a><span class="p">(</span><span class="s2">"V-HS-00"</span><span class="p">,</span> <span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">Node</span><span class="p">))</span>
+<span class="n">node_b</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetTkFromIDReference" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetTkFromIDReference"><span class="n">s3s</span><span class="o">.</span><span class="n">GetTkFromIDReference</span></a><span class="p">(</span><span class="s2">"V-HS-01"</span><span class="p">,</span> <span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">Node</span><span class="p">))</span>
+<span class="n">node_attrs</span><span class="p">[</span><span class="n">node_a</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
@@ -339,16 +381,16 @@ node_attrs[node_a]
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-{&#39;tk&#39;: 5431799190353317880,
- &#39;Fkcont&#39;: 5586885184287337261,
- &#39;geometry&#39;: &lt;POINT Z (100 1000 198.09)&gt;}
+{'tk': 5431799190353317880,
+ 'Fkcont': 5586885184287337261,
+ 'geometry': &lt;POINT Z (100 1000 198.09)&gt;}
 </pre></div></div>
 </div>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>edge_attrs = {(u, v): data for u, v, data in G.edges(data=True)}
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">edge_attrs</span> <span class="o">=</span> <span class="p">{(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span> <span class="n">data</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">G</span><span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="kc">True</span><span class="p">)}</span>
 </pre></div>
 </div>
 </div>
@@ -356,7 +398,7 @@ node_attrs[node_a]
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>edge_attrs[(node_a, node_b)]['Fkcont']
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">edge_attrs</span><span class="p">[(</span><span class="n">node_a</span><span class="p">,</span> <span class="n">node_b</span><span class="p">)][</span><span class="s1">'Fkcont'</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
@@ -369,11 +411,14 @@ node_attrs[node_a]
 5586885184287337261
 </pre></div></div>
 </div>
+</section>
+<section id="Connected-?">
+<h3>Connected ?<a class="headerlink" href="#Connected-?" title="Link to this heading"></a></h3>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>nx.is_weakly_connected(G) # Is connected as an undirected graph
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nx</span><span class="o">.</span><span class="n">is_weakly_connected</span><span class="p">(</span><span class="n">G</span><span class="p">)</span> <span class="c1"># Is connected as an undirected graph</span>
 </pre></div>
 </div>
 </div>
@@ -386,37 +431,40 @@ node_attrs[node_a]
 True
 </pre></div></div>
 </div>
+</section>
+<section id="Plot">
+<h3>Plot<a class="headerlink" href="#Plot" title="Link to this heading"></a></h3>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>def plot_nx_graph(G, main_container):
-    # Extract node positions from geometry and filter by Fkcont
-    pos = {
-        node_id: (data['geometry'].x, data['geometry'].y)
-        for node_id, data in G.nodes(data=True)
-        if 'geometry' in data and hasattr(data['geometry'], 'x') and hasattr(data['geometry'], 'y')
-        and data.get('Fkcont') == main_container
-    }
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_nx_graph</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">main_container</span><span class="p">):</span>
+    <span class="c1"># Extract node positions from geometry and filter by Fkcont</span>
+    <span class="n">pos</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">node_id</span><span class="p">:</span> <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">'geometry'</span><span class="p">]</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s1">'geometry'</span><span class="p">]</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">node_id</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">G</span><span class="o">.</span><span class="n">nodes</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s1">'geometry'</span> <span class="ow">in</span> <span class="n">data</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">'geometry'</span><span class="p">],</span> <span class="s1">'x'</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">'geometry'</span><span class="p">],</span> <span class="s1">'y'</span><span class="p">)</span>
+        <span class="ow">and</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'Fkcont'</span><span class="p">)</span> <span class="o">==</span> <span class="n">main_container</span>
+    <span class="p">}</span>
 
-    # Extract edges with valid geometry and both nodes in pos
-    edges = [
-        (u, v, data) for u, v, data in G.edges(data=True)
-        if u in pos and v in pos and 'geometry' in data and data['geometry'].geom_type != 'Point'
-    ]
+    <span class="c1"># Extract edges with valid geometry and both nodes in pos</span>
+    <span class="n">edges</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">G</span><span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">pos</span> <span class="ow">and</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">pos</span> <span class="ow">and</span> <span class="s1">'geometry'</span> <span class="ow">in</span> <span class="n">data</span> <span class="ow">and</span> <span class="n">data</span><span class="p">[</span><span class="s1">'geometry'</span><span class="p">]</span><span class="o">.</span><span class="n">geom_type</span> <span class="o">!=</span> <span class="s1">'Point'</span>
+    <span class="p">]</span>
 
-    # Plot
-    plt.figure(figsize=(20, 14))
-    for _, _, data in edges:
-        geom = data['geometry']
-        x, y = geom.xy
-        plt.plot(x, y, color='black', linewidth=1)
+    <span class="c1"># Plot</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">14</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">:</span>
+        <span class="n">geom</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">'geometry'</span><span class="p">]</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">geom</span><span class="o">.</span><span class="n">xy</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
-    # Only draw nodes that have positions
-    nx.draw_networkx_nodes(G, pos=pos, nodelist=list(pos.keys()), node_color='black', node_size=10)
-    plt.title(f"nx-Graph'{main_container}'")
-    plt.axis('equal')
-    plt.show()
+    <span class="c1"># Only draw nodes that have positions</span>
+    <span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx_nodes</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="n">pos</span><span class="p">,</span> <span class="n">nodelist</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">pos</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span> <span class="n">node_color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">node_size</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"nx-Graph'</span><span class="si">{</span><span class="n">main_container</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s1">'equal'</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -424,7 +472,7 @@ True
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>plot_nx_graph(G, int(s3s.GetMainContainer()[0]))
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_nx_graph</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetMainContainer" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetMainContainer"><span class="n">s3s</span><span class="o">.</span><span class="n">GetMainContainer</span></a><span class="p">()[</span><span class="mi">0</span><span class="p">]))</span>
 </pre></div>
 </div>
 </div>
@@ -432,23 +480,24 @@ True
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../../../_images/tutorials_SIR3S_Model_Mantle_Tutorial061_Assets_ToolkitTutorial061_39_0.png" src="../../../_images/tutorials_SIR3S_Model_Mantle_Tutorial061_Assets_ToolkitTutorial061_39_0.png" />
+<img alt="../../../_images/tutorials_SIR3S_Model_Mantle_Tutorial061_Assets_ToolkitTutorial061_39_0.png" src="../../../_images/tutorials_SIR3S_Model_Mantle_Tutorial061_Assets_ToolkitTutorial061_39_0.png"/>
 </div>
 </div>
 </section>
+</section>
 <section id="Add-properities-to-graph">
-<h1>Add properities to graph<a class="headerlink" href="#Add-properities-to-graph" title="Link to this heading"></a></h1>
+<h2>Add properities to graph<a class="headerlink" href="#Add-properities-to-graph" title="Link to this heading"></a></h2>
 <p>Now, we can model data properties and result properties to the nodes and edges.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>props_to_add = ["Kvr", "T", "BCIND"]
-G = s3s.add_properties_to_graph(
-    G=G,
-    element_type="Node",
-    properties=props_to_add,
-)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">props_to_add</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Kvr"</span><span class="p">,</span> <span class="s2">"T"</span><span class="p">,</span> <span class="s2">"BCIND"</span><span class="p">]</span>
+<span class="n">G</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.alternative_models.SIR3S_Model_Alternative_Models.add_properties_to_graph" title="sir3stoolkit.mantle.alternative_models.SIR3S_Model_Alternative_Models.add_properties_to_graph"><span class="n">s3s</span><span class="o">.</span><span class="n">add_properties_to_graph</span></a><span class="p">(</span>
+    <span class="n">G</span><span class="o">=</span><span class="n">G</span><span class="p">,</span>
+    <span class="n">element_type</span><span class="o">=</span><span class="s2">"Node"</span><span class="p">,</span>
+    <span class="n">properties</span><span class="o">=</span><span class="n">props_to_add</span><span class="p">,</span>
+<span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -457,12 +506,12 @@ G = s3s.add_properties_to_graph(
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-[2026-11-25 16:26:58,792] INFO in sir3stoolkit.mantle.alternative_models: [graph] Enriching graph with properties for element_type=&#39;Node&#39;
+[2026-11-25 16:26:58,792] INFO in sir3stoolkit.mantle.alternative_models: [graph] Enriching graph with properties for element_type='Node'
 [2026-11-25 16:26:58,792] INFO in sir3stoolkit.mantle.alternative_models: [graph] Using 1 model_data props and 2 result props.
 [2026-11-25 16:26:58,794] INFO in sir3stoolkit.mantle.dataframes: [model_data] Generating model_data dataframe for element type: ObjectTypes.Node
 [2026-11-25 16:26:58,795] INFO in sir3stoolkit.mantle.dataframes: [model_data] Retrieved 592 element(s) of element type ObjectTypes.Node.
 [2026-11-25 16:26:58,798] INFO in sir3stoolkit.mantle.dataframes: [Resolving model_data Properties] Using 1 model_data properties.
-[2026-11-25 16:26:58,798] INFO in sir3stoolkit.mantle.dataframes: [model_data] Retrieving model_data properties [&#39;Kvr&#39;]...
+[2026-11-25 16:26:58,798] INFO in sir3stoolkit.mantle.dataframes: [model_data] Retrieving model_data properties ['Kvr']...
 [2026-11-25 16:26:58,827] INFO in sir3stoolkit.mantle.dataframes: [model_data] Done. Shape: (592, 2)
 [2026-11-25 16:26:58,880] INFO in sir3stoolkit.mantle.dataframes: [results] Generating results dataframe for element type: ObjectTypes.Node
 [2026-11-25 16:26:58,932] INFO in sir3stoolkit.mantle.dataframes: [Resolving Timestamps] Only static timestamp 2026-01-15 00:00:00.000 +01:00 is used
@@ -479,15 +528,15 @@ G = s3s.add_properties_to_graph(
 [2026-11-25 16:26:59,127] INFO in sir3stoolkit.mantle.dataframes: [results] 0 fully NaN columns dropped.
 [2026-11-25 16:26:59,127] INFO in sir3stoolkit.mantle.dataframes: [results] DataFrame assembled (0.0 s).
 [2026-11-25 16:26:59,127] INFO in sir3stoolkit.mantle.dataframes: [results] Done. Shape: (1, 1184) (0.3 s in total)
-[2026-11-25 16:26:59,136] INFO in sir3stoolkit.mantle.alternative_models: Index([&#39;tk&#39;, &#39;Kvr&#39;, &#39;T&#39;, &#39;BCIND&#39;], dtype=&#39;object&#39;)
-[2026-11-25 16:26:59,144] INFO in sir3stoolkit.mantle.alternative_models: [graph] Enrichment summary for element_type=&#39;Node&#39;: nodes_updated=592; edges_updated=0; cols_added=[&#39;Kvr&#39;, &#39;T&#39;, &#39;BCIND&#39;]
+[2026-11-25 16:26:59,136] INFO in sir3stoolkit.mantle.alternative_models: Index(['tk', 'Kvr', 'T', 'BCIND'], dtype='object')
+[2026-11-25 16:26:59,144] INFO in sir3stoolkit.mantle.alternative_models: [graph] Enrichment summary for element_type='Node': nodes_updated=592; edges_updated=0; cols_added=['Kvr', 'T', 'BCIND']
 </pre></div></div>
 </div>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>node_attrs = {n: data for n, data in G.nodes(data=True)}
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">node_attrs</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">data</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">G</span><span class="o">.</span><span class="n">nodes</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="kc">True</span><span class="p">)}</span>
 </pre></div>
 </div>
 </div>
@@ -495,7 +544,7 @@ G = s3s.add_properties_to_graph(
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>node_attrs[node_a]
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">node_attrs</span><span class="p">[</span><span class="n">node_a</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
@@ -505,24 +554,24 @@ G = s3s.add_properties_to_graph(
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-{&#39;tk&#39;: 5431799190353317880,
- &#39;Fkcont&#39;: 5586885184287337261,
- &#39;geometry&#39;: &lt;POINT Z (100 1000 198.09)&gt;,
- &#39;Kvr&#39;: 1,
- &#39;T&#39;: 85.0,
- &#39;BCIND&#39;: 17.0}
+{'tk': 5431799190353317880,
+ 'Fkcont': 5586885184287337261,
+ 'geometry': &lt;POINT Z (100 1000 198.09)&gt;,
+ 'Kvr': 1,
+ 'T': 85.0,
+ 'BCIND': 17.0}
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>props_to_add = ["DN", "L", "JV", "PHR"]
-G = s3s.add_properties_to_graph(
-    G=G,
-    element_type="Pipe",
-    properties=props_to_add,
-)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">props_to_add</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"DN"</span><span class="p">,</span> <span class="s2">"L"</span><span class="p">,</span> <span class="s2">"JV"</span><span class="p">,</span> <span class="s2">"PHR"</span><span class="p">]</span>
+<span class="n">G</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.alternative_models.SIR3S_Model_Alternative_Models.add_properties_to_graph" title="sir3stoolkit.mantle.alternative_models.SIR3S_Model_Alternative_Models.add_properties_to_graph"><span class="n">s3s</span><span class="o">.</span><span class="n">add_properties_to_graph</span></a><span class="p">(</span>
+    <span class="n">G</span><span class="o">=</span><span class="n">G</span><span class="p">,</span>
+    <span class="n">element_type</span><span class="o">=</span><span class="s2">"Pipe"</span><span class="p">,</span>
+    <span class="n">properties</span><span class="o">=</span><span class="n">props_to_add</span><span class="p">,</span>
+<span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -531,12 +580,12 @@ G = s3s.add_properties_to_graph(
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-[2026-11-25 16:26:59,172] INFO in sir3stoolkit.mantle.alternative_models: [graph] Enriching graph with properties for element_type=&#39;Pipe&#39;
+[2026-11-25 16:26:59,172] INFO in sir3stoolkit.mantle.alternative_models: [graph] Enriching graph with properties for element_type='Pipe'
 [2026-11-25 16:26:59,172] INFO in sir3stoolkit.mantle.alternative_models: [graph] Using 2 model_data props and 2 result props.
 [2026-11-25 16:26:59,172] INFO in sir3stoolkit.mantle.dataframes: [model_data] Generating model_data dataframe for element type: ObjectTypes.Pipe
 [2026-11-25 16:26:59,172] INFO in sir3stoolkit.mantle.dataframes: [model_data] Retrieved 572 element(s) of element type ObjectTypes.Pipe.
 [2026-11-25 16:26:59,178] INFO in sir3stoolkit.mantle.dataframes: [Resolving model_data Properties] Using 2 model_data properties.
-[2026-11-25 16:26:59,178] INFO in sir3stoolkit.mantle.dataframes: [model_data] Retrieving model_data properties [&#39;DN&#39;, &#39;L&#39;]...
+[2026-11-25 16:26:59,178] INFO in sir3stoolkit.mantle.dataframes: [model_data] Retrieving model_data properties ['DN', 'L']...
 [2026-11-25 16:26:59,239] INFO in sir3stoolkit.mantle.dataframes: [model_data] Done. Shape: (572, 3)
 [2026-11-25 16:26:59,292] INFO in sir3stoolkit.mantle.dataframes: [results] Generating results dataframe for element type: ObjectTypes.Pipe
 [2026-11-25 16:26:59,340] INFO in sir3stoolkit.mantle.dataframes: [Resolving Timestamps] Only static timestamp 2026-01-15 00:00:00.000 +01:00 is used
@@ -553,15 +602,15 @@ G = s3s.add_properties_to_graph(
 [2026-11-25 16:26:59,502] INFO in sir3stoolkit.mantle.dataframes: [results] 0 fully NaN columns dropped.
 [2026-11-25 16:26:59,502] INFO in sir3stoolkit.mantle.dataframes: [results] DataFrame assembled (0.0 s).
 [2026-11-25 16:26:59,515] INFO in sir3stoolkit.mantle.dataframes: [results] Done. Shape: (1, 1144) (0.2 s in total)
-[2026-11-25 16:26:59,519] INFO in sir3stoolkit.mantle.alternative_models: Index([&#39;tk&#39;, &#39;DN&#39;, &#39;L&#39;, &#39;JV&#39;, &#39;PHR&#39;], dtype=&#39;object&#39;)
-[2026-11-25 16:26:59,524] INFO in sir3stoolkit.mantle.alternative_models: [graph] Enrichment summary for element_type=&#39;Pipe&#39;: nodes_updated=0; edges_updated=572; cols_added=[&#39;DN&#39;, &#39;L&#39;, &#39;JV&#39;, &#39;PHR&#39;]
+[2026-11-25 16:26:59,519] INFO in sir3stoolkit.mantle.alternative_models: Index(['tk', 'DN', 'L', 'JV', 'PHR'], dtype='object')
+[2026-11-25 16:26:59,524] INFO in sir3stoolkit.mantle.alternative_models: [graph] Enrichment summary for element_type='Pipe': nodes_updated=0; edges_updated=572; cols_added=['DN', 'L', 'JV', 'PHR']
 </pre></div></div>
 </div>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>edge_attrs = {(u, v): data for u, v, data in G.edges(data=True)}
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">edge_attrs</span> <span class="o">=</span> <span class="p">{(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span> <span class="n">data</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">G</span><span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="kc">True</span><span class="p">)}</span>
 </pre></div>
 </div>
 </div>
@@ -569,7 +618,7 @@ G = s3s.add_properties_to_graph(
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>edge_attrs[(node_a, node_b)]
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">edge_attrs</span><span class="p">[(</span><span class="n">node_a</span><span class="p">,</span> <span class="n">node_b</span><span class="p">)]</span>
 </pre></div>
 </div>
 </div>
@@ -579,25 +628,29 @@ G = s3s.add_properties_to_graph(
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-{&#39;Fkcont&#39;: 5586885184287337261,
- &#39;L&#39;: 100,
- &#39;element type&#39;: &#39;Pipe&#39;,
- &#39;fkKI&#39;: 5431799190353317880,
- &#39;fkKK&#39;: 5141021320509852354,
- &#39;geometry&#39;: &lt;LINESTRING Z (100 1000 198.09, 200 1000 197.95)&gt;,
- &#39;tk&#39;: 5448887806005001177,
- &#39;DN&#39;: 250,
- &#39;JV&#39;: 0.08453957736492157,
- &#39;PHR&#39;: 0.008453958667814732}
+{'Fkcont': 5586885184287337261,
+ 'L': 100,
+ 'element type': 'Pipe',
+ 'fkKI': 5431799190353317880,
+ 'fkKK': 5141021320509852354,
+ 'geometry': &lt;LINESTRING Z (100 1000 198.09, 200 1000 197.95)&gt;,
+ 'tk': 5448887806005001177,
+ 'DN': 250,
+ 'JV': 0.08453957736492157,
+ 'PHR': 0.008453958667814732}
 </pre></div></div>
 </div>
+</section>
 </section>
 
 
            </div>
           </div>
 
-          <footer>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Tutorial057_Assets/ToolkitTutorial057.html" class="btn btn-neutral float-left" title="Tutorial 57: Bulk Result Read, Output Factors, and Time Curve Data" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../Tutorial062_Assets/ToolkitTutorial062.html" class="btn btn-neutral float-right" title="Tutorial 62: Pandapipes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
 
   <hr/>
 

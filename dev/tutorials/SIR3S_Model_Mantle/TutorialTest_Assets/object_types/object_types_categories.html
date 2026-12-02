@@ -7,11 +7,13 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Element Categories of the Object Types &mdash; sir3stoolkit  documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=9c3e77be" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-codeautolink.css?v=b2176991" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=9421d89a" />
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
@@ -21,7 +23,7 @@
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
-      <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../../_static/copybutton.js?v=399867e4"></script>
       <script>let toggleHintShow = 'Click to show';</script>
       <script>let toggleHintHide = 'Click to hide';</script>
       <script>let toggleOpenOnPrint = 'true';</script>
@@ -30,6 +32,7 @@
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
       <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
       <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../../../../_static/custom.js?v=044e557b"></script>
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" /> 
@@ -96,7 +99,11 @@
   
            <div itemprop="articleBody">
              
-  <section id="Element-Categories-of-the-Object-Types">
+  <div class="nb-prolog docutils container">
+<p>This tutorial is a Jupyter notebook, shown with its saved outputs. To run it yourself, download it with its
+models: <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">sir3stoolkit</span> <span class="pre">tutorials</span> <span class="pre">&lt;folder&gt;</span></code> (see <a class="reference internal" href="../../../../examples.html#tutorials-download-label"><span class="std std-ref">Getting the tutorials</span></a>).</p>
+</div>
+<section id="Element-Categories-of-the-Object-Types">
 <h1>Element Categories of the Object Types<a class="headerlink" href="#Element-Categories-of-the-Object-Types" title="Link to this heading"></a></h1>
 <p>Assigns every <code class="docutils literal notranslate"><span class="pre">ObjectTypes</span></code> member an object category (node, connecting element, bypass element, table, table row, signal model element, …) plus the toolkit method(s) to create it - meant to be merged into the object-types RST reference by <code class="docutils literal notranslate"><span class="pre">result_props_merge_descriptions.ipynb</span></code>, as a label under each object type’s heading.</p>
 <p>Wherever the Toolkit API itself can tell, the category is probed, not hand-maintained: in a fresh model per network type with two nodes, every object type is tried with <code class="docutils literal notranslate"><span class="pre">AddNewConnectingElement</span></code>, <code class="docutils literal notranslate"><span class="pre">AddNewBypassElement</span></code>, and <code class="docutils literal notranslate"><span class="pre">InsertElement</span></code> + <code class="docutils literal notranslate"><span class="pre">GetEndNodes</span></code>/<code class="docutils literal notranslate"><span class="pre">AddTableRow</span></code>. The elements created and connected this way also give each object type’s number of end nodes. The remaining categories (signal model, graphical objects, settings, …) have no API call that distinguishes them and are
@@ -107,7 +114,7 @@ assigned by hand further down. The final check fails if any object type ends up 
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>from sir3stoolkit.core import wrapper
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#module-sir3stoolkit.core"><span class="nn">sir3stoolkit.core</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#module-sir3stoolkit.core.wrapper" title="sir3stoolkit.core.wrapper"><span class="n">wrapper</span></a>
 </pre></div>
 </div>
 </div>
@@ -115,7 +122,7 @@ assigned by hand further down. The final check fails if any object type ends up 
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>wrapper.Initialize_Toolkit(r"C:\3S\SIR 3S\SirGraf-90-15-00-24_Quebec-Upd2")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.Initialize_Toolkit" title="sir3stoolkit.core.wrapper.Initialize_Toolkit"><span class="n">wrapper</span><span class="o">.</span><span class="n">Initialize_Toolkit</span></a><span class="p">(</span><span class="sa">r</span><span class="s2">"C:\3S\SIR 3S\SirGraf-90-15-00-24_Quebec-Upd2"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -135,7 +142,7 @@ assigned by hand further down. The final check fails if any object type ends up 
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s = wrapper.SIR3S_Model()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model" title="sir3stoolkit.core.wrapper.SIR3S_Model"><span class="n">s3s</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model" title="sir3stoolkit.core.wrapper.SIR3S_Model"><span class="n">wrapper</span><span class="o">.</span><span class="n">SIR3S_Model</span></a><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -151,9 +158,9 @@ assigned by hand further down. The final check fails if any object type ends up 
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>import json
-import logging
-from pathlib import Path
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 </pre></div>
 </div>
 </div>
@@ -165,14 +172,14 @@ from pathlib import Path
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>network_names = ["Water", "DistrictHeating", "Gas", "Steam"]
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">network_names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Water"</span><span class="p">,</span> <span class="s2">"DistrictHeating"</span><span class="p">,</span> <span class="s2">"Gas"</span><span class="p">,</span> <span class="s2">"Steam"</span><span class="p">]</span>
 
-output_dir = (Path.cwd().resolve() / "./output/.").resolve()
-output_dir.mkdir(parents=True, exist_ok=True)
+<span class="n">output_dir</span> <span class="o">=</span> <span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"./output/."</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+<span class="n">output_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-table_name_mapping = json.loads((output_dir / "object_type_table_map_independent.json").read_text(encoding="utf-8"))
-object_types = list(s3s.ObjectTypes)  # all members, incl. Unknown (not reachable via ObjectTypes(0..149))
-len(object_types)
+<span class="n">table_name_mapping</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">output_dir</span> <span class="o">/</span> <span class="s2">"object_type_table_map_independent.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+<span class="n">object_types</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="p">)</span>  <span class="c1"># all members, incl. Unknown (not reachable via ObjectTypes(0..149))</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">object_types</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -195,8 +202,8 @@ fkKI/fkKK) and its feeder (<code class="docutils literal notranslate"><span clas
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.AllowSirMessageBox(bAllow=False)  # avoid blocking popups during unattended batch insertion
-s3s.EnableOrDisableOutputComments(outputComments=False)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.AllowSirMessageBox" title="sir3stoolkit.core.wrapper.SIR3S_Model.AllowSirMessageBox"><span class="n">s3s</span><span class="o">.</span><span class="n">AllowSirMessageBox</span></a><span class="p">(</span><span class="n">bAllow</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># avoid blocking popups during unattended batch insertion</span>
+<a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.EnableOrDisableOutputComments" title="sir3stoolkit.core.wrapper.SIR3S_Model.EnableOrDisableOutputComments"><span class="n">s3s</span><span class="o">.</span><span class="n">EnableOrDisableOutputComments</span></a><span class="p">(</span><span class="n">outputComments</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -204,70 +211,70 @@ s3s.EnableOrDisableOutputComments(outputComments=False)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>def try_call(func, *args):
-    try:
-        return func(*args)
-    except Exception:
-        return None
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">try_call</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
 
-def is_tk(tk):
-    return bool(tk) and tk != "-1"
+<span class="k">def</span><span class="w"> </span><span class="nf">is_tk</span><span class="p">(</span><span class="n">tk</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">tk</span><span class="p">)</span> <span class="ow">and</span> <span class="n">tk</span> <span class="o">!=</span> <span class="s2">"-1"</span>
 
-def count_end_nodes(tk):
-    # fkKI, fkKK, fkKI2, fkKK2 - '-1' for unconnected sides and for sides the element type doesn't have
-    return sum(fk != "-1" for fk in s3s.GetEndNodes(tk))
+<span class="k">def</span><span class="w"> </span><span class="nf">count_end_nodes</span><span class="p">(</span><span class="n">tk</span><span class="p">):</span>
+    <span class="c1"># fkKI, fkKK, fkKI2, fkKK2 - '-1' for unconnected sides and for sides the element type doesn't have</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">fk</span> <span class="o">!=</span> <span class="s2">"-1"</span> <span class="k">for</span> <span class="n">fk</span> <span class="ow">in</span> <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetEndNodes" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetEndNodes"><span class="n">s3s</span><span class="o">.</span><span class="n">GetEndNodes</span></a><span class="p">(</span><span class="n">tk</span><span class="p">))</span>
 
-def add_node(name, x, y):
-    return s3s.AddNewNode(tkCont="-1", name=name, typ="QKON", x=x, y=y, z=0, qm_PH=0,
-                          symbolFactor=1, description="", idRef="", kvr=0)
+<span class="k">def</span><span class="w"> </span><span class="nf">add_node</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="k">return</span> <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.AddNewNode" title="sir3stoolkit.core.wrapper.SIR3S_Model.AddNewNode"><span class="n">s3s</span><span class="o">.</span><span class="n">AddNewNode</span></a><span class="p">(</span><span class="n">tkCont</span><span class="o">=</span><span class="s2">"-1"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">typ</span><span class="o">=</span><span class="s2">"QKON"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">qm_PH</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                          <span class="n">symbolFactor</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">idRef</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">kvr</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
-def probe_network(network_name):
-    db_path = Path(f"./category_probe_{network_name}.db3").resolve()
-    if db_path.exists():
-        db_path.unlink()
-    s3s.NewModel(dbName=str(db_path), providerType=s3s.ProviderTypes.SQLite, namedInstance="",
-                 netType=getattr(s3s.NetworkType, network_name), modelDescription="Category probe",
-                 userID="", password="")
-    node_i = add_node("NodeI", 0, 0)
-    node_k = add_node("NodeK", 100, 0)
-    probe = {}
-    for ot in object_types:
-        record = {}
-        tk = try_call(s3s.AddNewConnectingElement, "-1", node_i, node_k, 50.0, 0.0, 0.0, ot, 100.0, 1.0, 0.0, "", "")
-        record["connecting"] = is_tk(tk)
-        if record["connecting"]:
-            record["end_nodes"] = count_end_nodes(tk)
-        tk = try_call(s3s.AddNewBypassElement, "-1", node_i, 0.0, 50.0, 0.0, 1.0, ot, "", "")
-        record["bypass"] = is_tk(tk)
-        if record["bypass"]:
-            record["end_nodes"] = count_end_nodes(tk)
-        tk = try_call(s3s.InsertElement, ot, "-1")
-        record["insertable"] = is_tk(tk)
-        if record["insertable"]:
-            # GetEndNodes returns fkKI, fkKK, fkKI2, fkKK2 ('-1' if unconnected) - or nothing for types without end nodes
-            record["has_end_nodes"] = any(try_call(s3s.GetEndNodes, tk) or [])
-            row = try_call(s3s.AddTableRow, tk)
-            if row and is_tk(row[0]):
-                record["row_type"] = row[1].name
-                record["row_has_end_nodes"] = any(try_call(s3s.GetEndNodes, row[0]) or [])
-        probe[ot.name] = record
+<span class="k">def</span><span class="w"> </span><span class="nf">probe_network</span><span class="p">(</span><span class="n">network_name</span><span class="p">):</span>
+    <span class="n">db_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="sa">f</span><span class="s2">"./category_probe_</span><span class="si">{</span><span class="n">network_name</span><span class="si">}</span><span class="s2">.db3"</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">db_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="n">db_path</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>
+    <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.NewModel" title="sir3stoolkit.core.wrapper.SIR3S_Model.NewModel"><span class="n">s3s</span><span class="o">.</span><span class="n">NewModel</span></a><span class="p">(</span><span class="n">dbName</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">db_path</span><span class="p">),</span> <span class="n">providerType</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ProviderTypes</span><span class="o">.</span><span class="n">SQLite</span><span class="p">,</span> <span class="n">namedInstance</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+                 <span class="n">netType</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">s3s</span><span class="o">.</span><span class="n">NetworkType</span><span class="p">,</span> <span class="n">network_name</span><span class="p">),</span> <span class="n">modelDescription</span><span class="o">=</span><span class="s2">"Category probe"</span><span class="p">,</span>
+                 <span class="n">userID</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+    <span class="n">node_i</span> <span class="o">=</span> <span class="n">add_node</span><span class="p">(</span><span class="s2">"NodeI"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">node_k</span> <span class="o">=</span> <span class="n">add_node</span><span class="p">(</span><span class="s2">"NodeK"</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">probe</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">ot</span> <span class="ow">in</span> <span class="n">object_types</span><span class="p">:</span>
+        <span class="n">record</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">tk</span> <span class="o">=</span> <span class="n">try_call</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.AddNewConnectingElement" title="sir3stoolkit.core.wrapper.SIR3S_Model.AddNewConnectingElement"><span class="n">s3s</span><span class="o">.</span><span class="n">AddNewConnectingElement</span></a><span class="p">,</span> <span class="s2">"-1"</span><span class="p">,</span> <span class="n">node_i</span><span class="p">,</span> <span class="n">node_k</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">ot</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="n">record</span><span class="p">[</span><span class="s2">"connecting"</span><span class="p">]</span> <span class="o">=</span> <span class="n">is_tk</span><span class="p">(</span><span class="n">tk</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">record</span><span class="p">[</span><span class="s2">"connecting"</span><span class="p">]:</span>
+            <span class="n">record</span><span class="p">[</span><span class="s2">"end_nodes"</span><span class="p">]</span> <span class="o">=</span> <span class="n">count_end_nodes</span><span class="p">(</span><span class="n">tk</span><span class="p">)</span>
+        <span class="n">tk</span> <span class="o">=</span> <span class="n">try_call</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.AddNewBypassElement" title="sir3stoolkit.core.wrapper.SIR3S_Model.AddNewBypassElement"><span class="n">s3s</span><span class="o">.</span><span class="n">AddNewBypassElement</span></a><span class="p">,</span> <span class="s2">"-1"</span><span class="p">,</span> <span class="n">node_i</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">ot</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="n">record</span><span class="p">[</span><span class="s2">"bypass"</span><span class="p">]</span> <span class="o">=</span> <span class="n">is_tk</span><span class="p">(</span><span class="n">tk</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">record</span><span class="p">[</span><span class="s2">"bypass"</span><span class="p">]:</span>
+            <span class="n">record</span><span class="p">[</span><span class="s2">"end_nodes"</span><span class="p">]</span> <span class="o">=</span> <span class="n">count_end_nodes</span><span class="p">(</span><span class="n">tk</span><span class="p">)</span>
+        <span class="n">tk</span> <span class="o">=</span> <span class="n">try_call</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.InsertElement" title="sir3stoolkit.core.wrapper.SIR3S_Model.InsertElement"><span class="n">s3s</span><span class="o">.</span><span class="n">InsertElement</span></a><span class="p">,</span> <span class="n">ot</span><span class="p">,</span> <span class="s2">"-1"</span><span class="p">)</span>
+        <span class="n">record</span><span class="p">[</span><span class="s2">"insertable"</span><span class="p">]</span> <span class="o">=</span> <span class="n">is_tk</span><span class="p">(</span><span class="n">tk</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">record</span><span class="p">[</span><span class="s2">"insertable"</span><span class="p">]:</span>
+            <span class="c1"># GetEndNodes returns fkKI, fkKK, fkKI2, fkKK2 ('-1' if unconnected) - or nothing for types without end nodes</span>
+            <span class="n">record</span><span class="p">[</span><span class="s2">"has_end_nodes"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span><span class="n">try_call</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetEndNodes" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetEndNodes"><span class="n">s3s</span><span class="o">.</span><span class="n">GetEndNodes</span></a><span class="p">,</span> <span class="n">tk</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[])</span>
+            <span class="n">row</span> <span class="o">=</span> <span class="n">try_call</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.AddTableRow" title="sir3stoolkit.core.wrapper.SIR3S_Model.AddTableRow"><span class="n">s3s</span><span class="o">.</span><span class="n">AddTableRow</span></a><span class="p">,</span> <span class="n">tk</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">row</span> <span class="ow">and</span> <span class="n">is_tk</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+                <span class="n">record</span><span class="p">[</span><span class="s2">"row_type"</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">name</span>
+                <span class="n">record</span><span class="p">[</span><span class="s2">"row_has_end_nodes"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span><span class="n">try_call</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetEndNodes" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetEndNodes"><span class="n">s3s</span><span class="o">.</span><span class="n">GetEndNodes</span></a><span class="p">,</span> <span class="n">row</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="ow">or</span> <span class="p">[])</span>
+        <span class="n">probe</span><span class="p">[</span><span class="n">ot</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">record</span>
 
-    # No generic method connects these two - connect one of each to count its end nodes.
-    tk = s3s.AddNewPipe("-1", node_i, node_k, 100.0, "LINESTRING (0 0, 100 0)", "", "100", 0.1, "", "", 0)
-    probe["Pipe"]["end_nodes"] = count_end_nodes(tk)
-    if probe["HeatExchanger"]["insertable"]:
-        node_i2 = add_node("NodeI2", 0, 100)
-        node_k2 = add_node("NodeK2", 100, 100)
-        consumer = s3s.AddNewConnectingElement("-1", node_i, node_k, 50.0, 0.0, 0.0,
-                                               s3s.ObjectTypes.DistrictHeatingConsumer, 100.0, 1.0, 0.0, "", "")
-        feeder = s3s.AddNewConnectingElement("-1", node_i2, node_k2, 50.0, 100.0, 0.0,
-                                             s3s.ObjectTypes.DistrictHeatingFeeder, 100.0, 1.0, 0.0, "", "")
-        tk = s3s.InsertElement(s3s.ObjectTypes.HeatExchanger, "-1")
-        s3s.SetValue(tk, "Fkfwvb", consumer)
-        s3s.SetValue(tk, "Fkfwes", feeder)
-        probe["HeatExchanger"]["end_nodes"] = count_end_nodes(tk)
-    s3s.CloseModel(False)
-    return probe
+    <span class="c1"># No generic method connects these two - connect one of each to count its end nodes.</span>
+    <span class="n">tk</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.AddNewPipe" title="sir3stoolkit.core.wrapper.SIR3S_Model.AddNewPipe"><span class="n">s3s</span><span class="o">.</span><span class="n">AddNewPipe</span></a><span class="p">(</span><span class="s2">"-1"</span><span class="p">,</span> <span class="n">node_i</span><span class="p">,</span> <span class="n">node_k</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="s2">"LINESTRING (0 0, 100 0)"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"100"</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">probe</span><span class="p">[</span><span class="s2">"Pipe"</span><span class="p">][</span><span class="s2">"end_nodes"</span><span class="p">]</span> <span class="o">=</span> <span class="n">count_end_nodes</span><span class="p">(</span><span class="n">tk</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">probe</span><span class="p">[</span><span class="s2">"HeatExchanger"</span><span class="p">][</span><span class="s2">"insertable"</span><span class="p">]:</span>
+        <span class="n">node_i2</span> <span class="o">=</span> <span class="n">add_node</span><span class="p">(</span><span class="s2">"NodeI2"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+        <span class="n">node_k2</span> <span class="o">=</span> <span class="n">add_node</span><span class="p">(</span><span class="s2">"NodeK2"</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+        <span class="n">consumer</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.AddNewConnectingElement" title="sir3stoolkit.core.wrapper.SIR3S_Model.AddNewConnectingElement"><span class="n">s3s</span><span class="o">.</span><span class="n">AddNewConnectingElement</span></a><span class="p">(</span><span class="s2">"-1"</span><span class="p">,</span> <span class="n">node_i</span><span class="p">,</span> <span class="n">node_k</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span>
+                                               <span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">DistrictHeatingConsumer</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="n">feeder</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.AddNewConnectingElement" title="sir3stoolkit.core.wrapper.SIR3S_Model.AddNewConnectingElement"><span class="n">s3s</span><span class="o">.</span><span class="n">AddNewConnectingElement</span></a><span class="p">(</span><span class="s2">"-1"</span><span class="p">,</span> <span class="n">node_i2</span><span class="p">,</span> <span class="n">node_k2</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span>
+                                             <span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">DistrictHeatingFeeder</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="n">tk</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.InsertElement" title="sir3stoolkit.core.wrapper.SIR3S_Model.InsertElement"><span class="n">s3s</span><span class="o">.</span><span class="n">InsertElement</span></a><span class="p">(</span><span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">HeatExchanger</span><span class="p">,</span> <span class="s2">"-1"</span><span class="p">)</span>
+        <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.SetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.SetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">SetValue</span></a><span class="p">(</span><span class="n">tk</span><span class="p">,</span> <span class="s2">"Fkfwvb"</span><span class="p">,</span> <span class="n">consumer</span><span class="p">)</span>
+        <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.SetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.SetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">SetValue</span></a><span class="p">(</span><span class="n">tk</span><span class="p">,</span> <span class="s2">"Fkfwes"</span><span class="p">,</span> <span class="n">feeder</span><span class="p">)</span>
+        <span class="n">probe</span><span class="p">[</span><span class="s2">"HeatExchanger"</span><span class="p">][</span><span class="s2">"end_nodes"</span><span class="p">]</span> <span class="o">=</span> <span class="n">count_end_nodes</span><span class="p">(</span><span class="n">tk</span><span class="p">)</span>
+    <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.CloseModel" title="sir3stoolkit.core.wrapper.SIR3S_Model.CloseModel"><span class="n">s3s</span><span class="o">.</span><span class="n">CloseModel</span></a><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">probe</span>
 <br/></pre></div>
 </div>
 </div>
@@ -275,15 +282,15 @@ def probe_network(network_name):
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>toolkit_logger = logging.getLogger("sir3stoolkit.core.wrapper")  # sets its own level, so not via the parent
-previous_level = toolkit_logger.level
-toolkit_logger.setLevel(logging.CRITICAL)
-try:
-    probes = {network_name: probe_network(network_name) for network_name in network_names}
-finally:
-    toolkit_logger.setLevel(previous_level)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">toolkit_logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"sir3stoolkit.core.wrapper"</span><span class="p">)</span>  <span class="c1"># sets its own level, so not via the parent</span>
+<span class="n">previous_level</span> <span class="o">=</span> <span class="n">toolkit_logger</span><span class="o">.</span><span class="n">level</span>
+<span class="n">toolkit_logger</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">CRITICAL</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">probes</span> <span class="o">=</span> <span class="p">{</span><span class="n">network_name</span><span class="p">:</span> <span class="n">probe_network</span><span class="p">(</span><span class="n">network_name</span><span class="p">)</span> <span class="k">for</span> <span class="n">network_name</span> <span class="ow">in</span> <span class="n">network_names</span><span class="p">}</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="n">toolkit_logger</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">previous_level</span><span class="p">)</span>
 
-{network_name: sum(r["insertable"] for r in probe.values()) for network_name, probe in probes.items()}
+<span class="p">{</span><span class="n">network_name</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"insertable"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">probe</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="k">for</span> <span class="n">network_name</span><span class="p">,</span> <span class="n">probe</span> <span class="ow">in</span> <span class="n">probes</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
 </pre></div>
 </div>
 </div>
@@ -293,7 +300,7 @@ finally:
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-{&#39;Water&#39;: 141, &#39;DistrictHeating&#39;: 140, &#39;Gas&#39;: 129, &#39;Steam&#39;: 127}
+{'Water': 141, 'DistrictHeating': 140, 'Gas': 129, 'Steam': 127}
 </pre></div></div>
 </div>
 </section>
@@ -305,9 +312,9 @@ finally:
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>view = wrapper.SIR3S_View()
-view.toolkit = s3s.toolkit
-view.EnableOrDisableOutputComments(outputComments=False)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_View" title="sir3stoolkit.core.wrapper.SIR3S_View"><span class="n">view</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_View" title="sir3stoolkit.core.wrapper.SIR3S_View"><span class="n">wrapper</span><span class="o">.</span><span class="n">SIR3S_View</span></a><span class="p">()</span>
+<span class="n">view</span><span class="o">.</span><span class="n">toolkit</span> <span class="o">=</span> <span class="n">s3s</span><span class="o">.</span><span class="n">toolkit</span>
+<a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_View.EnableOrDisableOutputComments" title="sir3stoolkit.core.wrapper.SIR3S_View.EnableOrDisableOutputComments"><span class="n">view</span><span class="o">.</span><span class="n">EnableOrDisableOutputComments</span></a><span class="p">(</span><span class="n">outputComments</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -323,52 +330,52 @@ view.EnableOrDisableOutputComments(outputComments=False)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>def probe_view_methods(network_name):
-    db_path = Path(f"./category_probe_view_{network_name}.db3").resolve()
-    if db_path.exists():
-        db_path.unlink()
-    s3s.NewModel(dbName=str(db_path), providerType=s3s.ProviderTypes.SQLite, namedInstance="",
-                 netType=getattr(s3s.NetworkType, network_name), modelDescription="Category probe (view)",
-                 userID="", password="")
-    cont = s3s.GetMainContainer()[0]
-    node_i = s3s.AddNewNode(tkCont="-1", name="NodeI", typ="QKON", x=0, y=0, z=0, qm_PH=0,
-                            symbolFactor=1, description="", idRef="", kvr=0)
-    node_k = s3s.AddNewNode(tkCont="-1", name="NodeK", typ="QKON", x=100, y=0, z=0, qm_PH=0,
-                            symbolFactor=1, description="", idRef="", kvr=0)
-    pipe = s3s.AddNewPipe("-1", node_i, node_k, 100.0, "LINESTRING (0 0, 100 0)", "", "100", 0.1, "", "", 0)
-    dh_consumer = ""
-    if network_name == "DistrictHeating":
-        dh_consumer = s3s.AddNewConnectingElement("-1", node_i, node_k, 50.0, 20.0, 0.0,
-                                                  s3s.ObjectTypes.DistrictHeatingConsumer, 100.0, 1.0, 0.0, "", "")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">probe_view_methods</span><span class="p">(</span><span class="n">network_name</span><span class="p">):</span>
+    <span class="n">db_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="sa">f</span><span class="s2">"./category_probe_view_</span><span class="si">{</span><span class="n">network_name</span><span class="si">}</span><span class="s2">.db3"</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">db_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="n">db_path</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>
+    <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.NewModel" title="sir3stoolkit.core.wrapper.SIR3S_Model.NewModel"><span class="n">s3s</span><span class="o">.</span><span class="n">NewModel</span></a><span class="p">(</span><span class="n">dbName</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">db_path</span><span class="p">),</span> <span class="n">providerType</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ProviderTypes</span><span class="o">.</span><span class="n">SQLite</span><span class="p">,</span> <span class="n">namedInstance</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+                 <span class="n">netType</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">s3s</span><span class="o">.</span><span class="n">NetworkType</span><span class="p">,</span> <span class="n">network_name</span><span class="p">),</span> <span class="n">modelDescription</span><span class="o">=</span><span class="s2">"Category probe (view)"</span><span class="p">,</span>
+                 <span class="n">userID</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+    <span class="n">cont</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetMainContainer" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetMainContainer"><span class="n">s3s</span><span class="o">.</span><span class="n">GetMainContainer</span></a><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">node_i</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.AddNewNode" title="sir3stoolkit.core.wrapper.SIR3S_Model.AddNewNode"><span class="n">s3s</span><span class="o">.</span><span class="n">AddNewNode</span></a><span class="p">(</span><span class="n">tkCont</span><span class="o">=</span><span class="s2">"-1"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"NodeI"</span><span class="p">,</span> <span class="n">typ</span><span class="o">=</span><span class="s2">"QKON"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">qm_PH</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                            <span class="n">symbolFactor</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">idRef</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">kvr</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">node_k</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.AddNewNode" title="sir3stoolkit.core.wrapper.SIR3S_Model.AddNewNode"><span class="n">s3s</span><span class="o">.</span><span class="n">AddNewNode</span></a><span class="p">(</span><span class="n">tkCont</span><span class="o">=</span><span class="s2">"-1"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"NodeK"</span><span class="p">,</span> <span class="n">typ</span><span class="o">=</span><span class="s2">"QKON"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">qm_PH</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                            <span class="n">symbolFactor</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">idRef</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">kvr</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">pipe</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.AddNewPipe" title="sir3stoolkit.core.wrapper.SIR3S_Model.AddNewPipe"><span class="n">s3s</span><span class="o">.</span><span class="n">AddNewPipe</span></a><span class="p">(</span><span class="s2">"-1"</span><span class="p">,</span> <span class="n">node_i</span><span class="p">,</span> <span class="n">node_k</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="s2">"LINESTRING (0 0, 100 0)"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"100"</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">dh_consumer</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="k">if</span> <span class="n">network_name</span> <span class="o">==</span> <span class="s2">"DistrictHeating"</span><span class="p">:</span>
+        <span class="n">dh_consumer</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.AddNewConnectingElement" title="sir3stoolkit.core.wrapper.SIR3S_Model.AddNewConnectingElement"><span class="n">s3s</span><span class="o">.</span><span class="n">AddNewConnectingElement</span></a><span class="p">(</span><span class="s2">"-1"</span><span class="p">,</span> <span class="n">node_i</span><span class="p">,</span> <span class="n">node_k</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span>
+                                                  <span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">DistrictHeatingConsumer</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
 
-    created = {}
-    def record(method_name, *args):
-        tk = try_call(getattr(view, method_name), *args)
-        if is_tk(tk):
-            created[method_name] = s3s.GetObjectTypeof_Key(tk).name
-        return tk
+    <span class="n">created</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">record</span><span class="p">(</span><span class="n">method_name</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
+        <span class="n">tk</span> <span class="o">=</span> <span class="n">try_call</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_View" title="sir3stoolkit.core.wrapper.SIR3S_View"><span class="n">view</span></a><span class="p">,</span> <span class="n">method_name</span><span class="p">),</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">is_tk</span><span class="p">(</span><span class="n">tk</span><span class="p">):</span>
+            <span class="n">created</span><span class="p">[</span><span class="n">method_name</span><span class="p">]</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetObjectTypeof_Key" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetObjectTypeof_Key"><span class="n">s3s</span><span class="o">.</span><span class="n">GetObjectTypeof_Key</span></a><span class="p">(</span><span class="n">tk</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>
+        <span class="k">return</span> <span class="n">tk</span>
 
-    street = record("AddNewStreet", "Street", "1", "Place", "District", "")
-    house = record("AddNewHouse", 10.0, 10.0, 1.0, street, 1, "", 12345, "",
-                   "" if dh_consumer else node_i, dh_consumer, "")
-    division_type = {"Water": "W-", "DistrictHeating": "F-", "Gas": "G-"}.get(network_name, "")
-    record("AddNewCustomer", 12.0, 12.0, 0.0, 1.0, house, 100.0, "", "", "", division_type, "", "")
-    record("AddNewValveOnPipe", pipe, view.NetValveTypes.GATE_VALVE, -2.0, "", "",
-           view.NetValvePostures.STATIC_OPEN_CLOSE, "", True, "")
-    record("AddNewHydrant", 20.0, 20.0, 0.0, view.Hydrant_Type.SUBSURFACE, 1.0, node_i, 10.0, 100.0, 0.1,
-           1.5, 2.0, view.Hydrant_QM_SOLL.QM_SOLL_0, view.Hydrant_Activity.INACTIVE, "", "", "")
-    record("AddNewText", cont, 30.0, 30.0, 0, "Text", 0.0, "Arial", 10.0, False, False, False, "", "")
-    record("AddNewNumericalDisplay", cont, 40.0, 40.0, 0, 0.0, "Arial", 10.0, False, False, False, "",
-           False, node_i, "Zkor", "", "", 2, False)
-    record("AddNewDirectionalArrow", cont, 50.0, 50.0, 0, 0.5, 0, True, 1.0, "", pipe, "QMAV", 0.01)
-    record("AddExternalPolyline", [0.0, 10.0], [0.0, 10.0], 0, 0.5, False, cont)
-    record("AddExternalPolygon", [0.0, 10.0, 10.0], [0.0, 0.0, 10.0], 0, 0, 0.5, True, cont)
-    record("AddExternalText", 60.0, 60.0, 0, "Text", 0.0, 10.0, False, False, False, cont)
-    record("AddExternalArrow", 70.0, 70.0, 0, 0, 0.5, True, 1.0, cont)
-    record("AddExternalRectangle", 0.0, 10.0, 10.0, 0.0, 0, 0, 0.5, False, False, cont)
-    record("AddExternalEllipse", 0.0, 10.0, 10.0, 0.0, 0, 0, 0.5, False, cont)
-    s3s.CloseModel(False)
-    return created
+    <span class="n">street</span> <span class="o">=</span> <span class="n">record</span><span class="p">(</span><span class="s2">"AddNewStreet"</span><span class="p">,</span> <span class="s2">"Street"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"Place"</span><span class="p">,</span> <span class="s2">"District"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="n">house</span> <span class="o">=</span> <span class="n">record</span><span class="p">(</span><span class="s2">"AddNewHouse"</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">street</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">12345</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span>
+                   <span class="s2">""</span> <span class="k">if</span> <span class="n">dh_consumer</span> <span class="k">else</span> <span class="n">node_i</span><span class="p">,</span> <span class="n">dh_consumer</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="n">division_type</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Water"</span><span class="p">:</span> <span class="s2">"W-"</span><span class="p">,</span> <span class="s2">"DistrictHeating"</span><span class="p">:</span> <span class="s2">"F-"</span><span class="p">,</span> <span class="s2">"Gas"</span><span class="p">:</span> <span class="s2">"G-"</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">network_name</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="n">record</span><span class="p">(</span><span class="s2">"AddNewCustomer"</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">house</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">division_type</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="n">record</span><span class="p">(</span><span class="s2">"AddNewValveOnPipe"</span><span class="p">,</span> <span class="n">pipe</span><span class="p">,</span> <span class="n">view</span><span class="o">.</span><span class="n">NetValveTypes</span><span class="o">.</span><span class="n">GATE_VALVE</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span>
+           <span class="n">view</span><span class="o">.</span><span class="n">NetValvePostures</span><span class="o">.</span><span class="n">STATIC_OPEN_CLOSE</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="n">record</span><span class="p">(</span><span class="s2">"AddNewHydrant"</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">view</span><span class="o">.</span><span class="n">Hydrant_Type</span><span class="o">.</span><span class="n">SUBSURFACE</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">node_i</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span>
+           <span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">view</span><span class="o">.</span><span class="n">Hydrant_QM_SOLL</span><span class="o">.</span><span class="n">QM_SOLL_0</span><span class="p">,</span> <span class="n">view</span><span class="o">.</span><span class="n">Hydrant_Activity</span><span class="o">.</span><span class="n">INACTIVE</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="n">record</span><span class="p">(</span><span class="s2">"AddNewText"</span><span class="p">,</span> <span class="n">cont</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Text"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">"Arial"</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="n">record</span><span class="p">(</span><span class="s2">"AddNewNumericalDisplay"</span><span class="p">,</span> <span class="n">cont</span><span class="p">,</span> <span class="mf">40.0</span><span class="p">,</span> <span class="mf">40.0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">"Arial"</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span>
+           <span class="kc">False</span><span class="p">,</span> <span class="n">node_i</span><span class="p">,</span> <span class="s2">"Zkor"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+    <span class="n">record</span><span class="p">(</span><span class="s2">"AddNewDirectionalArrow"</span><span class="p">,</span> <span class="n">cont</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">pipe</span><span class="p">,</span> <span class="s2">"QMAV"</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">)</span>
+    <span class="n">record</span><span class="p">(</span><span class="s2">"AddExternalPolyline"</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">],</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">cont</span><span class="p">)</span>
+    <span class="n">record</span><span class="p">(</span><span class="s2">"AddExternalPolygon"</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">],</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="n">cont</span><span class="p">)</span>
+    <span class="n">record</span><span class="p">(</span><span class="s2">"AddExternalText"</span><span class="p">,</span> <span class="mf">60.0</span><span class="p">,</span> <span class="mf">60.0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Text"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">cont</span><span class="p">)</span>
+    <span class="n">record</span><span class="p">(</span><span class="s2">"AddExternalArrow"</span><span class="p">,</span> <span class="mf">70.0</span><span class="p">,</span> <span class="mf">70.0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">cont</span><span class="p">)</span>
+    <span class="n">record</span><span class="p">(</span><span class="s2">"AddExternalRectangle"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">cont</span><span class="p">)</span>
+    <span class="n">record</span><span class="p">(</span><span class="s2">"AddExternalEllipse"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">cont</span><span class="p">)</span>
+    <a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.CloseModel" title="sir3stoolkit.core.wrapper.SIR3S_Model.CloseModel"><span class="n">s3s</span><span class="o">.</span><span class="n">CloseModel</span></a><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">created</span>
 </pre></div>
 </div>
 </div>
@@ -376,17 +383,17 @@ view.EnableOrDisableOutputComments(outputComments=False)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>toolkit_logger.setLevel(logging.CRITICAL)
-try:
-    view_probes = {network_name: probe_view_methods(network_name) for network_name in network_names}
-finally:
-    toolkit_logger.setLevel(previous_level)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">toolkit_logger</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">CRITICAL</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">view_probes</span> <span class="o">=</span> <span class="p">{</span><span class="n">network_name</span><span class="p">:</span> <span class="n">probe_view_methods</span><span class="p">(</span><span class="n">network_name</span><span class="p">)</span> <span class="k">for</span> <span class="n">network_name</span> <span class="ow">in</span> <span class="n">network_names</span><span class="p">}</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="n">toolkit_logger</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">previous_level</span><span class="p">)</span>
 
-view_created = {}
-for created in view_probes.values():
-    for method_name, object_type_name in created.items():
-        view_created.setdefault(method_name, set()).add(object_type_name)
-view_created
+<span class="n">view_created</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">created</span> <span class="ow">in</span> <span class="n">view_probes</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">method_name</span><span class="p">,</span> <span class="n">object_type_name</span> <span class="ow">in</span> <span class="n">created</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">view_created</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">method_name</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">object_type_name</span><span class="p">)</span>
+<span class="n">view_created</span>
 </pre></div>
 </div>
 </div>
@@ -396,37 +403,37 @@ view_created
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-{&#39;AddNewStreet&#39;: {&#39;Street&#39;},
- &#39;AddNewHouse&#39;: {&#39;House&#39;},
- &#39;AddNewCustomer&#39;: {&#39;Demand&#39;},
- &#39;AddNewValveOnPipe&#39;: {&#39;NetValve&#39;},
- &#39;AddNewHydrant&#39;: {&#39;Hydrant&#39;},
- &#39;AddNewText&#39;: {&#39;Text&#39;},
- &#39;AddNewNumericalDisplay&#39;: {&#39;NumericalDisplay&#39;},
- &#39;AddNewDirectionalArrow&#39;: {&#39;DirectionalArrow&#39;},
- &#39;AddExternalPolyline&#39;: {&#39;Unknown&#39;},
- &#39;AddExternalPolygon&#39;: {&#39;Unknown&#39;},
- &#39;AddExternalText&#39;: {&#39;Unknown&#39;},
- &#39;AddExternalArrow&#39;: {&#39;Unknown&#39;},
- &#39;AddExternalRectangle&#39;: {&#39;Unknown&#39;},
- &#39;AddExternalEllipse&#39;: {&#39;Unknown&#39;}}
+{'AddNewStreet': {'Street'},
+ 'AddNewHouse': {'House'},
+ 'AddNewCustomer': {'Demand'},
+ 'AddNewValveOnPipe': {'NetValve'},
+ 'AddNewHydrant': {'Hydrant'},
+ 'AddNewText': {'Text'},
+ 'AddNewNumericalDisplay': {'NumericalDisplay'},
+ 'AddNewDirectionalArrow': {'DirectionalArrow'},
+ 'AddExternalPolyline': {'Unknown'},
+ 'AddExternalPolygon': {'Unknown'},
+ 'AddExternalText': {'Unknown'},
+ 'AddExternalArrow': {'Unknown'},
+ 'AddExternalRectangle': {'Unknown'},
+ 'AddExternalEllipse': {'Unknown'}}
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span># AddNew... must each create one (real) object type in at least one network type (AddNewHydrant: Water only),
-# AddExternal... none.
-view_method_by_type = {}
-for method_name in [m for m in dir(view) if m.startswith(("AddNew", "AddExternal")) and "_using_" not in m and not m.endswith("Point")]:
-    object_type_names = view_created.get(method_name, set())
-    if method_name.startswith("AddExternal"):
-        assert object_type_names &lt;= {"Unknown"}, f"{method_name} created {object_type_names}"
-        continue
-    assert len(object_type_names) == 1 and "Unknown" not in object_type_names, f"{method_name}: {object_type_names}"
-    view_method_by_type[object_type_names.pop()] = method_name
-view_method_by_type
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># AddNew... must each create one (real) object type in at least one network type (AddNewHydrant: Water only),</span>
+<span class="c1"># AddExternal... none.</span>
+<span class="n">view_method_by_type</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">method_name</span> <span class="ow">in</span> <span class="p">[</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">dir</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="../../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_View" title="sir3stoolkit.core.wrapper.SIR3S_View"><span class="n">view</span></a><span class="p">)</span> <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">startswith</span><span class="p">((</span><span class="s2">"AddNew"</span><span class="p">,</span> <span class="s2">"AddExternal"</span><span class="p">))</span> <span class="ow">and</span> <span class="s2">"_using_"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">m</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">m</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"Point"</span><span class="p">)]:</span>
+    <span class="n">object_type_names</span> <span class="o">=</span> <span class="n">view_created</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">method_name</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span>
+    <span class="k">if</span> <span class="n">method_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"AddExternal"</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="n">object_type_names</span> <span class="o">&lt;=</span> <span class="p">{</span><span class="s2">"Unknown"</span><span class="p">},</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">method_name</span><span class="si">}</span><span class="s2"> created </span><span class="si">{</span><span class="n">object_type_names</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">continue</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">object_type_names</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="s2">"Unknown"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">object_type_names</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">method_name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">object_type_names</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">view_method_by_type</span><span class="p">[</span><span class="n">object_type_names</span><span class="o">.</span><span class="n">pop</span><span class="p">()]</span> <span class="o">=</span> <span class="n">method_name</span>
+<span class="n">view_method_by_type</span>
 </pre></div>
 </div>
 </div>
@@ -436,14 +443,14 @@ view_method_by_type
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-{&#39;Demand&#39;: &#39;AddNewCustomer&#39;,
- &#39;DirectionalArrow&#39;: &#39;AddNewDirectionalArrow&#39;,
- &#39;House&#39;: &#39;AddNewHouse&#39;,
- &#39;Hydrant&#39;: &#39;AddNewHydrant&#39;,
- &#39;NumericalDisplay&#39;: &#39;AddNewNumericalDisplay&#39;,
- &#39;Street&#39;: &#39;AddNewStreet&#39;,
- &#39;Text&#39;: &#39;AddNewText&#39;,
- &#39;NetValve&#39;: &#39;AddNewValveOnPipe&#39;}
+{'Demand': 'AddNewCustomer',
+ 'DirectionalArrow': 'AddNewDirectionalArrow',
+ 'House': 'AddNewHouse',
+ 'Hydrant': 'AddNewHydrant',
+ 'NumericalDisplay': 'AddNewNumericalDisplay',
+ 'Street': 'AddNewStreet',
+ 'Text': 'AddNewText',
+ 'NetValve': 'AddNewValveOnPipe'}
 </pre></div></div>
 </div>
 </section>
@@ -460,46 +467,46 @@ view_method_by_type
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>def any_network(object_type_name, key):
-    return any(probes[n][object_type_name].get(key) for n in network_names)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">any_network</span><span class="p">(</span><span class="n">object_type_name</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">probes</span><span class="p">[</span><span class="n">n</span><span class="p">][</span><span class="n">object_type_name</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">network_names</span><span class="p">)</span>
 
-def has_end_nodes(object_type_name):
-    return any_network(object_type_name, "has_end_nodes")
+<span class="k">def</span><span class="w"> </span><span class="nf">has_end_nodes</span><span class="p">(</span><span class="n">object_type_name</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">any_network</span><span class="p">(</span><span class="n">object_type_name</span><span class="p">,</span> <span class="s2">"has_end_nodes"</span><span class="p">)</span>
 
-categories = {}
-for ot in object_types:
-    name = ot.name
-    entry = {"table_name": table_name_mapping.get(name), "source": "toolkit"}
-    if name == "Node":
-        entry.update(category="node", create_with=["SIR3S_Model.AddNewNode"])
-    elif any_network(name, "connecting"):
-        entry.update(category="connecting_element", create_with=["SIR3S_Model.AddNewConnectingElement"])
-    elif name == "Pipe" and has_end_nodes(name):
-        entry.update(category="connecting_element", create_with=["SIR3S_Model.AddNewPipe"])
-    elif any_network(name, "bypass"):
-        entry.update(category="bypass_element", create_with=["SIR3S_Model.AddNewBypassElement"])
-    elif name == "HeatExchanger" and has_end_nodes(name):
-        entry.update(category="four_end_node_element", create_with=["SIR3S_Model.InsertElement"])
-    else:
-        row_types = {probes[n][name]["row_type"] for n in network_names if "row_type" in probes[n][name]}
-        if not row_types:
-            continue
-        assert len(row_types) == 1, f"{name}: different row types per network type: {row_types}"
-        row_type = row_types.pop()
-        entry.update(category="table", create_with=["SIR3S_Model.InsertElement"], row_type=row_type)
-        categories[row_type] = {
-            "table_name": table_name_mapping.get(row_type), "source": "toolkit",
-            "category": "table_row", "create_with": ["SIR3S_Model.AddTableRow"], "table_type": name,
-        }
-    categories[name] = entry
+<span class="n">categories</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">ot</span> <span class="ow">in</span> <span class="n">object_types</span><span class="p">:</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">ot</span><span class="o">.</span><span class="n">name</span>
+    <span class="n">entry</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"table_name"</span><span class="p">:</span> <span class="n">table_name_mapping</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">),</span> <span class="s2">"source"</span><span class="p">:</span> <span class="s2">"toolkit"</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"Node"</span><span class="p">:</span>
+        <span class="n">entry</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"node"</span><span class="p">,</span> <span class="n">create_with</span><span class="o">=</span><span class="p">[</span><span class="s2">"SIR3S_Model.AddNewNode"</span><span class="p">])</span>
+    <span class="k">elif</span> <span class="n">any_network</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">"connecting"</span><span class="p">):</span>
+        <span class="n">entry</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"connecting_element"</span><span class="p">,</span> <span class="n">create_with</span><span class="o">=</span><span class="p">[</span><span class="s2">"SIR3S_Model.AddNewConnectingElement"</span><span class="p">])</span>
+    <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"Pipe"</span> <span class="ow">and</span> <span class="n">has_end_nodes</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+        <span class="n">entry</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"connecting_element"</span><span class="p">,</span> <span class="n">create_with</span><span class="o">=</span><span class="p">[</span><span class="s2">"SIR3S_Model.AddNewPipe"</span><span class="p">])</span>
+    <span class="k">elif</span> <span class="n">any_network</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">"bypass"</span><span class="p">):</span>
+        <span class="n">entry</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"bypass_element"</span><span class="p">,</span> <span class="n">create_with</span><span class="o">=</span><span class="p">[</span><span class="s2">"SIR3S_Model.AddNewBypassElement"</span><span class="p">])</span>
+    <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"HeatExchanger"</span> <span class="ow">and</span> <span class="n">has_end_nodes</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+        <span class="n">entry</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"four_end_node_element"</span><span class="p">,</span> <span class="n">create_with</span><span class="o">=</span><span class="p">[</span><span class="s2">"SIR3S_Model.InsertElement"</span><span class="p">])</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">row_types</span> <span class="o">=</span> <span class="p">{</span><span class="n">probes</span><span class="p">[</span><span class="n">n</span><span class="p">][</span><span class="n">name</span><span class="p">][</span><span class="s2">"row_type"</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">network_names</span> <span class="k">if</span> <span class="s2">"row_type"</span> <span class="ow">in</span> <span class="n">probes</span><span class="p">[</span><span class="n">n</span><span class="p">][</span><span class="n">name</span><span class="p">]}</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">row_types</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">row_types</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: different row types per network type: </span><span class="si">{</span><span class="n">row_types</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">row_type</span> <span class="o">=</span> <span class="n">row_types</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+        <span class="n">entry</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"table"</span><span class="p">,</span> <span class="n">create_with</span><span class="o">=</span><span class="p">[</span><span class="s2">"SIR3S_Model.InsertElement"</span><span class="p">],</span> <span class="n">row_type</span><span class="o">=</span><span class="n">row_type</span><span class="p">)</span>
+        <span class="n">categories</span><span class="p">[</span><span class="n">row_type</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"table_name"</span><span class="p">:</span> <span class="n">table_name_mapping</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">row_type</span><span class="p">),</span> <span class="s2">"source"</span><span class="p">:</span> <span class="s2">"toolkit"</span><span class="p">,</span>
+            <span class="s2">"category"</span><span class="p">:</span> <span class="s2">"table_row"</span><span class="p">,</span> <span class="s2">"create_with"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"SIR3S_Model.AddTableRow"</span><span class="p">],</span> <span class="s2">"table_type"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
+        <span class="p">}</span>
+    <span class="n">categories</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">entry</span>
 
-# Sanity check: everything with end nodes got a node-based category.
-for ot in object_types:
-    if has_end_nodes(ot.name):
-        assert categories.get(ot.name, {}).get("category") in ("connecting_element", "bypass_element", "four_end_node_element"), ot.name
+<span class="c1"># Sanity check: everything with end nodes got a node-based category.</span>
+<span class="k">for</span> <span class="n">ot</span> <span class="ow">in</span> <span class="n">object_types</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">has_end_nodes</span><span class="p">(</span><span class="n">ot</span><span class="o">.</span><span class="n">name</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="n">categories</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ot</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"category"</span><span class="p">)</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"connecting_element"</span><span class="p">,</span> <span class="s2">"bypass_element"</span><span class="p">,</span> <span class="s2">"four_end_node_element"</span><span class="p">),</span> <span class="n">ot</span><span class="o">.</span><span class="n">name</span>
 
-from collections import Counter
-Counter(c["category"] for c in categories.values())
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<span class="n">Counter</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">"category"</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">categories</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -509,12 +516,12 @@ Counter(c["category"] for c in categories.values())
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Counter({&#39;table_row&#39;: 27,
-         &#39;table&#39;: 27,
-         &#39;connecting_element&#39;: 15,
-         &#39;bypass_element&#39;: 5,
-         &#39;node&#39;: 1,
-         &#39;four_end_node_element&#39;: 1})
+Counter({'table_row': 27,
+         'table': 27,
+         'connecting_element': 15,
+         'bypass_element': 5,
+         'node': 1,
+         'four_end_node_element': 1})
 </pre></div></div>
 </div>
 </section>
@@ -536,40 +543,40 @@ Counter({&#39;table_row&#39;: 27,
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>MANUAL_CATEGORIES = {
-    "signal_model_element": ["RADD", "RDIV", "RFKT", "RHYS", "RINT", "RLSR", "RLVG", "RMES", "RMMA",
-                             "RMUL", "RPID", "RPT1", "RSLW", "RSTE", "RSTN", "RTOT", "RUES"],
-    "signal_model_connection": ["CRGL"],
-    "graphical_object": ["ARRW", "CIRC", "GTXT", "NRCV", "OVAL", "PLYG", "POLY", "RECT", "RPFL", "RRCT"],
-    "container_or_block": ["BREF", "CONT", "VKNO"],
-    "attached_element": ["HAUS", "HYDR", "NSCH", "VERB"],
-    "sub_record": ["DPGR_DPKT", "FQPS_BZ", "PGRP_PUMP", "RMES_DPTS", "ROHR_VRTX"],
-    "settings": ["ALLG", "ATMO", "GRAV", "PARZ", "REGP", "SIRGRAF"],
-    "reference_data": ["DPGR", "DPKT", "FQPS", "FSTF", "GKMP", "GMIX", "LTGR", "PZON", "SOKO", "STRASSE",
-                       "UTMP"],
-    "not_insertable": ["RART_ControlMode", "Unknown"],
-    "unknown": ["AGSN", "EBES", "ELEMENTQUERY", "FKNL", "FWBZ", "LAYR", "PARI", "PGRP", "RART", "SPLZ",
-                "TRVA", "USCH", "VRCT", "WBLZ"],
-}
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">MANUAL_CATEGORIES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"signal_model_element"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"RADD"</span><span class="p">,</span> <span class="s2">"RDIV"</span><span class="p">,</span> <span class="s2">"RFKT"</span><span class="p">,</span> <span class="s2">"RHYS"</span><span class="p">,</span> <span class="s2">"RINT"</span><span class="p">,</span> <span class="s2">"RLSR"</span><span class="p">,</span> <span class="s2">"RLVG"</span><span class="p">,</span> <span class="s2">"RMES"</span><span class="p">,</span> <span class="s2">"RMMA"</span><span class="p">,</span>
+                             <span class="s2">"RMUL"</span><span class="p">,</span> <span class="s2">"RPID"</span><span class="p">,</span> <span class="s2">"RPT1"</span><span class="p">,</span> <span class="s2">"RSLW"</span><span class="p">,</span> <span class="s2">"RSTE"</span><span class="p">,</span> <span class="s2">"RSTN"</span><span class="p">,</span> <span class="s2">"RTOT"</span><span class="p">,</span> <span class="s2">"RUES"</span><span class="p">],</span>
+    <span class="s2">"signal_model_connection"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"CRGL"</span><span class="p">],</span>
+    <span class="s2">"graphical_object"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ARRW"</span><span class="p">,</span> <span class="s2">"CIRC"</span><span class="p">,</span> <span class="s2">"GTXT"</span><span class="p">,</span> <span class="s2">"NRCV"</span><span class="p">,</span> <span class="s2">"OVAL"</span><span class="p">,</span> <span class="s2">"PLYG"</span><span class="p">,</span> <span class="s2">"POLY"</span><span class="p">,</span> <span class="s2">"RECT"</span><span class="p">,</span> <span class="s2">"RPFL"</span><span class="p">,</span> <span class="s2">"RRCT"</span><span class="p">],</span>
+    <span class="s2">"container_or_block"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"BREF"</span><span class="p">,</span> <span class="s2">"CONT"</span><span class="p">,</span> <span class="s2">"VKNO"</span><span class="p">],</span>
+    <span class="s2">"attached_element"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"HAUS"</span><span class="p">,</span> <span class="s2">"HYDR"</span><span class="p">,</span> <span class="s2">"NSCH"</span><span class="p">,</span> <span class="s2">"VERB"</span><span class="p">],</span>
+    <span class="s2">"sub_record"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"DPGR_DPKT"</span><span class="p">,</span> <span class="s2">"FQPS_BZ"</span><span class="p">,</span> <span class="s2">"PGRP_PUMP"</span><span class="p">,</span> <span class="s2">"RMES_DPTS"</span><span class="p">,</span> <span class="s2">"ROHR_VRTX"</span><span class="p">],</span>
+    <span class="s2">"settings"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ALLG"</span><span class="p">,</span> <span class="s2">"ATMO"</span><span class="p">,</span> <span class="s2">"GRAV"</span><span class="p">,</span> <span class="s2">"PARZ"</span><span class="p">,</span> <span class="s2">"REGP"</span><span class="p">,</span> <span class="s2">"SIRGRAF"</span><span class="p">],</span>
+    <span class="s2">"reference_data"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"DPGR"</span><span class="p">,</span> <span class="s2">"DPKT"</span><span class="p">,</span> <span class="s2">"FQPS"</span><span class="p">,</span> <span class="s2">"FSTF"</span><span class="p">,</span> <span class="s2">"GKMP"</span><span class="p">,</span> <span class="s2">"GMIX"</span><span class="p">,</span> <span class="s2">"LTGR"</span><span class="p">,</span> <span class="s2">"PZON"</span><span class="p">,</span> <span class="s2">"SOKO"</span><span class="p">,</span> <span class="s2">"STRASSE"</span><span class="p">,</span>
+                       <span class="s2">"UTMP"</span><span class="p">],</span>
+    <span class="s2">"not_insertable"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"RART_ControlMode"</span><span class="p">,</span> <span class="s2">"Unknown"</span><span class="p">],</span>
+    <span class="s2">"unknown"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"AGSN"</span><span class="p">,</span> <span class="s2">"EBES"</span><span class="p">,</span> <span class="s2">"ELEMENTQUERY"</span><span class="p">,</span> <span class="s2">"FKNL"</span><span class="p">,</span> <span class="s2">"FWBZ"</span><span class="p">,</span> <span class="s2">"LAYR"</span><span class="p">,</span> <span class="s2">"PARI"</span><span class="p">,</span> <span class="s2">"PGRP"</span><span class="p">,</span> <span class="s2">"RART"</span><span class="p">,</span> <span class="s2">"SPLZ"</span><span class="p">,</span>
+                <span class="s2">"TRVA"</span><span class="p">,</span> <span class="s2">"USCH"</span><span class="p">,</span> <span class="s2">"VRCT"</span><span class="p">,</span> <span class="s2">"WBLZ"</span><span class="p">],</span>
+<span class="p">}</span>
 
-name_by_table_name = {table_name: name for name, table_name in table_name_mapping.items()}
-known_names = {ot.name for ot in object_types}
+<span class="n">name_by_table_name</span> <span class="o">=</span> <span class="p">{</span><span class="n">table_name</span><span class="p">:</span> <span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">table_name</span> <span class="ow">in</span> <span class="n">table_name_mapping</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="n">known_names</span> <span class="o">=</span> <span class="p">{</span><span class="n">ot</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">ot</span> <span class="ow">in</span> <span class="n">object_types</span><span class="p">}</span>
 
-manual_added = 0
-for category, keys in MANUAL_CATEGORIES.items():
-    for key in keys:
-        name = name_by_table_name.get(key, key)
-        assert name in known_names, f"{key}: no such object type"
-        assert name not in categories, f"{key}: already categorized as {categories[name]['category']} by the probe"
-        categories[name] = {
-            "table_name": table_name_mapping.get(name), "source": "manual", "category": category,
-            "create_with": [],
-        }
-        manual_added += 1
+<span class="n">manual_added</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">category</span><span class="p">,</span> <span class="n">keys</span> <span class="ow">in</span> <span class="n">MANUAL_CATEGORIES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">name_by_table_name</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">known_names</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">: no such object type"</span>
+        <span class="k">assert</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">categories</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">: already categorized as </span><span class="si">{</span><span class="n">categories</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s1">'category'</span><span class="p">]</span><span class="si">}</span><span class="s2"> by the probe"</span>
+        <span class="n">categories</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"table_name"</span><span class="p">:</span> <span class="n">table_name_mapping</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">),</span> <span class="s2">"source"</span><span class="p">:</span> <span class="s2">"manual"</span><span class="p">,</span> <span class="s2">"category"</span><span class="p">:</span> <span class="n">category</span><span class="p">,</span>
+            <span class="s2">"create_with"</span><span class="p">:</span> <span class="p">[],</span>
+        <span class="p">}</span>
+        <span class="n">manual_added</span> <span class="o">+=</span> <span class="mi">1</span>
 
-missing = sorted(ot.name for ot in object_types if ot.name not in categories)
-assert not missing, f"Object types without a category: {missing}"
-print(f"{manual_added} manual entries, {len(categories)} object types categorized in total")
+<span class="n">missing</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">ot</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">ot</span> <span class="ow">in</span> <span class="n">object_types</span> <span class="k">if</span> <span class="n">ot</span><span class="o">.</span><span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">categories</span><span class="p">)</span>
+<span class="k">assert</span> <span class="ow">not</span> <span class="n">missing</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Object types without a category: </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2">"</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">manual_added</span><span class="si">}</span><span class="s2"> manual entries, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">categories</span><span class="p">)</span><span class="si">}</span><span class="s2"> object types categorized in total"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -589,9 +596,9 @@ print(f"{manual_added} manual entries, {len(categories)} object types categorize
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>for object_type_name, method_name in view_method_by_type.items():
-    categories[object_type_name]["create_with"] = [f"SIR3S_View.{method_name}"]
-{name: (categories[name]["table_name"], categories[name]["category"]) for name in view_method_by_type}
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">object_type_name</span><span class="p">,</span> <span class="n">method_name</span> <span class="ow">in</span> <span class="n">view_method_by_type</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">categories</span><span class="p">[</span><span class="n">object_type_name</span><span class="p">][</span><span class="s2">"create_with"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"SIR3S_View.</span><span class="si">{</span><span class="n">method_name</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span>
+<span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="p">(</span><span class="n">categories</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s2">"table_name"</span><span class="p">],</span> <span class="n">categories</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s2">"category"</span><span class="p">])</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">view_method_by_type</span><span class="p">}</span>
 </pre></div>
 </div>
 </div>
@@ -601,14 +608,14 @@ print(f"{manual_added} manual entries, {len(categories)} object types categorize
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-{&#39;Demand&#39;: (&#39;VERB&#39;, &#39;attached_element&#39;),
- &#39;DirectionalArrow&#39;: (&#39;RPFL&#39;, &#39;graphical_object&#39;),
- &#39;House&#39;: (&#39;HAUS&#39;, &#39;attached_element&#39;),
- &#39;Hydrant&#39;: (&#39;HYDR&#39;, &#39;attached_element&#39;),
- &#39;NumericalDisplay&#39;: (&#39;NRCV&#39;, &#39;graphical_object&#39;),
- &#39;Street&#39;: (&#39;STRASSE&#39;, &#39;reference_data&#39;),
- &#39;Text&#39;: (&#39;GTXT&#39;, &#39;graphical_object&#39;),
- &#39;NetValve&#39;: (&#39;NSCH&#39;, &#39;attached_element&#39;)}
+{'Demand': ('VERB', 'attached_element'),
+ 'DirectionalArrow': ('RPFL', 'graphical_object'),
+ 'House': ('HAUS', 'attached_element'),
+ 'Hydrant': ('HYDR', 'attached_element'),
+ 'NumericalDisplay': ('NRCV', 'graphical_object'),
+ 'Street': ('STRASSE', 'reference_data'),
+ 'Text': ('GTXT', 'graphical_object'),
+ 'NetValve': ('NSCH', 'attached_element')}
 </pre></div></div>
 </div>
 </section>
@@ -619,10 +626,10 @@ print(f"{manual_added} manual entries, {len(categories)} object types categorize
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>for name, entry in categories.items():
-    source_name = entry.get("table_type", name)
-    entry["insertable_in"] = [n for n in network_names if probes[n][source_name]["insertable"]]
-{name: categories[name]["insertable_in"] for name in ["Hydrant", "Compressor", "DistrictHeatingConsumer", "PipeTable_Row", "RART_ControlMode"]}
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">categories</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">source_name</span> <span class="o">=</span> <span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"table_type"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">entry</span><span class="p">[</span><span class="s2">"insertable_in"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">network_names</span> <span class="k">if</span> <span class="n">probes</span><span class="p">[</span><span class="n">n</span><span class="p">][</span><span class="n">source_name</span><span class="p">][</span><span class="s2">"insertable"</span><span class="p">]]</span>
+<span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">categories</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s2">"insertable_in"</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"Hydrant"</span><span class="p">,</span> <span class="s2">"Compressor"</span><span class="p">,</span> <span class="s2">"DistrictHeatingConsumer"</span><span class="p">,</span> <span class="s2">"PipeTable_Row"</span><span class="p">,</span> <span class="s2">"RART_ControlMode"</span><span class="p">]}</span>
 </pre></div>
 </div>
 </div>
@@ -632,11 +639,11 @@ print(f"{manual_added} manual entries, {len(categories)} object types categorize
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-{&#39;Hydrant&#39;: [&#39;Water&#39;],
- &#39;Compressor&#39;: [&#39;Gas&#39;],
- &#39;DistrictHeatingConsumer&#39;: [&#39;DistrictHeating&#39;],
- &#39;PipeTable_Row&#39;: [&#39;Water&#39;, &#39;DistrictHeating&#39;, &#39;Gas&#39;, &#39;Steam&#39;],
- &#39;RART_ControlMode&#39;: []}
+{'Hydrant': ['Water'],
+ 'Compressor': ['Gas'],
+ 'DistrictHeatingConsumer': ['DistrictHeating'],
+ 'PipeTable_Row': ['Water', 'DistrictHeating', 'Gas', 'Steam'],
+ 'RART_ControlMode': []}
 </pre></div></div>
 </div>
 </section>
@@ -648,39 +655,39 @@ instead of probing the open model with <code class="docutils literal notranslate
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>def end_nodes_in(network_name, name):
-    """Number of end nodes of the type in this network type's probe model, None if it wasn't there."""
-    table_type = categories[name].get("table_type")
-    if table_type:  # table rows were created through their table
-        record = probes[network_name][table_type]
-        if "row_has_end_nodes" not in record:
-            return None
-        assert not record["row_has_end_nodes"], f"{name}: table row with end nodes in {network_name}"
-        return 0
-    record = probes[network_name][name]
-    if not record["insertable"]:
-        return None
-    if not record["has_end_nodes"]:
-        return 0
-    assert "end_nodes" in record, f"{name}: has end nodes in {network_name}, but no element of it was connected"
-    return record["end_nodes"]
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">end_nodes_in</span><span class="p">(</span><span class="n">network_name</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Number of end nodes of the type in this network type's probe model, None if it wasn't there."""</span>
+    <span class="n">table_type</span> <span class="o">=</span> <span class="n">categories</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"table_type"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">table_type</span><span class="p">:</span>  <span class="c1"># table rows were created through their table</span>
+        <span class="n">record</span> <span class="o">=</span> <span class="n">probes</span><span class="p">[</span><span class="n">network_name</span><span class="p">][</span><span class="n">table_type</span><span class="p">]</span>
+        <span class="k">if</span> <span class="s2">"row_has_end_nodes"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">record</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">assert</span> <span class="ow">not</span> <span class="n">record</span><span class="p">[</span><span class="s2">"row_has_end_nodes"</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: table row with end nodes in </span><span class="si">{</span><span class="n">network_name</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">return</span> <span class="mi">0</span>
+    <span class="n">record</span> <span class="o">=</span> <span class="n">probes</span><span class="p">[</span><span class="n">network_name</span><span class="p">][</span><span class="n">name</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">record</span><span class="p">[</span><span class="s2">"insertable"</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">record</span><span class="p">[</span><span class="s2">"has_end_nodes"</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="mi">0</span>
+    <span class="k">assert</span> <span class="s2">"end_nodes"</span> <span class="ow">in</span> <span class="n">record</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: has end nodes in </span><span class="si">{</span><span class="n">network_name</span><span class="si">}</span><span class="s2">, but no element of it was connected"</span>
+    <span class="k">return</span> <span class="n">record</span><span class="p">[</span><span class="s2">"end_nodes"</span><span class="p">]</span>
 
-end_nodes_by_network = {}
-for name in categories:
-    counts = {n: end_nodes_in(n, name) for n in network_names}
-    end_nodes_by_network[name] = {n: c for n, c in counts.items() if c is not None}
+<span class="n">end_nodes_by_network</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">categories</span><span class="p">:</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">end_nodes_in</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">network_names</span><span class="p">}</span>
+    <span class="n">end_nodes_by_network</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">c</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">counts</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">}</span>
 
-differing = {name: counts for name, counts in end_nodes_by_network.items() if len(set(counts.values())) &gt; 1}
-assert not differing, f"Number of end nodes differs between network types: {differing}"
+<span class="n">differing</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">counts</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">counts</span> <span class="ow">in</span> <span class="n">end_nodes_by_network</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">}</span>
+<span class="k">assert</span> <span class="ow">not</span> <span class="n">differing</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Number of end nodes differs between network types: </span><span class="si">{</span><span class="n">differing</span><span class="si">}</span><span class="s2">"</span>
 
-EXPECTED_END_NODES = {"connecting_element": 2, "bypass_element": 1, "four_end_node_element": 4}
-for name, entry in categories.items():
-    counts = set(end_nodes_by_network[name].values())
-    entry["number_of_end_nodes"] = counts.pop() if counts else None
-    expected = EXPECTED_END_NODES.get(entry["category"])
-    assert entry["number_of_end_nodes"] in ((expected,) if expected else (0, None)), (name, entry)
+<span class="n">EXPECTED_END_NODES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"connecting_element"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"bypass_element"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"four_end_node_element"</span><span class="p">:</span> <span class="mi">4</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">categories</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">end_nodes_by_network</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="n">entry</span><span class="p">[</span><span class="s2">"number_of_end_nodes"</span><span class="p">]</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span> <span class="k">if</span> <span class="n">counts</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">expected</span> <span class="o">=</span> <span class="n">EXPECTED_END_NODES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">"category"</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"number_of_end_nodes"</span><span class="p">]</span> <span class="ow">in</span> <span class="p">((</span><span class="n">expected</span><span class="p">,)</span> <span class="k">if</span> <span class="n">expected</span> <span class="k">else</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">)),</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">entry</span><span class="p">)</span>
 
-Counter(entry["number_of_end_nodes"] for entry in categories.values())
+<span class="n">Counter</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">"number_of_end_nodes"</span><span class="p">]</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">categories</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -700,9 +707,9 @@ Counter({0: 126, 2: 15, 1: 5, None: 2, 4: 1})
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>out_path = output_dir / "object_type_categories.json"
-out_path.write_text(json.dumps(dict(sorted(categories.items())), indent=2), encoding="utf-8")
-print(f"Wrote {out_path}")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">out_path</span> <span class="o">=</span> <span class="n">output_dir</span> <span class="o">/</span> <span class="s2">"object_type_categories.json"</span>
+<span class="n">out_path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">categories</span><span class="o">.</span><span class="n">items</span><span class="p">())),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Wrote </span><span class="si">{</span><span class="n">out_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -718,7 +725,7 @@ Wrote C:\Users\aUsername\3S\sir3stoolkit\docs\source\tutorials\SIR3S_Model_Mantl
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>Counter(c["category"] for c in categories.values())
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Counter</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">"category"</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">categories</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -728,22 +735,22 @@ Wrote C:\Users\aUsername\3S\sir3stoolkit\docs\source\tutorials\SIR3S_Model_Mantl
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Counter({&#39;table_row&#39;: 27,
-         &#39;table&#39;: 27,
-         &#39;signal_model_element&#39;: 17,
-         &#39;connecting_element&#39;: 15,
-         &#39;unknown&#39;: 14,
-         &#39;reference_data&#39;: 11,
-         &#39;graphical_object&#39;: 10,
-         &#39;settings&#39;: 6,
-         &#39;bypass_element&#39;: 5,
-         &#39;sub_record&#39;: 5,
-         &#39;attached_element&#39;: 4,
-         &#39;container_or_block&#39;: 3,
-         &#39;not_insertable&#39;: 2,
-         &#39;node&#39;: 1,
-         &#39;four_end_node_element&#39;: 1,
-         &#39;signal_model_connection&#39;: 1})
+Counter({'table_row': 27,
+         'table': 27,
+         'signal_model_element': 17,
+         'connecting_element': 15,
+         'unknown': 14,
+         'reference_data': 11,
+         'graphical_object': 10,
+         'settings': 6,
+         'bypass_element': 5,
+         'sub_record': 5,
+         'attached_element': 4,
+         'container_or_block': 3,
+         'not_insertable': 2,
+         'node': 1,
+         'four_end_node_element': 1,
+         'signal_model_connection': 1})
 </pre></div></div>
 </div>
 </section>

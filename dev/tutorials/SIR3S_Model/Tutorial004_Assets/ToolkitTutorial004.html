@@ -7,11 +7,13 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tutorial 4: Editing a SIR 3S model safely and effectively &mdash; sir3stoolkit  documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-codeautolink.css?v=b2176991" />
       <link rel="stylesheet" type="text/css" href="../../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=9421d89a" />
 
   
     <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
@@ -21,7 +23,7 @@
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
-      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/copybutton.js?v=399867e4"></script>
       <script>let toggleHintShow = 'Click to show';</script>
       <script>let toggleHintHide = 'Click to hide';</script>
       <script>let toggleOpenOnPrint = 'true';</script>
@@ -30,9 +32,12 @@
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
       <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
       <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../../../_static/custom.js?v=044e557b"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
-    <link rel="search" title="Search" href="../../../search.html" /> 
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Tutorial 5: Insert and Connect Elements" href="../Tutorial005_Assets/ToolkitTutorial005.html" />
+    <link rel="prev" title="Tutorial 3: Calculating and Accessing results" href="../Tutorial003_Assets/ToolkitTutorial003.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -55,9 +60,40 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul>
+<ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../../started.html">Getting Started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../examples.html">Tutorials</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../examples.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../examples.html#getting-the-tutorials">Getting the tutorials</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../examples.html#sir3s-model">SIR3S_Model()</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial000_Assets/ToolkitTutorial000.html">Tutorial 0: Importing and initialization of the SIR 3S Toolkit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial001_Assets/ToolkitTutorial001.html">Tutorial 1: Creating a new or opening an existing SIR 3S model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial002_Assets/ToolkitTutorial002.html">Tutorial 2: Accessing and modifying model data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial003_Assets/ToolkitTutorial003.html">Tutorial 3: Calculating and Accessing results</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Tutorial 4: Editing a SIR 3S model safely and effectively</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#SIR-3S-Installation">SIR 3S Installation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Imports">Imports</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Initialization">Initialization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Open-Model">Open Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#SIR-3S-object-types">SIR 3S object types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#GetPropertiesofElementType()">GetPropertiesofElementType()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Start/EndTransaction()">Start/EndTransaction()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Start/EndEditSession()">Start/EndEditSession()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#SaveChanges()">SaveChanges()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#RefreshViews()">RefreshViews()</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#General-approach-to-changing-models">General approach to changing models</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial005_Assets/ToolkitTutorial005.html">Tutorial 5: Insert and Connect Elements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial006_Assets/ToolkitTutorial006.html">Tutorial 6: Work with Tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial007_Assets/ToolkitTutorial007.html">Tutorial 7: Work with Groups</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial008_Assets/ToolkitTutorial008.html">Tutorial 8: Miscellaneous</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial009_Assets/ToolkitTutorial009.html">Tutorial 9: Model Validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial010_Assets/ToolkitTutorial010.html">Tutorial 10: Calculation Settings</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples.html#sir3s-model-mantle">SIR3S_Model_Mantle()</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../../../modules.html">API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../releases.html">Releases</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../developers.html">For Developers</a></li>
@@ -77,6 +113,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../examples.html">Tutorials</a></li>
       <li class="breadcrumb-item active">Tutorial 4: Editing a SIR 3S model safely and effectively</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../../../_sources/tutorials/SIR3S_Model/Tutorial004_Assets/ToolkitTutorial004.ipynb.txt" rel="nofollow"> View page source</a>
@@ -96,17 +133,21 @@
   
            <div itemprop="articleBody">
              
-  <section id="Tutorial-4:-Editing-a-SIR-3S-model-safely-and-effectively">
+  <div class="nb-prolog docutils container">
+<p>This tutorial is a Jupyter notebook, shown with its saved outputs. To run it yourself, download it with its
+models: <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">sir3stoolkit</span> <span class="pre">tutorials</span> <span class="pre">&lt;folder&gt;</span></code> (see <a class="reference internal" href="../../../examples.html#tutorials-download-label"><span class="std std-ref">Getting the tutorials</span></a>).</p>
+</div>
+<section id="Tutorial-4:-Editing-a-SIR-3S-model-safely-and-effectively">
 <h1>Tutorial 4: Editing a SIR 3S model safely and effectively<a class="headerlink" href="#Tutorial-4:-Editing-a-SIR-3S-model-safely-and-effectively" title="Link to this heading"></a></h1>
 <p>This Tutorial demonstrates how to change SIR 3S models by grouping changes into Transactions/EditSessions.</p>
-<p>The database used for this Tutorial is based on <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/examples.html#network-1">Network1</a>.</p>
+<p>The database used for this Tutorial is based on <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/examples.html#network-1">Network1</a>.</p>
 <section id="SIR-3S-Installation">
 <h2>SIR 3S Installation<a class="headerlink" href="#SIR-3S-Installation" title="Link to this heading"></a></h2>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>SIR3S_SIRGRAF_DIR = r"C:\3S\SIR 3S\SirGraf-90-15-00-24_Quebec-Upd2" #change to local path
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">SIR3S_SIRGRAF_DIR</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\3S\SIR 3S\SirGraf-90-15-00-24_Quebec-Upd2"</span> <span class="c1">#change to local path</span>
 </pre></div>
 </div>
 </div>
@@ -118,7 +159,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>import sir3stoolkit
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.html#module-sir3stoolkit"><span class="nn">sir3stoolkit</span></a>
 </pre></div>
 </div>
 </div>
@@ -127,7 +168,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>from sir3stoolkit.core import wrapper
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#module-sir3stoolkit.core"><span class="nn">sir3stoolkit.core</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#module-sir3stoolkit.core.wrapper" title="sir3stoolkit.core.wrapper"><span class="n">wrapper</span></a>
 </pre></div>
 </div>
 </div>
@@ -135,7 +176,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>sir3stoolkit
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.html#module-sir3stoolkit"><span class="n">sir3stoolkit</span></a>
 </pre></div>
 </div>
 </div>
@@ -145,27 +186,27 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-&lt;module &#39;sir3stoolkit&#39; from &#39;c:\\Users\\wolters\\AppData\\Local\\anaconda3\\Lib\\site-packages\\sir3stoolkit\\__init__.py&#39;&gt;
+&lt;module 'sir3stoolkit' from 'c:\\Users\\wolters\\AppData\\Local\\anaconda3\\Lib\\site-packages\\sir3stoolkit\\__init__.py'&gt;
 </pre></div></div>
 </div>
-<p>The <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.Initialize_Toolkit">wrapper package</a> has to be has to be initialized with reference to a SIR 3S (SIR Graf) installation.</p>
+<p>The <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.Initialize_Toolkit">wrapper package</a> has to be has to be initialized with reference to a SIR 3S (SIR Graf) installation.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>wrapper.Initialize_Toolkit(SIR3S_SIRGRAF_DIR)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.Initialize_Toolkit" title="sir3stoolkit.core.wrapper.Initialize_Toolkit"><span class="n">wrapper</span><span class="o">.</span><span class="n">Initialize_Toolkit</span></a><span class="p">(</span><span class="n">SIR3S_SIRGRAF_DIR</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </section>
 <section id="Initialization">
 <h2>Initialization<a class="headerlink" href="#Initialization" title="Link to this heading"></a></h2>
-<p>The SIR 3S Toolkit contains two classes: <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model">SIR3S_Model</a> (model and data) and <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_View">SIR3S_View</a> (depiction in SIR Graf). All SIR 3S functionality is accessed via the methods of these classes.</p>
+<p>The SIR 3S Toolkit contains two classes: <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model">SIR3S_Model</a> (model and data) and <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_View">SIR3S_View</a> (depiction in SIR Graf). All SIR 3S functionality is accessed via the methods of these classes.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s = wrapper.SIR3S_Model()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model" title="sir3stoolkit.core.wrapper.SIR3S_Model"><span class="n">s3s</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model" title="sir3stoolkit.core.wrapper.SIR3S_Model"><span class="n">wrapper</span><span class="o">.</span><span class="n">SIR3S_Model</span></a><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -181,7 +222,7 @@ Initialization complete
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s_view = wrapper.SIR3S_View()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_View" title="sir3stoolkit.core.wrapper.SIR3S_View"><span class="n">s3s_view</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_View" title="sir3stoolkit.core.wrapper.SIR3S_View"><span class="n">wrapper</span><span class="o">.</span><span class="n">SIR3S_View</span></a><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -200,7 +241,7 @@ Initialization complete
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>dbFilePath=r"Toolkit_Tutorial4_Model.db3"
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dbFilePath</span><span class="o">=</span><span class="sa">r</span><span class="s2">"Toolkit_Tutorial4_Model.db3"</span>
 </pre></div>
 </div>
 </div>
@@ -208,7 +249,7 @@ Initialization complete
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.AllowSirMessageBox(bAllow=False) # If you encounter problems with a message box popping up when opening the model, this surpresses this
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.AllowSirMessageBox" title="sir3stoolkit.core.wrapper.SIR3S_Model.AllowSirMessageBox"><span class="n">s3s</span><span class="o">.</span><span class="n">AllowSirMessageBox</span></a><span class="p">(</span><span class="n">bAllow</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="c1"># If you encounter problems with a message box popping up when opening the model, this surpresses this</span>
 </pre></div>
 </div>
 </div>
@@ -216,13 +257,13 @@ Initialization complete
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.OpenModel(dbName=dbFilePath,
-              providerType=s3s.ProviderTypes.SQLite,
-              Mid="M-1-0-1",
-              saveCurrentlyOpenModel=False,
-              namedInstance="",
-              userID="",
-              password="")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.OpenModel" title="sir3stoolkit.core.wrapper.SIR3S_Model.OpenModel"><span class="n">s3s</span><span class="o">.</span><span class="n">OpenModel</span></a><span class="p">(</span><span class="n">dbName</span><span class="o">=</span><span class="n">dbFilePath</span><span class="p">,</span>
+              <span class="n">providerType</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ProviderTypes</span><span class="o">.</span><span class="n">SQLite</span><span class="p">,</span>
+              <span class="n">Mid</span><span class="o">=</span><span class="s2">"M-1-0-1"</span><span class="p">,</span>
+              <span class="n">saveCurrentlyOpenModel</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+              <span class="n">namedInstance</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+              <span class="n">userID</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+              <span class="n">password</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -239,7 +280,7 @@ Model is open for further operation
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>print(s3s.GetNetworkType()) # check that the correct model is responsive, model we are trying to open was created with type Water
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetNetworkType" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetNetworkType"><span class="n">s3s</span><span class="o">.</span><span class="n">GetNetworkType</span></a><span class="p">())</span> <span class="c1"># check that the correct model is responsive, model we are trying to open was created with type Water</span>
 </pre></div>
 </div>
 </div>
@@ -259,7 +300,7 @@ NetworkType.Water
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>node_type=s3s.ObjectTypes.Node
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">node_type</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">Node</span>
 </pre></div>
 </div>
 </div>
@@ -267,7 +308,7 @@ NetworkType.Water
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>pipe_type=s3s.ObjectTypes.Pipe
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pipe_type</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">Pipe</span>
 </pre></div>
 </div>
 </div>
@@ -275,12 +316,12 @@ NetworkType.Water
 <section id="GetPropertiesofElementType()">
 <h2>GetPropertiesofElementType()<a class="headerlink" href="#GetPropertiesofElementType()" title="Link to this heading"></a></h2>
 <p>Now, we obtain the internal SIR 3S attribute names. These will be necessary for our value query.</p>
-<p>We use <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetPropertiesofElementType">GetPropertiesofElementType()</a> to create a list of all properties of nodes and pipes.</p>
+<p>We use <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetPropertiesofElementType">GetPropertiesofElementType()</a> to create a list of all properties of nodes and pipes.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>node_properties=s3s.GetPropertiesofElementType(node_type)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">node_properties</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetPropertiesofElementType" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetPropertiesofElementType"><span class="n">s3s</span><span class="o">.</span><span class="n">GetPropertiesofElementType</span></a><span class="p">(</span><span class="n">node_type</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -288,7 +329,7 @@ NetworkType.Water
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>print(node_properties)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">node_properties</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -297,19 +338,19 @@ NetworkType.Water
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-[&#39;Name&#39;, &#39;Ktyp&#39;, &#39;Zkor&#39;, &#39;QmEin&#39;, &#39;Lfakt&#39;, &#39;Fkpzon&#39;, &#39;Fkfstf&#39;, &#39;Fkutmp&#39;, &#39;Fkfqps&#39;, &#39;Fkcont&#39;, &#39;Fk2lknot&#39;, &#39;Beschreibung&#39;, &#39;Idreferenz&#39;, &#39;Iplanung&#39;, &#39;Kvr&#39;, &#39;Qakt&#39;, &#39;Xkor&#39;, &#39;Ykor&#39;, &#39;NodeNamePosition&#39;, &#39;ShowNodeName&#39;, &#39;KvrKlartext&#39;, &#39;NumberOfVERB&#39;, &#39;HasBlockConnection&#39;, &#39;Tk&#39;, &#39;Pk&#39;, &#39;InVariant&#39;, &#39;GeometriesDiffer&#39;, &#39;SymbolFactor&#39;, &#39;bz.Drakonz&#39;, &#39;bz.Fk&#39;, &#39;bz.Fkpvar&#39;, &#39;bz.Fkqvar&#39;, &#39;bz.Fklfkt&#39;, &#39;bz.PhEin&#39;, &#39;bz.Tm&#39;, &#39;bz.Te&#39;, &#39;bz.PhMin&#39;]
+['Name', 'Ktyp', 'Zkor', 'QmEin', 'Lfakt', 'Fkpzon', 'Fkfstf', 'Fkutmp', 'Fkfqps', 'Fkcont', 'Fk2lknot', 'Beschreibung', 'Idreferenz', 'Iplanung', 'Kvr', 'Qakt', 'Xkor', 'Ykor', 'NodeNamePosition', 'ShowNodeName', 'KvrKlartext', 'NumberOfVERB', 'HasBlockConnection', 'Tk', 'Pk', 'InVariant', 'GeometriesDiffer', 'SymbolFactor', 'bz.Drakonz', 'bz.Fk', 'bz.Fkpvar', 'bz.Fkqvar', 'bz.Fklfkt', 'bz.PhEin', 'bz.Tm', 'bz.Te', 'bz.PhMin']
 </pre></div></div>
 </div>
 </section>
 <section id="Start/EndTransaction()">
 <h2>Start/EndTransaction()<a class="headerlink" href="#Start/EndTransaction()" title="Link to this heading"></a></h2>
-<p>The <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.StartTransaction">StartTransaction()</a> function opens a transaction. All changes made to the model afterwards are grouped into this transaction until <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.EndTransaction">EndTransaction()</a> is called. This allows the User to Undo/Redo changes on main UI. A meaningful
-name should be assigned to each transaction.</p>
+<p>The <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.StartTransaction">StartTransaction()</a> function opens a transaction. All changes made to the model afterwards are grouped into this transaction until <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.EndTransaction">EndTransaction()</a> is called. This allows the User to Undo/Redo changes on main UI. A
+meaningful name should be assigned to each transaction.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>nodes=s3s.GetTksofElementType(ElementType=node_type)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nodes</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetTksofElementType" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetTksofElementType"><span class="n">s3s</span><span class="o">.</span><span class="n">GetTksofElementType</span></a><span class="p">(</span><span class="n">ElementType</span><span class="o">=</span><span class="n">node_type</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -318,7 +359,7 @@ name should be assigned to each transaction.</p>
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>print(f"Tk: {s3s.GetValue(nodes[0], 'Tk')[0]}, X: {s3s.GetValue(nodes[0], 'Xkor')[0]}, Y: {s3s.GetValue(nodes[0], 'Ykor')[0]}")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tk: </span><span class="si">{</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">GetValue</span></a><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="s1">'Tk'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">, X: </span><span class="si">{</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">GetValue</span></a><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="s1">'Xkor'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">, Y: </span><span class="si">{</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">GetValue</span></a><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="s1">'Ykor'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -334,7 +375,7 @@ Tk: 5176769967470325679, X: 200, Y: 700
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>print(f"Tk: {s3s.GetValue(nodes[5], 'Tk')[0]}, X: {s3s.GetValue(nodes[5], 'Xkor')[0]}, Y: {s3s.GetValue(nodes[5], 'Ykor')[0]}")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tk: </span><span class="si">{</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">GetValue</span></a><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span><span class="w"> </span><span class="s1">'Tk'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">, X: </span><span class="si">{</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">GetValue</span></a><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span><span class="w"> </span><span class="s1">'Xkor'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">, Y: </span><span class="si">{</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">GetValue</span></a><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span><span class="w"> </span><span class="s1">'Ykor'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -351,7 +392,7 @@ Tk: 4906284669343590719, X: 500, Y: 400
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.StartTransaction("Change coords of nodes 5452027739517825954 and 5500965656985444769")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.StartTransaction" title="sir3stoolkit.core.wrapper.SIR3S_Model.StartTransaction"><span class="n">s3s</span><span class="o">.</span><span class="n">StartTransaction</span></a><span class="p">(</span><span class="s2">"Change coords of nodes 5452027739517825954 and 5500965656985444769"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -367,7 +408,7 @@ Now you can make changes to the model
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.SetValue(Tk=nodes[0], propertyName="Ykor", Value=str(int(s3s.GetValue(nodes[0], "Ykor")[0])+100)) # add 100 to y coord
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.SetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.SetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">SetValue</span></a><span class="p">(</span><span class="n">Tk</span><span class="o">=</span><span class="n">nodes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">propertyName</span><span class="o">=</span><span class="s2">"Ykor"</span><span class="p">,</span> <span class="n">Value</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">GetValue</span></a><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"Ykor"</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span><span class="o">+</span><span class="mi">100</span><span class="p">))</span> <span class="c1"># add 100 to y coord</span>
 </pre></div>
 </div>
 </div>
@@ -383,7 +424,7 @@ Value is set
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.SetValue(Tk=nodes[5], propertyName="Xkor", Value=str(int(s3s.GetValue(nodes[5], "Xkor")[0])-75)) # sub 75 from x coord
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.SetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.SetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">SetValue</span></a><span class="p">(</span><span class="n">Tk</span><span class="o">=</span><span class="n">nodes</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="n">propertyName</span><span class="o">=</span><span class="s2">"Xkor"</span><span class="p">,</span> <span class="n">Value</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">GetValue</span></a><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="s2">"Xkor"</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span><span class="o">-</span><span class="mi">75</span><span class="p">))</span> <span class="c1"># sub 75 from x coord</span>
 </pre></div>
 </div>
 </div>
@@ -399,7 +440,7 @@ Value is set
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.SetValue(Tk=nodes[5], propertyName="Ykor", Value="450")  # set y coord to 450
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.SetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.SetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">SetValue</span></a><span class="p">(</span><span class="n">Tk</span><span class="o">=</span><span class="n">nodes</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="n">propertyName</span><span class="o">=</span><span class="s2">"Ykor"</span><span class="p">,</span> <span class="n">Value</span><span class="o">=</span><span class="s2">"450"</span><span class="p">)</span>  <span class="c1"># set y coord to 450</span>
 </pre></div>
 </div>
 </div>
@@ -415,7 +456,7 @@ Value is set
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.EndTransaction()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.EndTransaction" title="sir3stoolkit.core.wrapper.SIR3S_Model.EndTransaction"><span class="n">s3s</span><span class="o">.</span><span class="n">EndTransaction</span></a><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -432,7 +473,7 @@ Transaction has ended. Please open up a new transaction if you want to make furt
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>print(f"Tk: {s3s.GetValue(nodes[0], 'Tk')[0]}, X: {s3s.GetValue(nodes[0], 'Xkor')[0]}, Y: {s3s.GetValue(nodes[0], 'Ykor')[0]}")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tk: </span><span class="si">{</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">GetValue</span></a><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="s1">'Tk'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">, X: </span><span class="si">{</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">GetValue</span></a><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="s1">'Xkor'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">, Y: </span><span class="si">{</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">GetValue</span></a><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="s1">'Ykor'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -448,7 +489,7 @@ Tk: 5176769967470325679, X: 200, Y: 800
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>print(f"Tk: {s3s.GetValue(nodes[5], 'Tk')[0]}, X: {s3s.GetValue(nodes[5], 'Xkor')[0]}, Y: {s3s.GetValue(nodes[5], 'Ykor')[0]}")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tk: </span><span class="si">{</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">GetValue</span></a><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span><span class="w"> </span><span class="s1">'Tk'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">, X: </span><span class="si">{</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">GetValue</span></a><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span><span class="w"> </span><span class="s1">'Xkor'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">, Y: </span><span class="si">{</span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">GetValue</span></a><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span><span class="w"> </span><span class="s1">'Ykor'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -463,14 +504,14 @@ Tk: 4906284669343590719, X: 425, Y: 450
 </section>
 <section id="Start/EndEditSession()">
 <h2>Start/EndEditSession()<a class="headerlink" href="#Start/EndEditSession()" title="Link to this heading"></a></h2>
-<p>The <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.StartEditSession">StartEditSession()</a> and <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.EndEditSession">EndEditSession()</a> function are applied the same way as
-<a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.StartTransaction">StartTransaction()</a> and <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.EndTransaction">EndTransaction()</a>. The difference is that a session compared to a transaction is designed for bulk changes like changing the values of 40 thousands nodes in a single task.</p>
+<p>The <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.StartEditSession">StartEditSession()</a> and <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.EndEditSession">EndEditSession()</a> function are applied the same way as
+<a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.StartTransaction">StartTransaction()</a> and <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.EndTransaction">EndTransaction()</a>. The difference is that a session compared to a transaction is designed for bulk changes like changing the values of 40 thousands nodes in a single task.</p>
 <p>As so many nodes are a bit overkill for a simple tutorial, we will just show the usage by changing the Zkor of all 11 nodes in our model.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.StartEditSession(SessionName="Change Zkor of all nodes to 100")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.StartEditSession" title="sir3stoolkit.core.wrapper.SIR3S_Model.StartEditSession"><span class="n">s3s</span><span class="o">.</span><span class="n">StartEditSession</span></a><span class="p">(</span><span class="n">SessionName</span><span class="o">=</span><span class="s2">"Change Zkor of all nodes to 100"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -486,8 +527,8 @@ Now you can make changes to the model
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>for node in nodes:
-    s3s.SetValue(Tk=node, propertyName="Zkor", Value="100")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">:</span>
+    <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.SetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.SetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">SetValue</span></a><span class="p">(</span><span class="n">Tk</span><span class="o">=</span><span class="n">node</span><span class="p">,</span> <span class="n">propertyName</span><span class="o">=</span><span class="s2">"Zkor"</span><span class="p">,</span> <span class="n">Value</span><span class="o">=</span><span class="s2">"100"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -513,7 +554,7 @@ Value is set
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.EndEditSession()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.EndEditSession" title="sir3stoolkit.core.wrapper.SIR3S_Model.EndEditSession"><span class="n">s3s</span><span class="o">.</span><span class="n">EndEditSession</span></a><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -528,25 +569,25 @@ Edit Session has ended. Please open up a new session if you want to make further
 </section>
 <section id="SaveChanges()">
 <h2>SaveChanges()<a class="headerlink" href="#SaveChanges()" title="Link to this heading"></a></h2>
-<p>To save the changes you have made to a model whether grouped into transactions/edit-sessions or not grouped, you can use the <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.SaveChanges">SaveChanges()</a> function to do so.</p>
+<p>To save the changes you have made to a model whether grouped into transactions/edit-sessions or not grouped, you can use the <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.SaveChanges">SaveChanges()</a> function to do so.</p>
 <p>The below function will therefore save the changes made to the model if uncommented.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>#s3s.SaveChanges()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#s3s.SaveChanges()</span>
 </pre></div>
 </div>
 </div>
 </section>
 <section id="RefreshViews()">
 <h2>RefreshViews()<a class="headerlink" href="#RefreshViews()" title="Link to this heading"></a></h2>
-<p>The <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.RefreshViews">RefreshViews()</a> function can be helpful when working with SIR 3S Toolkit in the built-in python scripting environment in SIR Graf. The function will force the presenter (SIR Graf) to refresh it views. If you made changes such as inserting a new object or change visual aspects this function ensures that they will be displayed.</p>
+<p>The <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.RefreshViews">RefreshViews()</a> function can be helpful when working with SIR 3S Toolkit in the built-in python scripting environment in SIR Graf. The function will force the presenter (SIR Graf) to refresh it views. If you made changes such as inserting a new object or change visual aspects this function ensures that they will be displayed.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.RefreshViews()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.RefreshViews" title="sir3stoolkit.core.wrapper.SIR3S_Model.RefreshViews"><span class="n">s3s</span><span class="o">.</span><span class="n">RefreshViews</span></a><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -566,7 +607,7 @@ Refresh successful
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.StartTransaction(SessionName="Transaction Name")  # or EditSession, depending on the 'size' of the change
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.StartTransaction" title="sir3stoolkit.core.wrapper.SIR3S_Model.StartTransaction"><span class="n">s3s</span><span class="o">.</span><span class="n">StartTransaction</span></a><span class="p">(</span><span class="n">SessionName</span><span class="o">=</span><span class="s2">"Transaction Name"</span><span class="p">)</span>  <span class="c1"># or EditSession, depending on the 'size' of the change</span>
 </pre></div>
 </div>
 </div>
@@ -582,7 +623,7 @@ Now you can make changes to the model
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span># Make all kinds of changes
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Make all kinds of changes</span>
 </pre></div>
 </div>
 </div>
@@ -590,7 +631,7 @@ Now you can make changes to the model
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.EndTransaction()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.EndTransaction" title="sir3stoolkit.core.wrapper.SIR3S_Model.EndTransaction"><span class="n">s3s</span><span class="o">.</span><span class="n">EndTransaction</span></a><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -606,7 +647,7 @@ Transaction has ended. Please open up a new transaction if you want to make furt
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[34]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>#s3s.SaveChanges()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#s3s.SaveChanges()</span>
 </pre></div>
 </div>
 </div>
@@ -614,7 +655,7 @@ Transaction has ended. Please open up a new transaction if you want to make furt
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[35]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.RefreshViews()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.RefreshViews" title="sir3stoolkit.core.wrapper.SIR3S_Model.RefreshViews"><span class="n">s3s</span><span class="o">.</span><span class="n">RefreshViews</span></a><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -634,7 +675,10 @@ Refresh successful
            </div>
           </div>
 
-          <footer>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Tutorial003_Assets/ToolkitTutorial003.html" class="btn btn-neutral float-left" title="Tutorial 3: Calculating and Accessing results" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../Tutorial005_Assets/ToolkitTutorial005.html" class="btn btn-neutral float-right" title="Tutorial 5: Insert and Connect Elements" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
 
   <hr/>
 

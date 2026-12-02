@@ -7,11 +7,13 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Merge Result-Property Descriptions into the Object-Types RST Reference &mdash; sir3stoolkit  documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=9c3e77be" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-codeautolink.css?v=b2176991" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=9421d89a" />
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
@@ -21,7 +23,7 @@
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
-      <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../../_static/copybutton.js?v=399867e4"></script>
       <script>let toggleHintShow = 'Click to show';</script>
       <script>let toggleHintHide = 'Click to hide';</script>
       <script>let toggleOpenOnPrint = 'true';</script>
@@ -30,6 +32,7 @@
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
       <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
       <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../../../../_static/custom.js?v=044e557b"></script>
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" /> 
@@ -96,7 +99,11 @@
   
            <div itemprop="articleBody">
              
-  <section id="Merge-Result-Property-Descriptions-into-the-Object-Types-RST-Reference">
+  <div class="nb-prolog docutils container">
+<p>This tutorial is a Jupyter notebook, shown with its saved outputs. To run it yourself, download it with its
+models: <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">sir3stoolkit</span> <span class="pre">tutorials</span> <span class="pre">&lt;folder&gt;</span></code> (see <a class="reference internal" href="../../../../examples.html#tutorials-download-label"><span class="std std-ref">Getting the tutorials</span></a>).</p>
+</div>
+<section id="Merge-Result-Property-Descriptions-into-the-Object-Types-RST-Reference">
 <h1>Merge Result-Property Descriptions into the Object-Types RST Reference<a class="headerlink" href="#Merge-Result-Property-Descriptions-into-the-Object-Types-RST-Reference" title="Link to this heading"></a></h1>
 <p>Pure text processing, no Toolkit calls needed - merges <code class="docutils literal notranslate"><span class="pre">result_property_descriptions.json</span></code> (from <code class="docutils literal notranslate"><span class="pre">result_props_descriptions.ipynb</span></code>) into <code class="docutils literal notranslate"><span class="pre">object_types_props_results_snippet_global_mapped.rst</span></code> (from <code class="docutils literal notranslate"><span class="pre">object_types.ipynb</span></code>), widening every “Result Properties” table from one column (Name) to four (Name, Description, Description (English), Standard Physical Unit) - from SIR 3S’s data point catalog, see <code class="docutils literal notranslate"><span class="pre">result_props_descriptions.ipynb</span></code>. Also adds an object category label (with the toolkit
 method to create the element) under every object type’s heading, from <code class="docutils literal notranslate"><span class="pre">object_type_categories.json</span></code> (from <code class="docutils literal notranslate"><span class="pre">object_types_categories.ipynb</span></code>). The same content is also written as <code class="docutils literal notranslate"><span class="pre">object_type_reference.json</span></code> (copied to <code class="docutils literal notranslate"><span class="pre">src/sir3stoolkit/mantle/</span></code> manually, like the RST; queried with <code class="docutils literal notranslate"><span class="pre">SIR3S_Model_Dataframes.get_object_type_reference()</span></code>). Writes a new file here in <code class="docutils literal notranslate"><span class="pre">output/</span></code> - does not touch <code class="docutils literal notranslate"><span class="pre">docs/source/object_types_props_results_snippet_global_mapped.rst</span></code> itself; that gets copied over
@@ -107,17 +114,17 @@ manually once reviewed.</p>
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>import re
-import json
-from pathlib import Path
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-output_dir = Path.cwd().resolve() / "output"
-rst_path = output_dir / "object_types_props_results_snippet_global_mapped.rst"
-desc_path = output_dir / "result_property_descriptions.json"
+<span class="n">output_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"output"</span>
+<span class="n">rst_path</span> <span class="o">=</span> <span class="n">output_dir</span> <span class="o">/</span> <span class="s2">"object_types_props_results_snippet_global_mapped.rst"</span>
+<span class="n">desc_path</span> <span class="o">=</span> <span class="n">output_dir</span> <span class="o">/</span> <span class="s2">"result_property_descriptions.json"</span>
 
-rst_text = rst_path.read_text(encoding="utf-8")
-desc_map = json.loads(desc_path.read_text(encoding="utf-8"))
-len(rst_text), len(desc_map)
+<span class="n">rst_text</span> <span class="o">=</span> <span class="n">rst_path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="n">desc_map</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">desc_path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">rst_text</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">desc_map</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -139,36 +146,36 @@ reference. Units that depend on the model’s unit settings (<code class="docuti
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>heading_pat = re.compile(r"^(?P&lt;name&gt;[^\r\n]+)\r?\n\^{3,}\r?\n", re.MULTILINE)
-matches = list(heading_pat.finditer(rst_text))
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">heading_pat</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^(?P&lt;name&gt;[^\r\n]+)\r?\n\^{3,}\r?\n"</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">MULTILINE</span><span class="p">)</span>
+<span class="n">matches</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">heading_pat</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="n">rst_text</span><span class="p">))</span>
 
-result_block_pat = re.compile(
-    r"(Result Properties\r?\n\"+\r?\n\r?\n)"
-    r"(\.\. list-table::\r?\n\s*:header-rows: 1\r?\n\r?\n\s*\* - Name\r?\n)"
-    r"((?:\s*\* - ``[^`]+``\r?\n)+)"
-)
-row_pat = re.compile(r"\* - ``([^`]+)``")
+<span class="n">result_block_pat</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
+    <span class="sa">r</span><span class="s2">"(Result Properties\r?\n</span><span class="se">\"</span><span class="s2">+\r?\n\r?\n)"</span>
+    <span class="sa">r</span><span class="s2">"(\.\. list-table::\r?\n\s*:header-rows: 1\r?\n\r?\n\s*\* - Name\r?\n)"</span>
+    <span class="sa">r</span><span class="s2">"((?:\s*\* - ``[^`]+``\r?\n)+)"</span>
+<span class="p">)</span>
+<span class="n">row_pat</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\* - ``([^`]+)``"</span><span class="p">)</span>
 
-def build_new_header(header_block):
-    return (header_block.rstrip("\n") + "\n     - Description\n     - Description (English)"
-            "\n     - Standard Physical Unit\n")
+<span class="k">def</span><span class="w"> </span><span class="nf">build_new_header</span><span class="p">(</span><span class="n">header_block</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">header_block</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">     - Description</span><span class="se">\n</span><span class="s2">     - Description (English)"</span>
+            <span class="s2">"</span><span class="se">\n</span><span class="s2">     - Standard Physical Unit</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 
-def build_new_rows(rows_text, section_name):
-    out = []
-    for p in row_pat.findall(rows_text):
-        entry = desc_map.get(f"{section_name}~{p}")
-        # .strip(): a stray leading/trailing space right against the closing ``
-        # breaks RST inline-literal parsing.
-        title = (entry["TITLE"] or "").strip() if entry else ""
-        title_en = (entry["TITLE_EN"] or "").strip() if entry else ""
-        unit = (entry["UNIT"] or "").strip() if entry else ""
-        title_cell = f"``{title}``" if title else ""
-        title_en_cell = f"``{title_en}``" if title_en else ""
-        unit_cell = f"``{unit}``" if unit else ""
-        if entry and entry["UNIT_DEPENDS_ON_MODEL"]:
-            unit_cell = (unit_cell + " " if unit_cell else "") + "(model setting)"
-        out.append(f"   * - ``{p}``\n     - {title_cell}\n     - {title_en_cell}\n     - {unit_cell}\n")
-    return "".join(out)
+<span class="k">def</span><span class="w"> </span><span class="nf">build_new_rows</span><span class="p">(</span><span class="n">rows_text</span><span class="p">,</span> <span class="n">section_name</span><span class="p">):</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">row_pat</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">rows_text</span><span class="p">):</span>
+        <span class="n">entry</span> <span class="o">=</span> <span class="n">desc_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">section_name</span><span class="si">}</span><span class="s2">~</span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="c1"># .strip(): a stray leading/trailing space right against the closing ``</span>
+        <span class="c1"># breaks RST inline-literal parsing.</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">"TITLE"</span><span class="p">]</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="n">entry</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="n">title_en</span> <span class="o">=</span> <span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">"TITLE_EN"</span><span class="p">]</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="n">entry</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="n">unit</span> <span class="o">=</span> <span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">"UNIT"</span><span class="p">]</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="n">entry</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="n">title_cell</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"``</span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s2">``"</span> <span class="k">if</span> <span class="n">title</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="n">title_en_cell</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"``</span><span class="si">{</span><span class="n">title_en</span><span class="si">}</span><span class="s2">``"</span> <span class="k">if</span> <span class="n">title_en</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="n">unit_cell</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"``</span><span class="si">{</span><span class="n">unit</span><span class="si">}</span><span class="s2">``"</span> <span class="k">if</span> <span class="n">unit</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="k">if</span> <span class="n">entry</span> <span class="ow">and</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"UNIT_DEPENDS_ON_MODEL"</span><span class="p">]:</span>
+            <span class="n">unit_cell</span> <span class="o">=</span> <span class="p">(</span><span class="n">unit_cell</span> <span class="o">+</span> <span class="s2">" "</span> <span class="k">if</span> <span class="n">unit_cell</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"(model setting)"</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   * - ``</span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">``</span><span class="se">\n</span><span class="s2">     - </span><span class="si">{</span><span class="n">title_cell</span><span class="si">}</span><span class="se">\n</span><span class="s2">     - </span><span class="si">{</span><span class="n">title_en_cell</span><span class="si">}</span><span class="se">\n</span><span class="s2">     - </span><span class="si">{</span><span class="n">unit_cell</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -176,31 +183,31 @@ def build_new_rows(rows_text, section_name):
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>replacements = []
-sections_matched = 0
-rows_total = 0
-rows_described = 0
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">replacements</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">sections_matched</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">rows_total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">rows_described</span> <span class="o">=</span> <span class="mi">0</span>
 
-for i, m in enumerate(matches):
-    start = m.end()
-    end = matches[i + 1].start() if i + 1 &lt; len(matches) else len(rst_text)
-    section_name = m.group("name").strip()
-    section_text = rst_text[start:end]
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">matches</span><span class="p">):</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">end</span><span class="p">()</span>
+    <span class="n">end</span> <span class="o">=</span> <span class="n">matches</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">start</span><span class="p">()</span> <span class="k">if</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span> <span class="k">else</span> <span class="nb">len</span><span class="p">(</span><span class="n">rst_text</span><span class="p">)</span>
+    <span class="n">section_name</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="n">section_text</span> <span class="o">=</span> <span class="n">rst_text</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">]</span>
 
-    rb = result_block_pat.search(section_text)
-    if not rb:
-        continue
-    sections_matched += 1
+    <span class="n">rb</span> <span class="o">=</span> <span class="n">result_block_pat</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">section_text</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">rb</span><span class="p">:</span>
+        <span class="k">continue</span>
+    <span class="n">sections_matched</span> <span class="o">+=</span> <span class="mi">1</span>
 
-    props = row_pat.findall(rb.group(3))
-    rows_total += len(props)
-    rows_described += sum(1 for p in props if f"{section_name}~{p}" in desc_map)
+    <span class="n">props</span> <span class="o">=</span> <span class="n">row_pat</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">rb</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+    <span class="n">rows_total</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">props</span><span class="p">)</span>
+    <span class="n">rows_described</span> <span class="o">+=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">props</span> <span class="k">if</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">section_name</span><span class="si">}</span><span class="s2">~</span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">desc_map</span><span class="p">)</span>
 
-    new_block = rb.group(1) + build_new_header(rb.group(2)) + build_new_rows(rb.group(3), section_name)
-    replacements.append((start + rb.start(), start + rb.end(), new_block))
+    <span class="n">new_block</span> <span class="o">=</span> <span class="n">rb</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">build_new_header</span><span class="p">(</span><span class="n">rb</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="o">+</span> <span class="n">build_new_rows</span><span class="p">(</span><span class="n">rb</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">section_name</span><span class="p">)</span>
+    <span class="n">replacements</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">start</span> <span class="o">+</span> <span class="n">rb</span><span class="o">.</span><span class="n">start</span><span class="p">(),</span> <span class="n">start</span> <span class="o">+</span> <span class="n">rb</span><span class="o">.</span><span class="n">end</span><span class="p">(),</span> <span class="n">new_block</span><span class="p">))</span>
 
-print(f"{sections_matched} object-type sections widened, "
-      f"{rows_described}/{rows_total} result-property rows matched a description ({rows_described / rows_total:.1%})")
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">sections_matched</span><span class="si">}</span><span class="s2"> object-type sections widened, "</span>
+      <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">rows_described</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">rows_total</span><span class="si">}</span><span class="s2"> result-property rows matched a description (</span><span class="si">{</span><span class="n">rows_described</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">rows_total</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -216,15 +223,15 @@ print(f"{sections_matched} object-type sections widened, "
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>parts = []
-cursor = 0
-for start, end, new_block in replacements:
-    parts.append(rst_text[cursor:start])
-    parts.append(new_block)
-    cursor = end
-parts.append(rst_text[cursor:])
-new_rst_text = "".join(parts)
-len(new_rst_text)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">cursor</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">new_block</span> <span class="ow">in</span> <span class="n">replacements</span><span class="p">:</span>
+    <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rst_text</span><span class="p">[</span><span class="n">cursor</span><span class="p">:</span><span class="n">start</span><span class="p">])</span>
+    <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">new_block</span><span class="p">)</span>
+    <span class="n">cursor</span> <span class="o">=</span> <span class="n">end</span>
+<span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rst_text</span><span class="p">[</span><span class="n">cursor</span><span class="p">:])</span>
+<span class="n">new_rst_text</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">new_rst_text</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -245,26 +252,26 @@ len(new_rst_text)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>OLD_NOTE_TAIL = "Result properties are listed by name only."
-NEW_NOTE_TAIL = (
-    "Result properties additionally list a German and English Description and the Standard Physical Unit "
-    "where known, from SIR 3S's data point catalog (Common/SirDB-90-15.xml of the SIR 3S installation; "
-    "wrong English titles corrected by hand, see result_props_descriptions.ipynb). Units marked "
-    "(model setting) follow the model's input units (GeneralSection properties Idqm for flow, Idph for pressure) - "
-    "the unit given there is only an example, from SIR 3S's test models.\n"
-    "   Use :meth:`sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_result_file_properties` "
-    "to check what physical units were actually used in your local calculation, which can deviate "
-    "from the standard physical units here."
-)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">OLD_NOTE_TAIL</span> <span class="o">=</span> <span class="s2">"Result properties are listed by name only."</span>
+<span class="n">NEW_NOTE_TAIL</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"Result properties additionally list a German and English Description and the Standard Physical Unit "</span>
+    <span class="s2">"where known, from SIR 3S's data point catalog (Common/SirDB-90-15.xml of the SIR 3S installation; "</span>
+    <span class="s2">"wrong English titles corrected by hand, see result_props_descriptions.ipynb). Units marked "</span>
+    <span class="s2">"(model setting) follow the model's input units (GeneralSection properties Idqm for flow, Idph for pressure) - "</span>
+    <span class="s2">"the unit given there is only an example, from SIR 3S's test models.</span><span class="se">\n</span><span class="s2">"</span>
+    <span class="s2">"   Use :meth:`sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_result_file_properties` "</span>
+    <span class="s2">"to check what physical units were actually used in your local calculation, which can deviate "</span>
+    <span class="s2">"from the standard physical units here."</span>
+<span class="p">)</span>
 
-PRECEDENCE = ("The German descriptions always take precedence - the English ones are translations; those "
-              "corrected by hand are marked (unsure translation).")
+<span class="n">PRECEDENCE</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"The German descriptions always take precedence - the English ones are translations; those "</span>
+              <span class="s2">"corrected by hand are marked (unsure translation)."</span><span class="p">)</span>
 
-assert OLD_NOTE_TAIL in new_rst_text, "Expected preamble sentence not found - has the source note changed?"
-assert new_rst_text.count(".. note:: ") == 1, "Expected exactly one note"
-new_rst_text = new_rst_text.replace(".. note:: ", ".. note:: " + PRECEDENCE + "\n   ", 1)
-new_rst_text = new_rst_text.replace(OLD_NOTE_TAIL, NEW_NOTE_TAIL, 1)
-print("Preamble note updated.")
+<span class="k">assert</span> <span class="n">OLD_NOTE_TAIL</span> <span class="ow">in</span> <span class="n">new_rst_text</span><span class="p">,</span> <span class="s2">"Expected preamble sentence not found - has the source note changed?"</span>
+<span class="k">assert</span> <span class="n">new_rst_text</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">".. note:: "</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"Expected exactly one note"</span>
+<span class="n">new_rst_text</span> <span class="o">=</span> <span class="n">new_rst_text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">".. note:: "</span><span class="p">,</span> <span class="s2">".. note:: "</span> <span class="o">+</span> <span class="n">PRECEDENCE</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">   "</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">new_rst_text</span> <span class="o">=</span> <span class="n">new_rst_text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">OLD_NOTE_TAIL</span><span class="p">,</span> <span class="n">NEW_NOTE_TAIL</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Preamble note updated."</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -284,50 +291,50 @@ Preamble note updated.
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>categories = json.loads((output_dir / "object_type_categories.json").read_text(encoding="utf-8"))
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">categories</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">output_dir</span> <span class="o">/</span> <span class="s2">"object_type_categories.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
 
-CATEGORY_LABELS = {
-    "node": "Node",
-    "connecting_element": "Connecting element (two end nodes)",
-    "four_end_node_element": "Connecting element with four end nodes",
-    "bypass_element": "Bypass element (one end node)",
-    "table": "Table",
-    "table_row": "Table row",
-    "signal_model_element": "Signal model element",
-    "signal_model_connection": "Signal model connection line",
-    "graphical_object": "Graphical object",
-    "container_or_block": "Container or block element",
-    "attached_element": "Element attached to another network element",
-    "sub_record": "Sub-record of another element",
-    "settings": "Model-wide settings",
-    "reference_data": "Reference data (referenced by other elements)",
-    "not_insertable": "Not insertable (no SIR 3S table behind this object type)",
-    "unknown": "Unknown",
-}
+<span class="n">CATEGORY_LABELS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"node"</span><span class="p">:</span> <span class="s2">"Node"</span><span class="p">,</span>
+    <span class="s2">"connecting_element"</span><span class="p">:</span> <span class="s2">"Connecting element (two end nodes)"</span><span class="p">,</span>
+    <span class="s2">"four_end_node_element"</span><span class="p">:</span> <span class="s2">"Connecting element with four end nodes"</span><span class="p">,</span>
+    <span class="s2">"bypass_element"</span><span class="p">:</span> <span class="s2">"Bypass element (one end node)"</span><span class="p">,</span>
+    <span class="s2">"table"</span><span class="p">:</span> <span class="s2">"Table"</span><span class="p">,</span>
+    <span class="s2">"table_row"</span><span class="p">:</span> <span class="s2">"Table row"</span><span class="p">,</span>
+    <span class="s2">"signal_model_element"</span><span class="p">:</span> <span class="s2">"Signal model element"</span><span class="p">,</span>
+    <span class="s2">"signal_model_connection"</span><span class="p">:</span> <span class="s2">"Signal model connection line"</span><span class="p">,</span>
+    <span class="s2">"graphical_object"</span><span class="p">:</span> <span class="s2">"Graphical object"</span><span class="p">,</span>
+    <span class="s2">"container_or_block"</span><span class="p">:</span> <span class="s2">"Container or block element"</span><span class="p">,</span>
+    <span class="s2">"attached_element"</span><span class="p">:</span> <span class="s2">"Element attached to another network element"</span><span class="p">,</span>
+    <span class="s2">"sub_record"</span><span class="p">:</span> <span class="s2">"Sub-record of another element"</span><span class="p">,</span>
+    <span class="s2">"settings"</span><span class="p">:</span> <span class="s2">"Model-wide settings"</span><span class="p">,</span>
+    <span class="s2">"reference_data"</span><span class="p">:</span> <span class="s2">"Reference data (referenced by other elements)"</span><span class="p">,</span>
+    <span class="s2">"not_insertable"</span><span class="p">:</span> <span class="s2">"Not insertable (no SIR 3S table behind this object type)"</span><span class="p">,</span>
+    <span class="s2">"unknown"</span><span class="p">:</span> <span class="s2">"Unknown"</span><span class="p">,</span>
+<span class="p">}</span>
 
-def meth(qualified_name):
-    # shown with its class (SIR3S_Model/SIR3S_View), so it's clear which one to call it on
-    return f":meth:`{qualified_name} &lt;sir3stoolkit.core.wrapper.{qualified_name}&gt;`"
+<span class="k">def</span><span class="w"> </span><span class="nf">meth</span><span class="p">(</span><span class="n">qualified_name</span><span class="p">):</span>
+    <span class="c1"># shown with its class (SIR3S_Model/SIR3S_View), so it's clear which one to call it on</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">":meth:`</span><span class="si">{</span><span class="n">qualified_name</span><span class="si">}</span><span class="s2"> &lt;sir3stoolkit.core.wrapper.</span><span class="si">{</span><span class="n">qualified_name</span><span class="si">}</span><span class="s2">&gt;`"</span>
 
-def table_code(object_type_name):
-    return f"``{categories[object_type_name]['table_name'] or object_type_name}``"
+<span class="k">def</span><span class="w"> </span><span class="nf">table_code</span><span class="p">(</span><span class="n">object_type_name</span><span class="p">):</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"``</span><span class="si">{</span><span class="n">categories</span><span class="p">[</span><span class="n">object_type_name</span><span class="p">][</span><span class="s1">'table_name'</span><span class="p">]</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">object_type_name</span><span class="si">}</span><span class="s2">``"</span>
 
-def build_category_line(object_type_name):
-    entry = categories[object_type_name]
-    label = CATEGORY_LABELS[entry["category"]]
-    if "row_type" in entry:
-        label += f" (rows: {table_code(entry['row_type'])})"
-    if "table_type" in entry:
-        label += f" of {table_code(entry['table_type'])}"
-    if entry["create_with"]:
-        label += " - create with " + ", ".join(meth(m) for m in entry["create_with"])
-    if entry["category"] == "table":
-        label += f", add rows with {meth('SIR3S_Model.AddTableRow')}"
-    if entry["category"] == "four_end_node_element":
-        label += f", read its end nodes with {meth('SIR3S_Model.GetEndNodes')}"
-    return f"Object Category: {label}"
+<span class="k">def</span><span class="w"> </span><span class="nf">build_category_line</span><span class="p">(</span><span class="n">object_type_name</span><span class="p">):</span>
+    <span class="n">entry</span> <span class="o">=</span> <span class="n">categories</span><span class="p">[</span><span class="n">object_type_name</span><span class="p">]</span>
+    <span class="n">label</span> <span class="o">=</span> <span class="n">CATEGORY_LABELS</span><span class="p">[</span><span class="n">entry</span><span class="p">[</span><span class="s2">"category"</span><span class="p">]]</span>
+    <span class="k">if</span> <span class="s2">"row_type"</span> <span class="ow">in</span> <span class="n">entry</span><span class="p">:</span>
+        <span class="n">label</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">" (rows: </span><span class="si">{</span><span class="n">table_code</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">'row_type'</span><span class="p">])</span><span class="si">}</span><span class="s2">)"</span>
+    <span class="k">if</span> <span class="s2">"table_type"</span> <span class="ow">in</span> <span class="n">entry</span><span class="p">:</span>
+        <span class="n">label</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">" of </span><span class="si">{</span><span class="n">table_code</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">'table_type'</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">if</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"create_with"</span><span class="p">]:</span>
+        <span class="n">label</span> <span class="o">+=</span> <span class="s2">" - create with "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">meth</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"create_with"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"category"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"table"</span><span class="p">:</span>
+        <span class="n">label</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">", add rows with </span><span class="si">{</span><span class="n">meth</span><span class="p">(</span><span class="s1">'SIR3S_Model.AddTableRow'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">if</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"category"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"four_end_node_element"</span><span class="p">:</span>
+        <span class="n">label</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">", read its end nodes with </span><span class="si">{</span><span class="n">meth</span><span class="p">(</span><span class="s1">'SIR3S_Model.GetEndNodes'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"Object Category: </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">"</span>
 
-build_category_line("Pipe"), build_category_line("PipeTable")
+<span class="n">build_category_line</span><span class="p">(</span><span class="s2">"Pipe"</span><span class="p">),</span> <span class="n">build_category_line</span><span class="p">(</span><span class="s2">"PipeTable"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -337,29 +344,29 @@ build_category_line("Pipe"), build_category_line("PipeTable")
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-(&#39;Object Category: Connecting element (two end nodes) - create with :meth:`SIR3S_Model.AddNewPipe &lt;sir3stoolkit.core.wrapper.SIR3S_Model.AddNewPipe&gt;`&#39;,
- &#39;Object Category: Table (rows: ``DTRO_ROWD``) - create with :meth:`SIR3S_Model.InsertElement &lt;sir3stoolkit.core.wrapper.SIR3S_Model.InsertElement&gt;`, add rows with :meth:`SIR3S_Model.AddTableRow &lt;sir3stoolkit.core.wrapper.SIR3S_Model.AddTableRow&gt;`&#39;)
+('Object Category: Connecting element (two end nodes) - create with :meth:`SIR3S_Model.AddNewPipe &lt;sir3stoolkit.core.wrapper.SIR3S_Model.AddNewPipe&gt;`',
+ 'Object Category: Table (rows: ``DTRO_ROWD``) - create with :meth:`SIR3S_Model.InsertElement &lt;sir3stoolkit.core.wrapper.SIR3S_Model.InsertElement&gt;`, add rows with :meth:`SIR3S_Model.AddTableRow &lt;sir3stoolkit.core.wrapper.SIR3S_Model.AddTableRow&gt;`')
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>object_type_line_pat = re.compile(r"^Object Type: ``(?P&lt;name&gt;[^`]+)``\r?\n", re.MULTILINE)
-labelled = []
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">object_type_line_pat</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^Object Type: ``(?P&lt;name&gt;[^`]+)``\r?\n"</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">MULTILINE</span><span class="p">)</span>
+<span class="n">labelled</span> <span class="o">=</span> <span class="p">[]</span>
 
-def add_category_line(m):
-    labelled.append(m.group("name"))
-    return m.group(0) + "\n" + build_category_line(m.group("name")) + "\n"
+<span class="k">def</span><span class="w"> </span><span class="nf">add_category_line</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+    <span class="n">labelled</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"name"</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">build_category_line</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"name"</span><span class="p">))</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
 
-new_rst_text = object_type_line_pat.sub(add_category_line, new_rst_text)
+<span class="n">new_rst_text</span> <span class="o">=</span> <span class="n">object_type_line_pat</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">add_category_line</span><span class="p">,</span> <span class="n">new_rst_text</span><span class="p">)</span>
 
-assert len(labelled) == len(set(labelled)), "An object type has more than one section"
-assert set(labelled) == set(categories), (
-    f"Sections without category: {sorted(set(labelled) - set(categories))}, "
-    f"categories without section: {sorted(set(categories) - set(labelled))}"
-)
-print(f"{len(labelled)} object-type sections labelled")
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">labelled</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">labelled</span><span class="p">)),</span> <span class="s2">"An object type has more than one section"</span>
+<span class="k">assert</span> <span class="nb">set</span><span class="p">(</span><span class="n">labelled</span><span class="p">)</span> <span class="o">==</span> <span class="nb">set</span><span class="p">(</span><span class="n">categories</span><span class="p">),</span> <span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"Sections without category: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">labelled</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">set</span><span class="p">(</span><span class="n">categories</span><span class="p">))</span><span class="si">}</span><span class="s2">, "</span>
+    <span class="sa">f</span><span class="s2">"categories without section: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">categories</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">set</span><span class="p">(</span><span class="n">labelled</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">labelled</span><span class="p">)</span><span class="si">}</span><span class="s2"> object-type sections labelled"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -376,16 +383,16 @@ print(f"{len(labelled)} object-type sections labelled")
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>NOTE_ANCHOR = "which can deviate from the standard physical units here."
-CATEGORY_NOTE = (
-    "\n   Each object type lists its Object Category - determined via the Toolkit API where possible, by hand "
-    "otherwise, Unknown where neither was certain - and the toolkit method to create it, where one was shown to "
-    "create a real instance of it (see object_types_categories.ipynb)."
-)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">NOTE_ANCHOR</span> <span class="o">=</span> <span class="s2">"which can deviate from the standard physical units here."</span>
+<span class="n">CATEGORY_NOTE</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"</span><span class="se">\n</span><span class="s2">   Each object type lists its Object Category - determined via the Toolkit API where possible, by hand "</span>
+    <span class="s2">"otherwise, Unknown where neither was certain - and the toolkit method to create it, where one was shown to "</span>
+    <span class="s2">"create a real instance of it (see object_types_categories.ipynb)."</span>
+<span class="p">)</span>
 
-assert new_rst_text.count(NOTE_ANCHOR) == 1, "Expected preamble sentence not found - has the note changed?"
-new_rst_text = new_rst_text.replace(NOTE_ANCHOR, NOTE_ANCHOR + CATEGORY_NOTE, 1)
-print("Preamble note extended.")
+<span class="k">assert</span> <span class="n">new_rst_text</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">NOTE_ANCHOR</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"Expected preamble sentence not found - has the note changed?"</span>
+<span class="n">new_rst_text</span> <span class="o">=</span> <span class="n">new_rst_text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">NOTE_ANCHOR</span><span class="p">,</span> <span class="n">NOTE_ANCHOR</span> <span class="o">+</span> <span class="n">CATEGORY_NOTE</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Preamble note extended."</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -404,9 +411,9 @@ Preamble note extended.
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>out_path = output_dir / "object_types_props_results_snippet_global_mapped_with_descriptions.rst"
-out_path.write_text(new_rst_text, encoding="utf-8")
-print(f"Wrote {out_path}")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">out_path</span> <span class="o">=</span> <span class="n">output_dir</span> <span class="o">/</span> <span class="s2">"object_types_props_results_snippet_global_mapped_with_descriptions.rst"</span>
+<span class="n">out_path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">new_rst_text</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Wrote </span><span class="si">{</span><span class="n">out_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -422,44 +429,44 @@ Wrote C:\Users\aUsername\3S\sir3stoolkit\docs\source\tutorials\SIR3S_Model_Mantl
 <section id="Write-the-object-type-reference-(JSON)">
 <h2>Write the object type reference (JSON)<a class="headerlink" href="#Write-the-object-type-reference-(JSON)" title="Link to this heading"></a></h2>
 <p>The same content as the RST, per <code class="docutils literal notranslate"><span class="pre">ObjectTypes</span></code> member name: <code class="docutils literal notranslate"><span class="pre">table_name</span></code> (<code class="docutils literal notranslate"><span class="pre">None</span></code> for the three types without one), <code class="docutils literal notranslate"><span class="pre">category</span></code>, <code class="docutils literal notranslate"><span class="pre">create_with</span></code>, <code class="docutils literal notranslate"><span class="pre">row_type</span></code>/<code class="docutils literal notranslate"><span class="pre">table_type</span></code> (tables and their rows), <code class="docutils literal notranslate"><span class="pre">insertable_in</span></code>, <code class="docutils literal notranslate"><span class="pre">number_of_end_nodes</span></code> (how many end nodes <code class="docutils literal notranslate"><span class="pre">GetEndNodes</span></code> returns, <code class="docutils literal notranslate"><span class="pre">0</span></code> for types without), <code class="docutils literal notranslate"><span class="pre">properties</span></code> (name -&gt; value type) and <code class="docutils literal notranslate"><span class="pre">result_properties</span></code> (name -&gt; <code class="docutils literal notranslate"><span class="pre">description</span></code> (German title), <code class="docutils literal notranslate"><span class="pre">description_en</span></code>, <code class="docutils literal notranslate"><span class="pre">long_description</span></code>, <code class="docutils literal notranslate"><span class="pre">long_description_en</span></code>, <code class="docutils literal notranslate"><span class="pre">unit</span></code>
-(standard unit; only an example where <code class="docutils literal notranslate"><span class="pre">unit_depends_on_model</span></code>), <code class="docutils literal notranslate"><span class="pre">unit_depends_on_model</span></code>, <code class="docutils literal notranslate"><span class="pre">unit_placeholder</span></code> (the catalog’s placeholder, e.g. <code class="docutils literal notranslate"><span class="pre">[IDPH,4]</span></code>, where <code class="docutils literal notranslate"><span class="pre">unit_depends_on_model</span></code>); <code class="docutils literal notranslate"><span class="pre">None</span></code> where unknown). Properties and result-property names are read back from the source RST’s tables, so the JSON can’t list anything the RST doesn’t. JSON has no comments, so the RST’s preamble note goes in as data: <code class="docutils literal notranslate"><span class="pre">{&quot;notice&quot;:</span> <span class="pre">[...],</span> <span class="pre">&quot;object_types&quot;:</span> <span class="pre">{...}}</span></code>, the notice taken from the RST itself
+(standard unit; only an example where <code class="docutils literal notranslate"><span class="pre">unit_depends_on_model</span></code>), <code class="docutils literal notranslate"><span class="pre">unit_depends_on_model</span></code>, <code class="docutils literal notranslate"><span class="pre">unit_placeholder</span></code> (the catalog’s placeholder, e.g. <code class="docutils literal notranslate"><span class="pre">[IDPH,4]</span></code>, where <code class="docutils literal notranslate"><span class="pre">unit_depends_on_model</span></code>); <code class="docutils literal notranslate"><span class="pre">None</span></code> where unknown). Properties and result-property names are read back from the source RST’s tables, so the JSON can’t list anything the RST doesn’t. JSON has no comments, so the RST’s preamble note goes in as data: <code class="docutils literal notranslate"><span class="pre">{"notice":</span> <span class="pre">[...],</span> <span class="pre">"object_types":</span> <span class="pre">{...}}</span></code>, the notice taken from the RST itself
 (<code class="docutils literal notranslate"><span class="pre">:meth:</span></code> markup reduced to the plain name).</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>section_pat = re.compile(r"^Object Type: ``(?P&lt;name&gt;[^`]+)``\n(?P&lt;body&gt;.*?)(?=^[^\n]+\n\^{3,}\n|\Z)",
-                         re.MULTILINE | re.DOTALL)
-# value types can contain a backtick themselves (dictionary`2, nullable`1)
-property_row_pat = re.compile(r"^   \* - ``([^`]+)``\n     - ``(.+)``$", re.MULTILINE)
-result_row_pat = re.compile(r"^   \* - ``([^`]+)``", re.MULTILINE)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">section_pat</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^Object Type: ``(?P&lt;name&gt;[^`]+)``\n(?P&lt;body&gt;.*?)(?=^[^\n]+\n\^{3,}\n|\Z)"</span><span class="p">,</span>
+                         <span class="n">re</span><span class="o">.</span><span class="n">MULTILINE</span> <span class="o">|</span> <span class="n">re</span><span class="o">.</span><span class="n">DOTALL</span><span class="p">)</span>
+<span class="c1"># value types can contain a backtick themselves (dictionary`2, nullable`1)</span>
+<span class="n">property_row_pat</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^   \* - ``([^`]+)``\n     - ``(.+)``$"</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">MULTILINE</span><span class="p">)</span>
+<span class="n">result_row_pat</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^   \* - ``([^`]+)``"</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">MULTILINE</span><span class="p">)</span>
 
-def description_and_unit(table_name, result_property):
-    entry = desc_map.get(f"{table_name}~{result_property}") or {}
-    text = lambda key: (entry.get(key) or "").strip() or None
-    return {"description": text("TITLE"),
-            "description_en": text("TITLE_EN"),
-            "long_description": text("DESCRIPTION"),
-            "long_description_en": text("DESCRIPTION_EN"),
-            "unit": text("UNIT"),
-            "unit_depends_on_model": entry.get("UNIT_DEPENDS_ON_MODEL") if entry else None,
-            "unit_placeholder": text("UNIT_PLACEHOLDER")}
+<span class="k">def</span><span class="w"> </span><span class="nf">description_and_unit</span><span class="p">(</span><span class="n">table_name</span><span class="p">,</span> <span class="n">result_property</span><span class="p">):</span>
+    <span class="n">entry</span> <span class="o">=</span> <span class="n">desc_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">table_name</span><span class="si">}</span><span class="s2">~</span><span class="si">{</span><span class="n">result_property</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">key</span><span class="p">:</span> <span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">or</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"description"</span><span class="p">:</span> <span class="n">text</span><span class="p">(</span><span class="s2">"TITLE"</span><span class="p">),</span>
+            <span class="s2">"description_en"</span><span class="p">:</span> <span class="n">text</span><span class="p">(</span><span class="s2">"TITLE_EN"</span><span class="p">),</span>
+            <span class="s2">"long_description"</span><span class="p">:</span> <span class="n">text</span><span class="p">(</span><span class="s2">"DESCRIPTION"</span><span class="p">),</span>
+            <span class="s2">"long_description_en"</span><span class="p">:</span> <span class="n">text</span><span class="p">(</span><span class="s2">"DESCRIPTION_EN"</span><span class="p">),</span>
+            <span class="s2">"unit"</span><span class="p">:</span> <span class="n">text</span><span class="p">(</span><span class="s2">"UNIT"</span><span class="p">),</span>
+            <span class="s2">"unit_depends_on_model"</span><span class="p">:</span> <span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"UNIT_DEPENDS_ON_MODEL"</span><span class="p">)</span> <span class="k">if</span> <span class="n">entry</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">"unit_placeholder"</span><span class="p">:</span> <span class="n">text</span><span class="p">(</span><span class="s2">"UNIT_PLACEHOLDER"</span><span class="p">)}</span>
 
-reference = {}
-for m in section_pat.finditer(rst_text):
-    name = m.group("name")
-    properties_text, _, results_text = m.group("body").partition("Result Properties\n")
-    entry = {key: value for key, value in categories[name].items() if key != "source"}
-    entry["properties"] = dict(property_row_pat.findall(properties_text))
-    entry["result_properties"] = {p: description_and_unit(entry["table_name"], p)
-                                  for p in result_row_pat.findall(results_text)}
-    reference[name] = entry
+<span class="n">reference</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">section_pat</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="n">rst_text</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span>
+    <span class="n">properties_text</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">results_text</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"body"</span><span class="p">)</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"Result Properties</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">entry</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">categories</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">key</span> <span class="o">!=</span> <span class="s2">"source"</span><span class="p">}</span>
+    <span class="n">entry</span><span class="p">[</span><span class="s2">"properties"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">property_row_pat</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">properties_text</span><span class="p">))</span>
+    <span class="n">entry</span><span class="p">[</span><span class="s2">"result_properties"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">p</span><span class="p">:</span> <span class="n">description_and_unit</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">"table_name"</span><span class="p">],</span> <span class="n">p</span><span class="p">)</span>
+                                  <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">result_row_pat</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">results_text</span><span class="p">)}</span>
+    <span class="n">reference</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">entry</span>
 
-assert set(reference) == set(categories), sorted(set(reference) ^ set(categories))
-n_properties = sum(len(e["properties"]) for e in reference.values())
-n_results = sum(len(e["result_properties"]) for e in reference.values())
-assert n_results == rows_total, (n_results, rows_total)
-print(f"{len(reference)} object types, {n_properties} properties, {n_results} result properties")
+<span class="k">assert</span> <span class="nb">set</span><span class="p">(</span><span class="n">reference</span><span class="p">)</span> <span class="o">==</span> <span class="nb">set</span><span class="p">(</span><span class="n">categories</span><span class="p">),</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">reference</span><span class="p">)</span> <span class="o">^</span> <span class="nb">set</span><span class="p">(</span><span class="n">categories</span><span class="p">))</span>
+<span class="n">n_properties</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">e</span><span class="p">[</span><span class="s2">"properties"</span><span class="p">])</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">reference</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+<span class="n">n_results</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">e</span><span class="p">[</span><span class="s2">"result_properties"</span><span class="p">])</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">reference</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+<span class="k">assert</span> <span class="n">n_results</span> <span class="o">==</span> <span class="n">rows_total</span><span class="p">,</span> <span class="p">(</span><span class="n">n_results</span><span class="p">,</span> <span class="n">rows_total</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">reference</span><span class="p">)</span><span class="si">}</span><span class="s2"> object types, </span><span class="si">{</span><span class="n">n_properties</span><span class="si">}</span><span class="s2"> properties, </span><span class="si">{</span><span class="n">n_results</span><span class="si">}</span><span class="s2"> result properties"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -475,15 +482,15 @@ print(f"{len(reference)} object types, {n_properties} properties, {n_results} re
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>note_match = re.search(r"^\.\. note:: (?P&lt;first&gt;.*)\n(?P&lt;rest&gt;(?:   .*\n)*)", new_rst_text, re.MULTILINE)
-notice = [note_match.group("first")] + [line.strip() for line in note_match.group("rest").splitlines()]
-notice = [re.sub(r":meth:`([^`]+)`", r"\1", line) for line in notice]
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">note_match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^\.\. note:: (?P&lt;first&gt;.*)\n(?P&lt;rest&gt;(?:   .*\n)*)"</span><span class="p">,</span> <span class="n">new_rst_text</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">MULTILINE</span><span class="p">)</span>
+<span class="n">notice</span> <span class="o">=</span> <span class="p">[</span><span class="n">note_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"first"</span><span class="p">)]</span> <span class="o">+</span> <span class="p">[</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">note_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"rest"</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()]</span>
+<span class="n">notice</span> <span class="o">=</span> <span class="p">[</span><span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">":meth:`([^`]+)`"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"\1"</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">notice</span><span class="p">]</span>
 
-reference_path = output_dir / "object_type_reference.json"
-reference_json = {"notice": notice, "object_types": dict(sorted(reference.items()))}
-reference_path.write_text(json.dumps(reference_json, indent=1, ensure_ascii=False) + "\n",
-                          encoding="utf-8")
-print(f"Wrote {reference_path}")
+<span class="n">reference_path</span> <span class="o">=</span> <span class="n">output_dir</span> <span class="o">/</span> <span class="s2">"object_type_reference.json"</span>
+<span class="n">reference_json</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"notice"</span><span class="p">:</span> <span class="n">notice</span><span class="p">,</span> <span class="s2">"object_types"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">reference</span><span class="o">.</span><span class="n">items</span><span class="p">()))}</span>
+<span class="n">reference_path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">reference_json</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                          <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Wrote </span><span class="si">{</span><span class="n">reference_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>

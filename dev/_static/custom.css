@@ -1,0 +1,167 @@
+/* Rendering of the tutorial notebooks (nbsphinx) - loaded via html_css_files in conf.py. */
+
+/* No "In [n]:" / "Out[n]:" prompt column: gives the cells the full width of the page. */
+div.nbinput.container div.prompt,
+div.nboutput.container div.prompt {
+    display: none;
+}
+
+/* Code cells: neutral grey box (background from pygments_style in conf.py) with the RTD border color. */
+div.nbinput.container div.input_area {
+    border: 1px solid #e1e4e5;
+    border-radius: 2px;
+}
+
+/* Outputs: slightly indented, so they read as belonging to the cell above. */
+div.nboutput.container div.output_area {
+    padding-left: 12px;
+}
+
+/* Space between a cell and the following text or heading (nbsphinx has hardly any). A heading starts
+   a new <section>, so the last cell of a section gets the space at its bottom. */
+div.nbinput.container + :not(.nbinput):not(.nboutput),
+div.nboutput.container + :not(.nbinput):not(.nboutput) {
+    margin-top: 1.5em;
+}
+div.nbinput.container:last-child,
+div.nboutput.container:last-child {
+    margin-bottom: 1.5em;
+}
+
+/* stderr (the toolkit's log messages): no pink background, muted text with a grey bar on the left,
+   long logs scroll instead of taking up the page. */
+div.nboutput.container div.output_area.stderr {
+    background: none;
+    border-left: 3px solid #d0d4d7;
+    color: #6a6f73;
+    max-height: 20em;
+    overflow-y: auto;
+}
+
+div.nboutput.container div.output_area.stderr pre {
+    font-size: 11px;
+}
+
+/* Logs with warnings/errors (class set by custom.js): amber bar. */
+div.nboutput.container div.output_area.stderr.nb-log-problems {
+    border-left-color: #e0a030;
+}
+
+/* Collapsed logs (custom.js). */
+details.nb-log > summary {
+    cursor: pointer;
+    font-size: 12px;
+    color: #6a6f73;
+    padding: 2px 0;
+}
+details.nb-log > summary:hover {
+    color: #2980b9;
+}
+
+/* Notebook pages are wider than RTD's 800px, DataFrames need the room. */
+.wy-nav-content:has(div.nbinput) {
+    max-width: 1100px;
+}
+
+/* DataFrames: smaller font, long tables scroll with the header staying visible. */
+div.nboutput.container div.output_area.rendered_html {
+    max-height: 30em;
+    overflow: auto;
+}
+div.nboutput.container div.output_area.rendered_html table {
+    font-size: 12px;
+}
+div.nboutput.container div.output_area.rendered_html thead th {
+    position: sticky;
+    top: 0;
+    background: #fff;
+}
+
+/* Names in code linked to the API documentation (sphinx-codeautolink): keep the syntax highlighting
+   colors, mark them with a dotted underline only. */
+.highlight a.sphinx-codeautolink-a,
+.highlight a.sphinx-codeautolink-a:visited {
+    color: inherit;
+    text-decoration: underline dotted #9aa5ad;
+    text-underline-offset: 2px;
+}
+
+/* Syntax highlighting: colors of VS Code's "Light+" theme. Base tokens from Pygments (pygments_style
+   'default' in conf.py, overridden here), function calls/classes/keyword arguments marked by custom.js. */
+.highlight .k, .highlight .kn, .highlight .kr { color: #af00db; font-weight: normal; }   /* import, for, return, def */
+.highlight .kc, .highlight .kd, .highlight .ow,
+.highlight .bp, .highlight .sa { color: #0000ff; font-weight: normal; }                   /* None, True, and, in, self, r"" */
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc,
+.highlight .sd, .highlight .se, .highlight .sh, .highlight .si, .highlight .sx,
+.highlight .dl { color: #a31515; font-style: normal; font-weight: normal; }              /* strings */
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo { color: #098658; }  /* numbers */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .ch, .highlight .cs { color: #008000; font-style: normal; }  /* comments */
+.highlight .n { color: #001080; }                                                        /* variables, attributes */
+.highlight .nb, .highlight .nf, .highlight .fm, .highlight .nd,
+.highlight .n.nb-call { color: #795e26; }                                                 /* functions, calls */
+.highlight .nc, .highlight .nn, .highlight .n.nb-class { color: #267f99; font-weight: normal; }  /* classes, modules */
+.highlight .n.nb-kwarg { color: #0070c1; font-style: italic; }                            /* keyword arguments */
+.highlight .o, .highlight .p { color: #000000; font-weight: normal; }                     /* operators, brackets */
+
+/* Docstring panel (custom.js): on notebook pages a panel on the right is always open, the page content
+   keeps the room for it (no reflow when it fills). Only on screens wide enough for both. */
+:root {
+    --nb-docpanel-width: min(560px, 34vw);
+}
+div.nbinput a.sphinx-codeautolink-a:hover,
+div.nbinput a.sphinx-codeautolink-a.nb-docpanel-active {
+    background: #e7f2fa;
+    text-decoration-color: #2980b9;
+}
+aside.nb-docpanel {
+    display: none;
+}
+@media (min-width: 1280px) {
+    html.nb-docpanel-page .wy-nav-content-wrap {
+        margin-right: var(--nb-docpanel-width);
+    }
+    aside.nb-docpanel {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: var(--nb-docpanel-width);
+        background: #fcfcfc;
+        border-left: 1px solid #e1e4e5;
+        z-index: 300;
+        display: flex;
+        flex-direction: column;
+    }
+}
+.nb-docpanel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    border-bottom: 1px solid #e1e4e5;
+    font-size: 90%;
+}
+.nb-docpanel-title {
+    font-weight: bold;
+    color: #404040;
+}
+.nb-docpanel-body {
+    overflow-y: auto;
+    padding: 16px;
+    font-size: 90%;
+}
+.nb-docpanel-hint {
+    color: #6a6f73;
+}
+
+/* Note at the top of every notebook page (nbsphinx_prolog in conf.py). */
+div.nb-prolog {
+    font-size: 90%;
+    color: #6a6f73;
+    border-left: 3px solid #2980b9;
+    padding: 4px 12px;
+    margin-bottom: 1.5em;
+}
+div.nb-prolog p {
+    margin: 0;
+}

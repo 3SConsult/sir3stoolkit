@@ -7,11 +7,13 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Result Property Descriptions from the SIR 3S Data Point Catalog &mdash; sir3stoolkit  documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=9c3e77be" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-codeautolink.css?v=b2176991" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=9421d89a" />
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
@@ -21,7 +23,7 @@
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
-      <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../../_static/copybutton.js?v=399867e4"></script>
       <script>let toggleHintShow = 'Click to show';</script>
       <script>let toggleHintHide = 'Click to hide';</script>
       <script>let toggleOpenOnPrint = 'true';</script>
@@ -30,6 +32,7 @@
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
       <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
       <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../../../../_static/custom.js?v=044e557b"></script>
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" /> 
@@ -96,7 +99,11 @@
   
            <div itemprop="articleBody">
              
-  <section id="Result-Property-Descriptions-from-the-SIR-3S-Data-Point-Catalog">
+  <div class="nb-prolog docutils container">
+<p>This tutorial is a Jupyter notebook, shown with its saved outputs. To run it yourself, download it with its
+models: <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">sir3stoolkit</span> <span class="pre">tutorials</span> <span class="pre">&lt;folder&gt;</span></code> (see <a class="reference internal" href="../../../../examples.html#tutorials-download-label"><span class="std std-ref">Getting the tutorials</span></a>).</p>
+</div>
+<section id="Result-Property-Descriptions-from-the-SIR-3S-Data-Point-Catalog">
 <h1>Result Property Descriptions from the SIR 3S Data Point Catalog<a class="headerlink" href="#Result-Property-Descriptions-from-the-SIR-3S-Data-Point-Catalog" title="Link to this heading"></a></h1>
 <p>SIR 3S describes every result property (data point) in its data point catalog, <code class="docutils literal notranslate"><span class="pre">Common\SirDB-90-15.xml</span></code> in the SIR 3S installation (<code class="docutils literal notranslate"><span class="pre">DATA_DPKT</span></code> entries - the same catalog SIR 3S copies into the <code class="docutils literal notranslate"><span class="pre">DPKT</span></code> table of a model): German and English title (<code class="docutils literal notranslate"><span class="pre">TITLE</span></code>, <code class="docutils literal notranslate"><span class="pre">TITLE_EN</span></code>), German and English long description (<code class="docutils literal notranslate"><span class="pre">DESCRIPTION</span></code>, <code class="docutils literal notranslate"><span class="pre">DESCRIPTION_EN</span></code>) and unit (<code class="docutils literal notranslate"><span class="pre">UNIT</span></code>). The titles SirCalc writes into a result file’s <code class="docutils literal notranslate"><span class="pre">.MX1</span></code> are the German <code class="docutils literal notranslate"><span class="pre">TITLE</span></code>s from this catalog, so no model has to be
 opened or calculated: this notebook only reads the XML (no Toolkit calls).</p>
@@ -113,17 +120,17 @@ opened or calculated: this notebook only reads the XML (no Toolkit calls).</p>
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>import json
-import re
-import xml.etree.ElementTree as ET
-from pathlib import Path
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xml.etree.ElementTree</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ET</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-SIRGRAF_DIR = Path(r"C:\3S\SIR 3S\SirGraf-90-15-00-24_Quebec-Upd2")
-CATALOG = SIRGRAF_DIR.parent / "Common" / "SirDB-90-15.xml"  # data point catalog of SIR 3S 90-15
+<span class="n">SIRGRAF_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="sa">r</span><span class="s2">"C:\3S\SIR 3S\SirGraf-90-15-00-24_Quebec-Upd2"</span><span class="p">)</span>
+<span class="n">CATALOG</span> <span class="o">=</span> <span class="n">SIRGRAF_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"Common"</span> <span class="o">/</span> <span class="s2">"SirDB-90-15.xml"</span>  <span class="c1"># data point catalog of SIR 3S 90-15</span>
 
-output_dir = (Path.cwd().resolve() / "output").resolve()
-output_dir.mkdir(parents=True, exist_ok=True)
-CATALOG, CATALOG.is_file()
+<span class="n">output_dir</span> <span class="o">=</span> <span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"output"</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+<span class="n">output_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">CATALOG</span><span class="p">,</span> <span class="n">CATALOG</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -133,7 +140,7 @@ CATALOG, CATALOG.is_file()
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-(WindowsPath(&#39;C:/3S/SIR 3S/Common/SirDB-90-15.xml&#39;), True)
+(WindowsPath('C:/3S/SIR 3S/Common/SirDB-90-15.xml'), True)
 </pre></div></div>
 </div>
 </section>
@@ -143,15 +150,15 @@ CATALOG, CATALOG.is_file()
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>catalog = {}
-for entry in ET.parse(CATALOG).getroot().iter("DATA_DPKT"):
-    fields = {tag: (entry.findtext(tag) or "").strip()
-              for tag in ["OBJTYPE", "ATTRTYPE", "TITLE", "TITLE_EN", "DESCRIPTION", "DESCRIPTION_EN", "UNIT"]}
-    key = f"{fields['OBJTYPE']}~{fields['ATTRTYPE']}"
-    assert key not in catalog, f"{key} twice in the catalog"
-    catalog[key] = fields
-print(f"{len(catalog)} data points in {CATALOG.name}")
-catalog["ROHR~DTTR"]
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">catalog</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">ET</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">CATALOG</span><span class="p">)</span><span class="o">.</span><span class="n">getroot</span><span class="p">()</span><span class="o">.</span><span class="n">iter</span><span class="p">(</span><span class="s2">"DATA_DPKT"</span><span class="p">):</span>
+    <span class="n">fields</span> <span class="o">=</span> <span class="p">{</span><span class="n">tag</span><span class="p">:</span> <span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">findtext</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+              <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"OBJTYPE"</span><span class="p">,</span> <span class="s2">"ATTRTYPE"</span><span class="p">,</span> <span class="s2">"TITLE"</span><span class="p">,</span> <span class="s2">"TITLE_EN"</span><span class="p">,</span> <span class="s2">"DESCRIPTION"</span><span class="p">,</span> <span class="s2">"DESCRIPTION_EN"</span><span class="p">,</span> <span class="s2">"UNIT"</span><span class="p">]}</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fields</span><span class="p">[</span><span class="s1">'OBJTYPE'</span><span class="p">]</span><span class="si">}</span><span class="s2">~</span><span class="si">{</span><span class="n">fields</span><span class="p">[</span><span class="s1">'ATTRTYPE'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">assert</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">catalog</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> twice in the catalog"</span>
+    <span class="n">catalog</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">fields</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">catalog</span><span class="p">)</span><span class="si">}</span><span class="s2"> data points in </span><span class="si">{</span><span class="n">CATALOG</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">catalog</span><span class="p">[</span><span class="s2">"ROHR~DTTR"</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
@@ -169,13 +176,13 @@ catalog["ROHR~DTTR"]
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-{&#39;OBJTYPE&#39;: &#39;ROHR&#39;,
- &#39;ATTRTYPE&#39;: &#39;DTTR&#39;,
- &#39;TITLE&#39;: &#39;Fließdauer durch das Rohr&#39;,
- &#39;TITLE_EN&#39;: &#39;Flow time through the pipe&#39;,
- &#39;DESCRIPTION&#39;: &#39;Advektive Transportzeit (Fließdauer) durch das Rohr&#39;,
- &#39;DESCRIPTION_EN&#39;: &#39;Advective transport time (flow duration) through the pipe&#39;,
- &#39;UNIT&#39;: &#39;[h]&#39;}
+{'OBJTYPE': 'ROHR',
+ 'ATTRTYPE': 'DTTR',
+ 'TITLE': 'Fließdauer durch das Rohr',
+ 'TITLE_EN': 'Flow time through the pipe',
+ 'DESCRIPTION': 'Advektive Transportzeit (Fließdauer) durch das Rohr',
+ 'DESCRIPTION_EN': 'Advective transport time (flow duration) through the pipe',
+ 'UNIT': '[h]'}
 </pre></div></div>
 </div>
 </section>
@@ -188,23 +195,23 @@ so a result file is the only place the resolved unit appears (e.g. <code class="
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>UNIT_PLACEHOLDERS = {
-    "[IDPH]": "[bar]",
-    "[IDPH,4]": "[bar]",
-    "[IDPH,15]": "[bar]",
-    "[IDPH,16]": "[m]",
-    "[IDPH,6]": "[mNN]",
-    "[IDQM]": "[m3/h|t/h]",
-    "[IDQM/m]": "[m3/h/m|t/h/m]",
-    "[IDQM,5]": None,
-}
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">UNIT_PLACEHOLDERS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"[IDPH]"</span><span class="p">:</span> <span class="s2">"[bar]"</span><span class="p">,</span>
+    <span class="s2">"[IDPH,4]"</span><span class="p">:</span> <span class="s2">"[bar]"</span><span class="p">,</span>
+    <span class="s2">"[IDPH,15]"</span><span class="p">:</span> <span class="s2">"[bar]"</span><span class="p">,</span>
+    <span class="s2">"[IDPH,16]"</span><span class="p">:</span> <span class="s2">"[m]"</span><span class="p">,</span>
+    <span class="s2">"[IDPH,6]"</span><span class="p">:</span> <span class="s2">"[mNN]"</span><span class="p">,</span>
+    <span class="s2">"[IDQM]"</span><span class="p">:</span> <span class="s2">"[m3/h|t/h]"</span><span class="p">,</span>
+    <span class="s2">"[IDQM/m]"</span><span class="p">:</span> <span class="s2">"[m3/h/m|t/h/m]"</span><span class="p">,</span>
+    <span class="s2">"[IDQM,5]"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">}</span>
 
-def is_placeholder(unit):
-    return bool(re.fullmatch(r"\[ID[A-Z]+.*\]", unit))
+<span class="k">def</span><span class="w"> </span><span class="nf">is_placeholder</span><span class="p">(</span><span class="n">unit</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\[ID[A-Z]+.*\]"</span><span class="p">,</span> <span class="n">unit</span><span class="p">))</span>
 
-unknown = sorted({d["UNIT"] for d in catalog.values() if is_placeholder(d["UNIT"])} - set(UNIT_PLACEHOLDERS))
-assert not unknown, f"unit placeholders without a standard unit above: {unknown}"
-sum(is_placeholder(d["UNIT"]) for d in catalog.values())
+<span class="n">unknown</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">d</span><span class="p">[</span><span class="s2">"UNIT"</span><span class="p">]</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">catalog</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="n">is_placeholder</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"UNIT"</span><span class="p">])}</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">UNIT_PLACEHOLDERS</span><span class="p">))</span>
+<span class="k">assert</span> <span class="ow">not</span> <span class="n">unknown</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"unit placeholders without a standard unit above: </span><span class="si">{</span><span class="n">unknown</span><span class="si">}</span><span class="s2">"</span>
+<span class="nb">sum</span><span class="p">(</span><span class="n">is_placeholder</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"UNIT"</span><span class="p">])</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">catalog</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -226,120 +233,120 @@ the wrong title, it gets the corrected one; <code class="docutils literal notran
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>TITLE_EN_CORRECTIONS = {
-    # pressure, density
-    "Druck": "Pressure",
-    "Drücke Rohrgitter": "Pressures pipe grid",
-    "Dichten Rohrgitter": "Densities pipe grid",
-    "Dichte Rohranfang": "Density pipe start",
-    "Dichte Rohrende": "Density pipe end",
-    "Dichte Knoten K": "Density node K",
-    "Dichte Vorlauf": "Density supply",
-    "Mittlere Dichte": "Mean density",
-    "Mittlerer Druck": "Mean pressure",
-    "Mindestknotendruck bei Entnahme": "Minimum node pressure at withdrawal",
-    "Druck am Einbindepunkt": "Pressure at the connection point",
-    "Solldruck am Einbindepunkt": "Setpoint pressure at the connection point",
-    "Energiehöhe": "Energy head",
-    "Förderhöhe": "Pump head",
-    "Reibungsdruckverlust/-druckverlusthöhe": "Friction pressure loss/head loss",
-    "Reibungsdruckverlusthöhe": "Friction head loss",
-    "Differenzdruck Abnehmer": "Differential pressure consumer",
-    # supply (VL, Vorlauf) / return (RL, Rücklauf)
-    "Differenzdruck zwischen VL und RL": "Differential pressure between supply and return",
-    "Durchfluss Vorlauf": "Flow rate supply",
-    "Wärmestrom Vorlauf": "Heat flow supply",
-    "Druck hinter VL Armatur": "Pressure behind supply valve",
-    "Druck vor RL Armatur": "Pressure before return valve",
-    "Stellung VL Armatur": "Position supply valve",
-    "Stellung RL Armatur": "Position return valve",
-    "Max. Knotendruck im Netz VL": "Max. node pressure in the supply network",
-    "Max. Knotendruck im Netz RL": "Max. node pressure in the return network",
-    "Min. Knotendruck im Netz VL": "Min. node pressure in the supply network",
-    "Min. Knotendruck im Netz RL": "Min. node pressure in the return network",
-    "Min. VL-Temperatur Verbrauchergruppe": "Min. supply temperature consumer group",
-    "Min. VL-Temperatur aller Verbraucher": "Min. supply temperature of all consumers",
-    "Max der erf. min. VL-Temp VERB-Gruppe": "Maximum of the required min. supply temperature, consumer group",
-    "Max der erf. min. VL-Temp in VERB-Gruppe": "Maximum of the required min. supply temperature in the consumer group",
-    "Maximum der erf. min. VL-Temperatur": "Maximum of the required min. supply temperature",
-    # temperatures
-    "Ausgangstemperatur": "Outlet temperature",
-    "Eingangstemperatur": "Inlet temperature",
-    "Speisetemperatur": "Feed temperature",
-    "Name Zeittabelle Speisetemperatur": "Name time table feed temperature",
-    # network (Netz), lines (Strang)
-    "Durchfluss zum Netz": "Flow to the network",
-    "Wärmeleistung zum Netz": "Heat output to the network",
-    "Netzabnahme": "Network withdrawal",
-    "Netzabnahme ohne Druckränder": "Network withdrawal without pressure boundaries",
-    "Netzbezug": "Network supply",
-    "Netztrennstatus": "Network separation status",
-    "Strangabnahme": "Line withdrawal",
-    "Lastfaktor für Strangentnahmen": "Load factor for line withdrawals",
-    "Nummer Zusammenhangskomponente": "Connected component number",
-    # boundary (Rand)
-    "Indikator Rand (Summencode)": "Boundary indicator (sum code)",
-    "Indikator Rand Berechnet": "Boundary indicator calculated",
-    "Indikator Rand Durchfluss": "Boundary indicator flow",
-    "Indikator Rand Herkunft": "Boundary indicator origin",
-    "Indikator Rand Modelliert": "Boundary indicator modelled",
-    "Indikator Rand Typ": "Boundary indicator type",
-    "Wärmestrom Gebietsrand": "Heat flow at the area boundary",
-    "Einzelverlustbeiwert am Ausstromrand": "Minor loss coefficient at the outflow boundary",
-    "Einzelverlustbeiwert am Einstromrand": "Minor loss coefficient at the inflow boundary",
-    # critical point (Schlechtpunkt)
-    "Name Schlechtpunkt": "Name critical point",
-    "Istwert Druck/Druckhöhe Schlechtpunkt": "Actual value pressure/pressure head critical point",
-    "Sollwert Druck/Druckhöhe Schlechtpunkt": "Setpoint pressure/pressure head critical point",
-    "Regeldiff. Druck/Druckhöhe Schlechtpunkt": "Control difference pressure/pressure head critical point",
-    # fittings (Formstück)
-    "Formstück: Details": "Fitting: details",
-    "Formstück: Einzelverlustbeiw. am VBEL 1": "Fitting: minor loss coefficient at connecting element 1",
-    "Formstück: Einzelverlustbeiw. am VBEL 2": "Fitting: minor loss coefficient at connecting element 2",
-    "Formstück: Einzelverlustbeiw. am VBEL 3": "Fitting: minor loss coefficient at connecting element 3",
-    "Formstück: Indikator Fließzustand": "Fitting: flow state indicator",
-    "Formstück: Winkel": "Fitting: angle",
-    # overflow (Überfall), valves, pumps, control
-    "Durchfluss Überfall": "Flow rate overflow",
-    "Massenstrom Überfall": "Mass flow overflow",
-    "Auffahren/Endlage Auf": "Opening/end position open",
-    "Zufahren/Endlage Zu": "Closing/end position closed",
-    "NPSH aktuell": "NPSH available",
-    "NPSH Abstand": "NPSH margin",
-    "Klemmleistung": "Electrical input power",
-    "Gesamtklemmleistung": "Total electrical input power",
-    "Hydraulische Fahrweise": "Hydraulic operating mode",
-    "Thermische Fahrweise": "Thermal operating mode",
-    "Name Regelpunktliste": "Name control point list",
-    "Status Freigabe": "Enable status",
-    "Stellgröße Element 1": "Manipulated variable element 1",
-    "Stellgröße Element 2": "Manipulated variable element 2",
-    "Stellgröße Element 3": "Manipulated variable element 3",
-    "Stellgröße Element 4": "Manipulated variable element 4",
-    "Stellgröße Element 5": "Manipulated variable element 5",
-    # other
-    "Fluidalter Rohrgitter": "Fluid age pipe grid",
-    "Name der Stoffwertegruppe": "Name of the fluid property group",
-    "Gesamt-Linepack Rohrinhalt": "Total linepack pipe content",
-    "Linepack Rohrinhalt": "Linepack pipe content",
-    "Strahlung auf Kollektorebene": "Radiation on the collector plane",
-    "FreeTTES: Wärmegewinn Dampfraum": "FreeTTES: heat gain steam space",
-    "FreeTTES Speichergitter: Temp.-Profil": "FreeTTES storage grid: temperature profile",
-    "FreeTTES: Wasserstand": "FreeTTES: water level",
-}
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">TITLE_EN_CORRECTIONS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="c1"># pressure, density</span>
+    <span class="s2">"Druck"</span><span class="p">:</span> <span class="s2">"Pressure"</span><span class="p">,</span>
+    <span class="s2">"Drücke Rohrgitter"</span><span class="p">:</span> <span class="s2">"Pressures pipe grid"</span><span class="p">,</span>
+    <span class="s2">"Dichten Rohrgitter"</span><span class="p">:</span> <span class="s2">"Densities pipe grid"</span><span class="p">,</span>
+    <span class="s2">"Dichte Rohranfang"</span><span class="p">:</span> <span class="s2">"Density pipe start"</span><span class="p">,</span>
+    <span class="s2">"Dichte Rohrende"</span><span class="p">:</span> <span class="s2">"Density pipe end"</span><span class="p">,</span>
+    <span class="s2">"Dichte Knoten K"</span><span class="p">:</span> <span class="s2">"Density node K"</span><span class="p">,</span>
+    <span class="s2">"Dichte Vorlauf"</span><span class="p">:</span> <span class="s2">"Density supply"</span><span class="p">,</span>
+    <span class="s2">"Mittlere Dichte"</span><span class="p">:</span> <span class="s2">"Mean density"</span><span class="p">,</span>
+    <span class="s2">"Mittlerer Druck"</span><span class="p">:</span> <span class="s2">"Mean pressure"</span><span class="p">,</span>
+    <span class="s2">"Mindestknotendruck bei Entnahme"</span><span class="p">:</span> <span class="s2">"Minimum node pressure at withdrawal"</span><span class="p">,</span>
+    <span class="s2">"Druck am Einbindepunkt"</span><span class="p">:</span> <span class="s2">"Pressure at the connection point"</span><span class="p">,</span>
+    <span class="s2">"Solldruck am Einbindepunkt"</span><span class="p">:</span> <span class="s2">"Setpoint pressure at the connection point"</span><span class="p">,</span>
+    <span class="s2">"Energiehöhe"</span><span class="p">:</span> <span class="s2">"Energy head"</span><span class="p">,</span>
+    <span class="s2">"Förderhöhe"</span><span class="p">:</span> <span class="s2">"Pump head"</span><span class="p">,</span>
+    <span class="s2">"Reibungsdruckverlust/-druckverlusthöhe"</span><span class="p">:</span> <span class="s2">"Friction pressure loss/head loss"</span><span class="p">,</span>
+    <span class="s2">"Reibungsdruckverlusthöhe"</span><span class="p">:</span> <span class="s2">"Friction head loss"</span><span class="p">,</span>
+    <span class="s2">"Differenzdruck Abnehmer"</span><span class="p">:</span> <span class="s2">"Differential pressure consumer"</span><span class="p">,</span>
+    <span class="c1"># supply (VL, Vorlauf) / return (RL, Rücklauf)</span>
+    <span class="s2">"Differenzdruck zwischen VL und RL"</span><span class="p">:</span> <span class="s2">"Differential pressure between supply and return"</span><span class="p">,</span>
+    <span class="s2">"Durchfluss Vorlauf"</span><span class="p">:</span> <span class="s2">"Flow rate supply"</span><span class="p">,</span>
+    <span class="s2">"Wärmestrom Vorlauf"</span><span class="p">:</span> <span class="s2">"Heat flow supply"</span><span class="p">,</span>
+    <span class="s2">"Druck hinter VL Armatur"</span><span class="p">:</span> <span class="s2">"Pressure behind supply valve"</span><span class="p">,</span>
+    <span class="s2">"Druck vor RL Armatur"</span><span class="p">:</span> <span class="s2">"Pressure before return valve"</span><span class="p">,</span>
+    <span class="s2">"Stellung VL Armatur"</span><span class="p">:</span> <span class="s2">"Position supply valve"</span><span class="p">,</span>
+    <span class="s2">"Stellung RL Armatur"</span><span class="p">:</span> <span class="s2">"Position return valve"</span><span class="p">,</span>
+    <span class="s2">"Max. Knotendruck im Netz VL"</span><span class="p">:</span> <span class="s2">"Max. node pressure in the supply network"</span><span class="p">,</span>
+    <span class="s2">"Max. Knotendruck im Netz RL"</span><span class="p">:</span> <span class="s2">"Max. node pressure in the return network"</span><span class="p">,</span>
+    <span class="s2">"Min. Knotendruck im Netz VL"</span><span class="p">:</span> <span class="s2">"Min. node pressure in the supply network"</span><span class="p">,</span>
+    <span class="s2">"Min. Knotendruck im Netz RL"</span><span class="p">:</span> <span class="s2">"Min. node pressure in the return network"</span><span class="p">,</span>
+    <span class="s2">"Min. VL-Temperatur Verbrauchergruppe"</span><span class="p">:</span> <span class="s2">"Min. supply temperature consumer group"</span><span class="p">,</span>
+    <span class="s2">"Min. VL-Temperatur aller Verbraucher"</span><span class="p">:</span> <span class="s2">"Min. supply temperature of all consumers"</span><span class="p">,</span>
+    <span class="s2">"Max der erf. min. VL-Temp VERB-Gruppe"</span><span class="p">:</span> <span class="s2">"Maximum of the required min. supply temperature, consumer group"</span><span class="p">,</span>
+    <span class="s2">"Max der erf. min. VL-Temp in VERB-Gruppe"</span><span class="p">:</span> <span class="s2">"Maximum of the required min. supply temperature in the consumer group"</span><span class="p">,</span>
+    <span class="s2">"Maximum der erf. min. VL-Temperatur"</span><span class="p">:</span> <span class="s2">"Maximum of the required min. supply temperature"</span><span class="p">,</span>
+    <span class="c1"># temperatures</span>
+    <span class="s2">"Ausgangstemperatur"</span><span class="p">:</span> <span class="s2">"Outlet temperature"</span><span class="p">,</span>
+    <span class="s2">"Eingangstemperatur"</span><span class="p">:</span> <span class="s2">"Inlet temperature"</span><span class="p">,</span>
+    <span class="s2">"Speisetemperatur"</span><span class="p">:</span> <span class="s2">"Feed temperature"</span><span class="p">,</span>
+    <span class="s2">"Name Zeittabelle Speisetemperatur"</span><span class="p">:</span> <span class="s2">"Name time table feed temperature"</span><span class="p">,</span>
+    <span class="c1"># network (Netz), lines (Strang)</span>
+    <span class="s2">"Durchfluss zum Netz"</span><span class="p">:</span> <span class="s2">"Flow to the network"</span><span class="p">,</span>
+    <span class="s2">"Wärmeleistung zum Netz"</span><span class="p">:</span> <span class="s2">"Heat output to the network"</span><span class="p">,</span>
+    <span class="s2">"Netzabnahme"</span><span class="p">:</span> <span class="s2">"Network withdrawal"</span><span class="p">,</span>
+    <span class="s2">"Netzabnahme ohne Druckränder"</span><span class="p">:</span> <span class="s2">"Network withdrawal without pressure boundaries"</span><span class="p">,</span>
+    <span class="s2">"Netzbezug"</span><span class="p">:</span> <span class="s2">"Network supply"</span><span class="p">,</span>
+    <span class="s2">"Netztrennstatus"</span><span class="p">:</span> <span class="s2">"Network separation status"</span><span class="p">,</span>
+    <span class="s2">"Strangabnahme"</span><span class="p">:</span> <span class="s2">"Line withdrawal"</span><span class="p">,</span>
+    <span class="s2">"Lastfaktor für Strangentnahmen"</span><span class="p">:</span> <span class="s2">"Load factor for line withdrawals"</span><span class="p">,</span>
+    <span class="s2">"Nummer Zusammenhangskomponente"</span><span class="p">:</span> <span class="s2">"Connected component number"</span><span class="p">,</span>
+    <span class="c1"># boundary (Rand)</span>
+    <span class="s2">"Indikator Rand (Summencode)"</span><span class="p">:</span> <span class="s2">"Boundary indicator (sum code)"</span><span class="p">,</span>
+    <span class="s2">"Indikator Rand Berechnet"</span><span class="p">:</span> <span class="s2">"Boundary indicator calculated"</span><span class="p">,</span>
+    <span class="s2">"Indikator Rand Durchfluss"</span><span class="p">:</span> <span class="s2">"Boundary indicator flow"</span><span class="p">,</span>
+    <span class="s2">"Indikator Rand Herkunft"</span><span class="p">:</span> <span class="s2">"Boundary indicator origin"</span><span class="p">,</span>
+    <span class="s2">"Indikator Rand Modelliert"</span><span class="p">:</span> <span class="s2">"Boundary indicator modelled"</span><span class="p">,</span>
+    <span class="s2">"Indikator Rand Typ"</span><span class="p">:</span> <span class="s2">"Boundary indicator type"</span><span class="p">,</span>
+    <span class="s2">"Wärmestrom Gebietsrand"</span><span class="p">:</span> <span class="s2">"Heat flow at the area boundary"</span><span class="p">,</span>
+    <span class="s2">"Einzelverlustbeiwert am Ausstromrand"</span><span class="p">:</span> <span class="s2">"Minor loss coefficient at the outflow boundary"</span><span class="p">,</span>
+    <span class="s2">"Einzelverlustbeiwert am Einstromrand"</span><span class="p">:</span> <span class="s2">"Minor loss coefficient at the inflow boundary"</span><span class="p">,</span>
+    <span class="c1"># critical point (Schlechtpunkt)</span>
+    <span class="s2">"Name Schlechtpunkt"</span><span class="p">:</span> <span class="s2">"Name critical point"</span><span class="p">,</span>
+    <span class="s2">"Istwert Druck/Druckhöhe Schlechtpunkt"</span><span class="p">:</span> <span class="s2">"Actual value pressure/pressure head critical point"</span><span class="p">,</span>
+    <span class="s2">"Sollwert Druck/Druckhöhe Schlechtpunkt"</span><span class="p">:</span> <span class="s2">"Setpoint pressure/pressure head critical point"</span><span class="p">,</span>
+    <span class="s2">"Regeldiff. Druck/Druckhöhe Schlechtpunkt"</span><span class="p">:</span> <span class="s2">"Control difference pressure/pressure head critical point"</span><span class="p">,</span>
+    <span class="c1"># fittings (Formstück)</span>
+    <span class="s2">"Formstück: Details"</span><span class="p">:</span> <span class="s2">"Fitting: details"</span><span class="p">,</span>
+    <span class="s2">"Formstück: Einzelverlustbeiw. am VBEL 1"</span><span class="p">:</span> <span class="s2">"Fitting: minor loss coefficient at connecting element 1"</span><span class="p">,</span>
+    <span class="s2">"Formstück: Einzelverlustbeiw. am VBEL 2"</span><span class="p">:</span> <span class="s2">"Fitting: minor loss coefficient at connecting element 2"</span><span class="p">,</span>
+    <span class="s2">"Formstück: Einzelverlustbeiw. am VBEL 3"</span><span class="p">:</span> <span class="s2">"Fitting: minor loss coefficient at connecting element 3"</span><span class="p">,</span>
+    <span class="s2">"Formstück: Indikator Fließzustand"</span><span class="p">:</span> <span class="s2">"Fitting: flow state indicator"</span><span class="p">,</span>
+    <span class="s2">"Formstück: Winkel"</span><span class="p">:</span> <span class="s2">"Fitting: angle"</span><span class="p">,</span>
+    <span class="c1"># overflow (Überfall), valves, pumps, control</span>
+    <span class="s2">"Durchfluss Überfall"</span><span class="p">:</span> <span class="s2">"Flow rate overflow"</span><span class="p">,</span>
+    <span class="s2">"Massenstrom Überfall"</span><span class="p">:</span> <span class="s2">"Mass flow overflow"</span><span class="p">,</span>
+    <span class="s2">"Auffahren/Endlage Auf"</span><span class="p">:</span> <span class="s2">"Opening/end position open"</span><span class="p">,</span>
+    <span class="s2">"Zufahren/Endlage Zu"</span><span class="p">:</span> <span class="s2">"Closing/end position closed"</span><span class="p">,</span>
+    <span class="s2">"NPSH aktuell"</span><span class="p">:</span> <span class="s2">"NPSH available"</span><span class="p">,</span>
+    <span class="s2">"NPSH Abstand"</span><span class="p">:</span> <span class="s2">"NPSH margin"</span><span class="p">,</span>
+    <span class="s2">"Klemmleistung"</span><span class="p">:</span> <span class="s2">"Electrical input power"</span><span class="p">,</span>
+    <span class="s2">"Gesamtklemmleistung"</span><span class="p">:</span> <span class="s2">"Total electrical input power"</span><span class="p">,</span>
+    <span class="s2">"Hydraulische Fahrweise"</span><span class="p">:</span> <span class="s2">"Hydraulic operating mode"</span><span class="p">,</span>
+    <span class="s2">"Thermische Fahrweise"</span><span class="p">:</span> <span class="s2">"Thermal operating mode"</span><span class="p">,</span>
+    <span class="s2">"Name Regelpunktliste"</span><span class="p">:</span> <span class="s2">"Name control point list"</span><span class="p">,</span>
+    <span class="s2">"Status Freigabe"</span><span class="p">:</span> <span class="s2">"Enable status"</span><span class="p">,</span>
+    <span class="s2">"Stellgröße Element 1"</span><span class="p">:</span> <span class="s2">"Manipulated variable element 1"</span><span class="p">,</span>
+    <span class="s2">"Stellgröße Element 2"</span><span class="p">:</span> <span class="s2">"Manipulated variable element 2"</span><span class="p">,</span>
+    <span class="s2">"Stellgröße Element 3"</span><span class="p">:</span> <span class="s2">"Manipulated variable element 3"</span><span class="p">,</span>
+    <span class="s2">"Stellgröße Element 4"</span><span class="p">:</span> <span class="s2">"Manipulated variable element 4"</span><span class="p">,</span>
+    <span class="s2">"Stellgröße Element 5"</span><span class="p">:</span> <span class="s2">"Manipulated variable element 5"</span><span class="p">,</span>
+    <span class="c1"># other</span>
+    <span class="s2">"Fluidalter Rohrgitter"</span><span class="p">:</span> <span class="s2">"Fluid age pipe grid"</span><span class="p">,</span>
+    <span class="s2">"Name der Stoffwertegruppe"</span><span class="p">:</span> <span class="s2">"Name of the fluid property group"</span><span class="p">,</span>
+    <span class="s2">"Gesamt-Linepack Rohrinhalt"</span><span class="p">:</span> <span class="s2">"Total linepack pipe content"</span><span class="p">,</span>
+    <span class="s2">"Linepack Rohrinhalt"</span><span class="p">:</span> <span class="s2">"Linepack pipe content"</span><span class="p">,</span>
+    <span class="s2">"Strahlung auf Kollektorebene"</span><span class="p">:</span> <span class="s2">"Radiation on the collector plane"</span><span class="p">,</span>
+    <span class="s2">"FreeTTES: Wärmegewinn Dampfraum"</span><span class="p">:</span> <span class="s2">"FreeTTES: heat gain steam space"</span><span class="p">,</span>
+    <span class="s2">"FreeTTES Speichergitter: Temp.-Profil"</span><span class="p">:</span> <span class="s2">"FreeTTES storage grid: temperature profile"</span><span class="p">,</span>
+    <span class="s2">"FreeTTES: Wasserstand"</span><span class="p">:</span> <span class="s2">"FreeTTES: water level"</span><span class="p">,</span>
+<span class="p">}</span>
 
-UNSURE_MARKER = " (unsure translation)"
+<span class="n">UNSURE_MARKER</span> <span class="o">=</span> <span class="s2">" (unsure translation)"</span>
 
-LONG_DESCRIPTION_EN_FIXES = {
-    "Press pipe grid": "Pressures pipe grid",
-    "bad point": "critical point",
-}
+<span class="n">LONG_DESCRIPTION_EN_FIXES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"Press pipe grid"</span><span class="p">:</span> <span class="s2">"Pressures pipe grid"</span><span class="p">,</span>
+    <span class="s2">"bad point"</span><span class="p">:</span> <span class="s2">"critical point"</span><span class="p">,</span>
+<span class="p">}</span>
 
-unused = sorted(set(TITLE_EN_CORRECTIONS) - {d["TITLE"] for d in catalog.values()})
-assert not unused, f"corrections for titles not in the catalog: {unused}"
-unused_fixes = [p for p in LONG_DESCRIPTION_EN_FIXES if not any(p in d["DESCRIPTION_EN"] for d in catalog.values())]
-assert not unused_fixes, f"long description fixes not matching the catalog: {unused_fixes}"
-len(TITLE_EN_CORRECTIONS)
+<span class="n">unused</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">TITLE_EN_CORRECTIONS</span><span class="p">)</span> <span class="o">-</span> <span class="p">{</span><span class="n">d</span><span class="p">[</span><span class="s2">"TITLE"</span><span class="p">]</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">catalog</span><span class="o">.</span><span class="n">values</span><span class="p">()})</span>
+<span class="k">assert</span> <span class="ow">not</span> <span class="n">unused</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"corrections for titles not in the catalog: </span><span class="si">{</span><span class="n">unused</span><span class="si">}</span><span class="s2">"</span>
+<span class="n">unused_fixes</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">LONG_DESCRIPTION_EN_FIXES</span> <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">p</span> <span class="ow">in</span> <span class="n">d</span><span class="p">[</span><span class="s2">"DESCRIPTION_EN"</span><span class="p">]</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">catalog</span><span class="o">.</span><span class="n">values</span><span class="p">())]</span>
+<span class="k">assert</span> <span class="ow">not</span> <span class="n">unused_fixes</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"long description fixes not matching the catalog: </span><span class="si">{</span><span class="n">unused_fixes</span><span class="si">}</span><span class="s2">"</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">TITLE_EN_CORRECTIONS</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -359,31 +366,31 @@ len(TITLE_EN_CORRECTIONS)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>descriptions = {}
-for key, d in catalog.items():
-    title_en = (TITLE_EN_CORRECTIONS[d["TITLE"]] + UNSURE_MARKER) if d["TITLE"] in TITLE_EN_CORRECTIONS else d["TITLE_EN"]
-    long_en = title_en if d["DESCRIPTION_EN"] == d["TITLE_EN"] else d["DESCRIPTION_EN"]
-    for wrong, right in LONG_DESCRIPTION_EN_FIXES.items():
-        long_en = long_en.replace(wrong, right)
-    depends = is_placeholder(d["UNIT"])
-    entry = {
-        "OBJTYPE": d["OBJTYPE"],
-        "ATTRTYPE": d["ATTRTYPE"],
-        "TITLE": d["TITLE"] or None,
-        "TITLE_EN": title_en or None,
-        "DESCRIPTION": d["DESCRIPTION"] or None,
-        "DESCRIPTION_EN": long_en or None,
-        "UNIT": UNIT_PLACEHOLDERS[d["UNIT"]] if depends else (d["UNIT"] or None),
-        "UNIT_DEPENDS_ON_MODEL": depends,
-        "UNIT_PLACEHOLDER": d["UNIT"] if depends else None,
-    }
-    if title_en != d["TITLE_EN"]:
-        entry["TITLE_EN_SIR3S"] = d["TITLE_EN"]
-    descriptions[key] = entry
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">descriptions</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">catalog</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">title_en</span> <span class="o">=</span> <span class="p">(</span><span class="n">TITLE_EN_CORRECTIONS</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"TITLE"</span><span class="p">]]</span> <span class="o">+</span> <span class="n">UNSURE_MARKER</span><span class="p">)</span> <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="s2">"TITLE"</span><span class="p">]</span> <span class="ow">in</span> <span class="n">TITLE_EN_CORRECTIONS</span> <span class="k">else</span> <span class="n">d</span><span class="p">[</span><span class="s2">"TITLE_EN"</span><span class="p">]</span>
+    <span class="n">long_en</span> <span class="o">=</span> <span class="n">title_en</span> <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="s2">"DESCRIPTION_EN"</span><span class="p">]</span> <span class="o">==</span> <span class="n">d</span><span class="p">[</span><span class="s2">"TITLE_EN"</span><span class="p">]</span> <span class="k">else</span> <span class="n">d</span><span class="p">[</span><span class="s2">"DESCRIPTION_EN"</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">wrong</span><span class="p">,</span> <span class="n">right</span> <span class="ow">in</span> <span class="n">LONG_DESCRIPTION_EN_FIXES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">long_en</span> <span class="o">=</span> <span class="n">long_en</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">wrong</span><span class="p">,</span> <span class="n">right</span><span class="p">)</span>
+    <span class="n">depends</span> <span class="o">=</span> <span class="n">is_placeholder</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"UNIT"</span><span class="p">])</span>
+    <span class="n">entry</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"OBJTYPE"</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s2">"OBJTYPE"</span><span class="p">],</span>
+        <span class="s2">"ATTRTYPE"</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s2">"ATTRTYPE"</span><span class="p">],</span>
+        <span class="s2">"TITLE"</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s2">"TITLE"</span><span class="p">]</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"TITLE_EN"</span><span class="p">:</span> <span class="n">title_en</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"DESCRIPTION"</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s2">"DESCRIPTION"</span><span class="p">]</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"DESCRIPTION_EN"</span><span class="p">:</span> <span class="n">long_en</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"UNIT"</span><span class="p">:</span> <span class="n">UNIT_PLACEHOLDERS</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"UNIT"</span><span class="p">]]</span> <span class="k">if</span> <span class="n">depends</span> <span class="k">else</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"UNIT"</span><span class="p">]</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">),</span>
+        <span class="s2">"UNIT_DEPENDS_ON_MODEL"</span><span class="p">:</span> <span class="n">depends</span><span class="p">,</span>
+        <span class="s2">"UNIT_PLACEHOLDER"</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s2">"UNIT"</span><span class="p">]</span> <span class="k">if</span> <span class="n">depends</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="k">if</span> <span class="n">title_en</span> <span class="o">!=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"TITLE_EN"</span><span class="p">]:</span>
+        <span class="n">entry</span><span class="p">[</span><span class="s2">"TITLE_EN_SIR3S"</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"TITLE_EN"</span><span class="p">]</span>
+    <span class="n">descriptions</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">entry</span>
 
-print(f"{len(descriptions)} descriptions, {sum('TITLE_EN_SIR3S' in e for e in descriptions.values())} English titles "
-      f"corrected, {sum(e['UNIT_DEPENDS_ON_MODEL'] for e in descriptions.values())} units depending on the model")
-descriptions["ROHR~PVEC"], next(e for e in descriptions.values() if e["UNIT_DEPENDS_ON_MODEL"])
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">descriptions</span><span class="p">)</span><span class="si">}</span><span class="s2"> descriptions, </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="s1">'TITLE_EN_SIR3S'</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">descriptions</span><span class="o">.</span><span class="n">values</span><span class="p">())</span><span class="si">}</span><span class="s2"> English titles "</span>
+      <span class="sa">f</span><span class="s2">"corrected, </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">e</span><span class="p">[</span><span class="s1">'UNIT_DEPENDS_ON_MODEL'</span><span class="p">]</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">descriptions</span><span class="o">.</span><span class="n">values</span><span class="p">())</span><span class="si">}</span><span class="s2"> units depending on the model"</span><span class="p">)</span>
+<span class="n">descriptions</span><span class="p">[</span><span class="s2">"ROHR~PVEC"</span><span class="p">],</span> <span class="nb">next</span><span class="p">(</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">descriptions</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="n">e</span><span class="p">[</span><span class="s2">"UNIT_DEPENDS_ON_MODEL"</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -401,26 +408,26 @@ descriptions["ROHR~PVEC"], next(e for e in descriptions.values() if e["UNIT_DEPE
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-({&#39;OBJTYPE&#39;: &#39;ROHR&#39;,
-  &#39;ATTRTYPE&#39;: &#39;PVEC&#39;,
-  &#39;TITLE&#39;: &#39;Drücke Rohrgitter&#39;,
-  &#39;TITLE_EN&#39;: &#39;Pressures pipe grid (unsure translation)&#39;,
-  &#39;DESCRIPTION&#39;: &#39;Drücke Rohrgitter, Datenblock ist ein Vektor&#39;,
-  &#39;DESCRIPTION_EN&#39;: &#39;Pressures pipe grid, data block is a vector&#39;,
-  &#39;UNIT&#39;: &#39;[bar,a]&#39;,
-  &#39;UNIT_DEPENDS_ON_MODEL&#39;: False,
-  &#39;UNIT_PLACEHOLDER&#39;: None,
-  &#39;TITLE_EN_SIR3S&#39;: &#39;Presses pipe grid&#39;},
- {&#39;OBJTYPE&#39;: &#39;ALLG&#39;,
-  &#39;ATTRTYPE&#39;: &#39;NETZABN&#39;,
-  &#39;TITLE&#39;: &#39;Netzabnahme&#39;,
-  &#39;TITLE_EN&#39;: &#39;Network withdrawal (unsure translation)&#39;,
-  &#39;DESCRIPTION&#39;: &#39;Gesamtnetzabnahme, Summe aller Abnahmen durch Knoten und Behälter&#39;,
-  &#39;DESCRIPTION_EN&#39;: &#39;Total network acceptance, sum of all acceptances by nodes and containers&#39;,
-  &#39;UNIT&#39;: &#39;[m3/h|t/h]&#39;,
-  &#39;UNIT_DEPENDS_ON_MODEL&#39;: True,
-  &#39;UNIT_PLACEHOLDER&#39;: &#39;[IDQM]&#39;,
-  &#39;TITLE_EN_SIR3S&#39;: &#39;Mains acceptance&#39;})
+({'OBJTYPE': 'ROHR',
+  'ATTRTYPE': 'PVEC',
+  'TITLE': 'Drücke Rohrgitter',
+  'TITLE_EN': 'Pressures pipe grid (unsure translation)',
+  'DESCRIPTION': 'Drücke Rohrgitter, Datenblock ist ein Vektor',
+  'DESCRIPTION_EN': 'Pressures pipe grid, data block is a vector',
+  'UNIT': '[bar,a]',
+  'UNIT_DEPENDS_ON_MODEL': False,
+  'UNIT_PLACEHOLDER': None,
+  'TITLE_EN_SIR3S': 'Presses pipe grid'},
+ {'OBJTYPE': 'ALLG',
+  'ATTRTYPE': 'NETZABN',
+  'TITLE': 'Netzabnahme',
+  'TITLE_EN': 'Network withdrawal (unsure translation)',
+  'DESCRIPTION': 'Gesamtnetzabnahme, Summe aller Abnahmen durch Knoten und Behälter',
+  'DESCRIPTION_EN': 'Total network acceptance, sum of all acceptances by nodes and containers',
+  'UNIT': '[m3/h|t/h]',
+  'UNIT_DEPENDS_ON_MODEL': True,
+  'UNIT_PLACEHOLDER': '[IDQM]',
+  'TITLE_EN_SIR3S': 'Mains acceptance'})
 </pre></div></div>
 </div>
 </section>
@@ -430,9 +437,9 @@ descriptions["ROHR~PVEC"], next(e for e in descriptions.values() if e["UNIT_DEPE
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>out_path = output_dir / "result_property_descriptions.json"
-out_path.write_text(json.dumps(dict(sorted(descriptions.items())), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-print(f"Wrote {len(descriptions)} descriptions to {out_path.name}")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">out_path</span> <span class="o">=</span> <span class="n">output_dir</span> <span class="o">/</span> <span class="s2">"result_property_descriptions.json"</span>
+<span class="n">out_path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">descriptions</span><span class="o">.</span><span class="n">items</span><span class="p">())),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Wrote </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">descriptions</span><span class="p">)</span><span class="si">}</span><span class="s2"> descriptions to </span><span class="si">{</span><span class="n">out_path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>

@@ -7,11 +7,13 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tutorial 57: Bulk Result Read, Output Factors, and Time Curve Data &mdash; sir3stoolkit  documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-codeautolink.css?v=b2176991" />
       <link rel="stylesheet" type="text/css" href="../../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=9421d89a" />
 
   
     <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
@@ -21,7 +23,7 @@
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
-      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/copybutton.js?v=399867e4"></script>
       <script>let toggleHintShow = 'Click to show';</script>
       <script>let toggleHintHide = 'Click to hide';</script>
       <script>let toggleOpenOnPrint = 'true';</script>
@@ -30,9 +32,12 @@
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
       <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
       <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../../../_static/custom.js?v=044e557b"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
-    <link rel="search" title="Search" href="../../../search.html" /> 
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Tutorial 61: nx-Graph" href="../Tutorial061_Assets/ToolkitTutorial061.html" />
+    <link rel="prev" title="Tutorial 56: Nominal Diameter Tables" href="../Tutorial056_Assets/ToolkitTutorial056.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -55,9 +60,39 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul>
+<ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../../started.html">Getting Started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../examples.html">Tutorials</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../examples.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../examples.html#getting-the-tutorials">Getting the tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples.html#sir3s-model">SIR3S_Model()</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../examples.html#sir3s-model-mantle">SIR3S_Model_Mantle()</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial050_Assets/ToolkitTutorial050.html">Tutorial 50: Mantle Import</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial051_Assets/ToolkitTutorial051.html">Tutorial 51: Manual Creation of Element Dataframes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial052_Assets/ToolkitTutorial052.html">Tutorial 52: General Creation of Element Dataframes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial053_Assets/ToolkitTutorial053.html">Tutorial 53: Creation of Longitudinal Section - and Edge Dataframe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial054_Assets/ToolkitTutorial054.html">Tutorial 54: Time Tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial055_Assets/ToolkitTutorial055.html">Tutorial 55: Compare Calculations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial056_Assets/ToolkitTutorial056.html">Tutorial 56: Nominal Diameter Tables</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Tutorial 57: Bulk Result Read, Output Factors, and Time Curve Data</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Toolkit-Release">Toolkit Release</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Imports">Imports</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Open-Model">Open Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Calculate-Model">Calculate Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Bulk-Read">Bulk Read</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Output-Factors">Output Factors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial061_Assets/ToolkitTutorial061.html">Tutorial 61: nx-Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial062_Assets/ToolkitTutorial062.html">Tutorial 62: Pandapipes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial071_Assets/ToolkitTutorial071.html">Tutorial 71: Time Curves</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial072_Assets/ToolkitTutorial072.html">Tutorial 72: Longitudinal Sections (work in progress)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial073_Assets/ToolkitTutorial073.html">Tutorial 73: Network Color Depiction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial081_Assets/ToolkitTutorial081.html">Tutorial 81: Groups</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../../../modules.html">API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../releases.html">Releases</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../developers.html">For Developers</a></li>
@@ -77,6 +112,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../examples.html">Tutorials</a></li>
       <li class="breadcrumb-item active">Tutorial 57: Bulk Result Read, Output Factors, and Time Curve Data</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../../../_sources/tutorials/SIR3S_Model_Mantle/Tutorial057_Assets/ToolkitTutorial057.ipynb.txt" rel="nofollow"> View page source</a>
@@ -96,32 +132,35 @@
   
            <div itemprop="articleBody">
              
-  <section id="Tutorial-57:-Bulk-Result-Read,-Output-Factors,-and-Time-Curve-Data">
+  <div class="nb-prolog docutils container">
+<p>This tutorial is a Jupyter notebook, shown with its saved outputs. To run it yourself, download it with its
+models: <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">sir3stoolkit</span> <span class="pre">tutorials</span> <span class="pre">&lt;folder&gt;</span></code> (see <a class="reference internal" href="../../../examples.html#tutorials-download-label"><span class="std std-ref">Getting the tutorials</span></a>).</p>
+</div>
+<section id="Tutorial-57:-Bulk-Result-Read,-Output-Factors,-and-Time-Curve-Data">
 <h1>Tutorial 57: Bulk Result Read, Output Factors, and Time Curve Data<a class="headerlink" href="#Tutorial-57:-Bulk-Result-Read,-Output-Factors,-and-Time-Curve-Data" title="Link to this heading"></a></h1>
 <p>This example demonstrates how to read calculation results quickly with generate_element_results_dataframe(bulk=True): instead of one Toolkit API call per value, the values are read directly from the result files (.MX1/.MX2/.MXS). This pays off for every request with more than a few elements or timestamps, and makes reading very large result files possible. It also allows for the specification of an output factor file to read and therefore the reading of time curve data directly.</p>
-</section>
 <section id="Toolkit-Release">
-<h1>Toolkit Release<a class="headerlink" href="#Toolkit-Release" title="Link to this heading"></a></h1>
+<h2>Toolkit Release<a class="headerlink" href="#Toolkit-Release" title="Link to this heading"></a></h2>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>#pip install
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#pip install</span>
 </pre></div>
 </div>
 </div>
 </section>
 <section id="Imports">
-<h1>Imports<a class="headerlink" href="#Imports" title="Link to this heading"></a></h1>
+<h2>Imports<a class="headerlink" href="#Imports" title="Link to this heading"></a></h2>
 <section id="SIR-3S-Toolkit">
-<h2>SIR 3S Toolkit<a class="headerlink" href="#SIR-3S-Toolkit" title="Link to this heading"></a></h2>
+<h3>SIR 3S Toolkit<a class="headerlink" href="#SIR-3S-Toolkit" title="Link to this heading"></a></h3>
 <section id="Regular-Import/Init">
-<h3>Regular Import/Init<a class="headerlink" href="#Regular-Import/Init" title="Link to this heading"></a></h3>
+<h4>Regular Import/Init<a class="headerlink" href="#Regular-Import/Init" title="Link to this heading"></a></h4>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>SIR3S_SIRGRAF_DIR = r"C:\3S\SIR 3S\SirGraf-90-15-00-24_Quebec-Upd2" #change to local path
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">SIR3S_SIRGRAF_DIR</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\3S\SIR 3S\SirGraf-90-15-00-24_Quebec-Upd2"</span> <span class="c1">#change to local path</span>
 </pre></div>
 </div>
 </div>
@@ -129,7 +168,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>from sir3stoolkit.core import wrapper
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#module-sir3stoolkit.core"><span class="nn">sir3stoolkit.core</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#module-sir3stoolkit.core.wrapper" title="sir3stoolkit.core.wrapper"><span class="n">wrapper</span></a>
 </pre></div>
 </div>
 </div>
@@ -137,7 +176,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>wrapper
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#module-sir3stoolkit.core.wrapper" title="sir3stoolkit.core.wrapper"><span class="n">wrapper</span></a>
 </pre></div>
 </div>
 </div>
@@ -147,14 +186,14 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-&lt;module &#39;sir3stoolkit.core.wrapper&#39; from &#39;C:\\Users\\aUsername\\3S\\sir3stoolkit\\src\\sir3stoolkit\\core\\wrapper.py&#39;&gt;
+&lt;module 'sir3stoolkit.core.wrapper' from 'C:\\Users\\aUsername\\3S\\sir3stoolkit\\src\\sir3stoolkit\\core\\wrapper.py'&gt;
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>wrapper.Initialize_Toolkit(SIR3S_SIRGRAF_DIR)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.Initialize_Toolkit" title="sir3stoolkit.core.wrapper.Initialize_Toolkit"><span class="n">wrapper</span><span class="o">.</span><span class="n">Initialize_Toolkit</span></a><span class="p">(</span><span class="n">SIR3S_SIRGRAF_DIR</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -171,12 +210,12 @@
 </div>
 </section>
 <section id="Additional-Import/Init-for-Dataframes-class">
-<h3>Additional Import/Init for Dataframes class<a class="headerlink" href="#Additional-Import/Init-for-Dataframes-class" title="Link to this heading"></a></h3>
+<h4>Additional Import/Init for Dataframes class<a class="headerlink" href="#Additional-Import/Init-for-Dataframes-class" title="Link to this heading"></a></h4>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>from sir3stoolkit.mantle.dataframes import SIR3S_Model_Dataframes
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#module-sir3stoolkit.mantle.dataframes"><span class="nn">sir3stoolkit.mantle.dataframes</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes"><span class="n">SIR3S_Model_Dataframes</span></a>
 </pre></div>
 </div>
 </div>
@@ -184,7 +223,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s = SIR3S_Model_Dataframes()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes"><span class="n">s3s</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes"><span class="n">SIR3S_Model_Dataframes</span></a><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -200,20 +239,20 @@
 </section>
 </section>
 <section id="Open-Model">
-<h1>Open Model<a class="headerlink" href="#Open-Model" title="Link to this heading"></a></h1>
+<h2>Open Model<a class="headerlink" href="#Open-Model" title="Link to this heading"></a></h2>
 <p>The tutorial uses <em>Network 3</em>, a fictional district heating network shared by the mantle tutorials: a heat plant (in its own container “Heizwerk”), about 180 consumers, a ring road and two longitudinal sections, calculated over one day. It is built from scratch with the SIR 3S Toolkit by <a class="reference external" href="https://github.com/3SConsult/sir3stoolkit/blob/main/docs/source/networks/Network3.py">Network3.py</a>; <code class="docutils literal notranslate"><span class="pre">Network3.db3</span></code> is included in the tutorial’s ZIP archive.</p>
-<p>Its elements have unique ID references (IDREFERENZ), e.g. <code class="docutils literal notranslate"><span class="pre">VL-HS-01</span></code> for the first supply pipe of the main street. They are used below to look up tks with <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetTkFromIDReference">GetTkFromIDReference()</a> - the tks themselves differ between builds of the model.</p>
+<p>Its elements have unique ID references (IDREFERENZ), e.g. <code class="docutils literal notranslate"><span class="pre">VL-HS-01</span></code> for the first supply pipe of the main street. They are used below to look up tks with <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetTkFromIDReference">GetTkFromIDReference()</a> - the tks themselves differ between builds of the model.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.OpenModel(dbName=r"Network3.db3",
-              providerType=s3s.ProviderTypes.SQLite,
-              Mid="M-1-0-1",
-              saveCurrentlyOpenModel=False,
-              namedInstance="",
-              userID="",
-              password="")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.OpenModel" title="sir3stoolkit.core.wrapper.SIR3S_Model.OpenModel"><span class="n">s3s</span><span class="o">.</span><span class="n">OpenModel</span></a><span class="p">(</span><span class="n">dbName</span><span class="o">=</span><span class="sa">r</span><span class="s2">"Network3.db3"</span><span class="p">,</span>
+              <span class="n">providerType</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ProviderTypes</span><span class="o">.</span><span class="n">SQLite</span><span class="p">,</span>
+              <span class="n">Mid</span><span class="o">=</span><span class="s2">"M-1-0-1"</span><span class="p">,</span>
+              <span class="n">saveCurrentlyOpenModel</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+              <span class="n">namedInstance</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+              <span class="n">userID</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+              <span class="n">password</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -227,12 +266,12 @@
 </div>
 </section>
 <section id="Calculate-Model">
-<h1>Calculate Model<a class="headerlink" href="#Calculate-Model" title="Link to this heading"></a></h1>
+<h2>Calculate Model<a class="headerlink" href="#Calculate-Model" title="Link to this heading"></a></h2>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.ExecCalculation(True) # To ensure result data
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.ExecCalculation" title="sir3stoolkit.core.wrapper.SIR3S_Model.ExecCalculation"><span class="n">s3s</span><span class="o">.</span><span class="n">ExecCalculation</span></a><span class="p">(</span><span class="kc">True</span><span class="p">)</span> <span class="c1"># To ensure result data</span>
 </pre></div>
 </div>
 </div>
@@ -246,16 +285,16 @@
 </div>
 </section>
 <section id="Bulk-Read">
-<h1>Bulk Read<a class="headerlink" href="#Bulk-Read" title="Link to this heading"></a></h1>
+<h2>Bulk Read<a class="headerlink" href="#Bulk-Read" title="Link to this heading"></a></h2>
 <section id="Basics">
-<h2>Basics<a class="headerlink" href="#Basics" title="Link to this heading"></a></h2>
-<p>The regular <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_results_dataframe">generate_element_results_dataframe()</a> function utilizes the Toolkit’s most basic functions like <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetResultfortimestamp">GetResultfortimestamp()</a> in a Python loop to retrieve the result values for the
-dataframe. This can be quite slow.</p>
+<h3>Basics<a class="headerlink" href="#Basics" title="Link to this heading"></a></h3>
+<p>The regular <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_results_dataframe">generate_element_results_dataframe()</a> function utilizes the Toolkit’s most basic functions like <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetResultfortimestamp">GetResultfortimestamp()</a> in a Python loop to retrieve the result values
+for the dataframe. This can be quite slow.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_results = s3s.generate_element_results_dataframe(element_type=s3s.ObjectTypes.Pipe, timestamps=[0, -1]) # slow: one Toolkit API call per value
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_results</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_results_dataframe" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_results_dataframe"><span class="n">s3s</span><span class="o">.</span><span class="n">generate_element_results_dataframe</span></a><span class="p">(</span><span class="n">element_type</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">Pipe</span><span class="p">,</span> <span class="n">timestamps</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="c1"># slow: one Toolkit API call per value</span>
 </pre></div>
 </div>
 </div>
@@ -265,7 +304,7 @@ dataframe. This can be quite slow.</p>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
 [2026-11-25 16:25:36,871] INFO in sir3stoolkit.mantle.dataframes: [results] Generating results dataframe for element type: ObjectTypes.Pipe
-[2026-11-25 16:25:36,937] INFO in sir3stoolkit.mantle.dataframes: [Resolving Timestamps] Using 2 timestamps: [&#39;2026-01-15 00:00:00.000 +01:00&#39;, &#39;2026-01-16 00:00:00.000 +01:00&#39;]
+[2026-11-25 16:25:36,937] INFO in sir3stoolkit.mantle.dataframes: [Resolving Timestamps] Using 2 timestamps: ['2026-01-15 00:00:00.000 +01:00', '2026-01-16 00:00:00.000 +01:00']
 [2026-11-25 16:25:36,942] INFO in sir3stoolkit.mantle.dataframes: [Resolving tks] Retrieved 572 element(s) of element type ObjectTypes.Pipe.
 [2026-11-25 16:25:36,955] INFO in sir3stoolkit.mantle.dataframes: [results] No properties given → using ALL result properties for ObjectTypes.Pipe.
 [2026-11-25 16:25:36,955] INFO in sir3stoolkit.mantle.dataframes: [results] Using 82 result properties.
@@ -287,7 +326,7 @@ dataframe. This can be quite slow.</p>
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_results.head(3)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_results</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -297,7 +336,7 @@ dataframe. This can be quite slow.</p>
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -315,124 +354,124 @@ dataframe. This can be quite slow.</p>
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr>
-      <th>tk</th>
-      <th colspan="10" halign="left">5448887806005001177</th>
-      <th>...</th>
-      <th colspan="10" halign="left">4622768628845952753</th>
-    </tr>
-    <tr>
-      <th>name</th>
-      <th colspan="10" halign="left">Rohr V-HS-00 V-HS-01</th>
-      <th>...</th>
-      <th colspan="10" halign="left">Rohr R-H-RATHAUS R-KAS-04</th>
-    </tr>
-    <tr>
-      <th>end_nodes</th>
-      <th colspan="10" halign="left">('5431799190353317880', '5141021320509852354', '-1', '-1')</th>
-      <th>...</th>
-      <th colspan="10" halign="left">('5761893596493624260', '5007908863305915354', '-1', '-1')</th>
-    </tr>
-    <tr>
-      <th>property</th>
-      <th>A</th>
-      <th>DTTR</th>
-      <th>DWVERL</th>
-      <th>DWVERLABS</th>
-      <th>IAKTIV</th>
-      <th>IRTRENN</th>
-      <th>JV</th>
-      <th>MVEC</th>
-      <th>PDAMPF</th>
-      <th>PHR</th>
-      <th>...</th>
-      <th>TTRVEC</th>
-      <th>TVEC</th>
-      <th>VAV</th>
-      <th>VI</th>
-      <th>VK</th>
-      <th>VOLDA</th>
-      <th>WVL</th>
-      <th>ZAUS</th>
-      <th>ZEIN</th>
-      <th>ZVEC</th>
-    </tr>
-    <tr>
-      <th>timestamp</th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>2026-01-15 00:00:00.000 +01:00</th>
-      <td>0.0</td>
-      <td>0.053661</td>
-      <td>26.19290</td>
-      <td>2.619290</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.084540</td>
-      <td>27.24994\t27.24994</td>
-      <td>0.577745</td>
-      <td>0.008454</td>
-      <td>...</td>
-      <td>0\t0.05199681</td>
-      <td>60\t59.81641</td>
-      <td>0.160266</td>
-      <td>0.160274</td>
-      <td>0.160259</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>210.14\t210.97</td>
-    </tr>
-    <tr>
-      <th>2026-01-16 00:00:00.000 +01:00</th>
-      <td>0.0</td>
-      <td>0.053662</td>
-      <td>26.17971</td>
-      <td>2.617971</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.084536</td>
-      <td>27.24931\t27.24931</td>
-      <td>0.577745</td>
-      <td>0.008454</td>
-      <td>...</td>
-      <td>0\t0.05198273</td>
-      <td>60\t59.81638</td>
-      <td>0.160310</td>
-      <td>0.160317</td>
-      <td>0.160302</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>210.14\t210.97</td>
-    </tr>
-  </tbody>
+<thead>
+<tr>
+<th>tk</th>
+<th colspan="10" halign="left">5448887806005001177</th>
+<th>...</th>
+<th colspan="10" halign="left">4622768628845952753</th>
+</tr>
+<tr>
+<th>name</th>
+<th colspan="10" halign="left">Rohr V-HS-00 V-HS-01</th>
+<th>...</th>
+<th colspan="10" halign="left">Rohr R-H-RATHAUS R-KAS-04</th>
+</tr>
+<tr>
+<th>end_nodes</th>
+<th colspan="10" halign="left">('5431799190353317880', '5141021320509852354', '-1', '-1')</th>
+<th>...</th>
+<th colspan="10" halign="left">('5761893596493624260', '5007908863305915354', '-1', '-1')</th>
+</tr>
+<tr>
+<th>property</th>
+<th>A</th>
+<th>DTTR</th>
+<th>DWVERL</th>
+<th>DWVERLABS</th>
+<th>IAKTIV</th>
+<th>IRTRENN</th>
+<th>JV</th>
+<th>MVEC</th>
+<th>PDAMPF</th>
+<th>PHR</th>
+<th>...</th>
+<th>TTRVEC</th>
+<th>TVEC</th>
+<th>VAV</th>
+<th>VI</th>
+<th>VK</th>
+<th>VOLDA</th>
+<th>WVL</th>
+<th>ZAUS</th>
+<th>ZEIN</th>
+<th>ZVEC</th>
+</tr>
+<tr>
+<th>timestamp</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>2026-01-15 00:00:00.000 +01:00</th>
+<td>0.0</td>
+<td>0.053661</td>
+<td>26.19290</td>
+<td>2.619290</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.084540</td>
+<td>27.24994\t27.24994</td>
+<td>0.577745</td>
+<td>0.008454</td>
+<td>...</td>
+<td>0\t0.05199681</td>
+<td>60\t59.81641</td>
+<td>0.160266</td>
+<td>0.160274</td>
+<td>0.160259</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>210.14\t210.97</td>
+</tr>
+<tr>
+<th>2026-01-16 00:00:00.000 +01:00</th>
+<td>0.0</td>
+<td>0.053662</td>
+<td>26.17971</td>
+<td>2.617971</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.084536</td>
+<td>27.24931\t27.24931</td>
+<td>0.577745</td>
+<td>0.008454</td>
+<td>...</td>
+<td>0\t0.05198273</td>
+<td>60\t59.81638</td>
+<td>0.160310</td>
+<td>0.160317</td>
+<td>0.160302</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>210.14\t210.97</td>
+</tr>
+</tbody>
 </table>
 <p>2 rows × 16588 columns</p>
 </div></div>
@@ -442,7 +481,7 @@ dataframe. This can be quite slow.</p>
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_results = s3s.generate_element_results_dataframe(element_type=s3s.ObjectTypes.Pipe, bulk=True, timestamps=[0, -1]) # fast: reads the result files directly
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_results</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_results_dataframe" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_results_dataframe"><span class="n">s3s</span><span class="o">.</span><span class="n">generate_element_results_dataframe</span></a><span class="p">(</span><span class="n">element_type</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">Pipe</span><span class="p">,</span> <span class="n">bulk</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timestamps</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="c1"># fast: reads the result files directly</span>
 </pre></div>
 </div>
 </div>
@@ -471,7 +510,7 @@ dataframe. This can be quite slow.</p>
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_results.head(3)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_results</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -481,7 +520,7 @@ dataframe. This can be quite slow.</p>
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -499,140 +538,140 @@ dataframe. This can be quite slow.</p>
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr>
-      <th>tk</th>
-      <th colspan="10" halign="left">5448887806005001177</th>
-      <th>...</th>
-      <th colspan="10" halign="left">4622768628845952753</th>
-    </tr>
-    <tr>
-      <th>name</th>
-      <th colspan="10" halign="left">Rohr V-HS-00 V-HS-01</th>
-      <th>...</th>
-      <th colspan="10" halign="left">Rohr R-H-RATHAUS R-KAS-04</th>
-    </tr>
-    <tr>
-      <th>end_nodes</th>
-      <th colspan="10" halign="left">('5431799190353317880', '5141021320509852354', '-1', '-1')</th>
-      <th>...</th>
-      <th colspan="10" halign="left">('5761893596493624260', '5007908863305915354', '-1', '-1')</th>
-    </tr>
-    <tr>
-      <th>property</th>
-      <th>A</th>
-      <th>DTTR</th>
-      <th>DWVERL</th>
-      <th>DWVERLABS</th>
-      <th>IAKTIV</th>
-      <th>IRTRENN</th>
-      <th>JV</th>
-      <th>MVEC</th>
-      <th>PDAMPF</th>
-      <th>PHR</th>
-      <th>...</th>
-      <th>TTRVEC</th>
-      <th>TVEC</th>
-      <th>VAV</th>
-      <th>VI</th>
-      <th>VK</th>
-      <th>VOLDA</th>
-      <th>WVL</th>
-      <th>ZAUS</th>
-      <th>ZEIN</th>
-      <th>ZVEC</th>
-    </tr>
-    <tr>
-      <th>timestamp</th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>2026-01-15 00:00:00.000 +01:00</th>
-      <td>0.0</td>
-      <td>0.053661</td>
-      <td>26.192898</td>
-      <td>2.619290</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.084540</td>
-      <td>27.24994\t27.24994</td>
-      <td>0.577745</td>
-      <td>0.008454</td>
-      <td>...</td>
-      <td>0\t0.05199681</td>
-      <td>60\t59.81641</td>
-      <td>0.160266</td>
-      <td>0.160274</td>
-      <td>0.160259</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>210.14\t210.97</td>
-    </tr>
-    <tr>
-      <th>2026-01-16 00:00:00.000 +01:00</th>
-      <td>0.0</td>
-      <td>0.053662</td>
-      <td>26.179714</td>
-      <td>2.617971</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.084536</td>
-      <td>27.24931\t27.24931</td>
-      <td>0.577745</td>
-      <td>0.008454</td>
-      <td>...</td>
-      <td>0\t0.05198273</td>
-      <td>60\t59.81638</td>
-      <td>0.160310</td>
-      <td>0.160317</td>
-      <td>0.160302</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>210.14\t210.97</td>
-    </tr>
-  </tbody>
+<thead>
+<tr>
+<th>tk</th>
+<th colspan="10" halign="left">5448887806005001177</th>
+<th>...</th>
+<th colspan="10" halign="left">4622768628845952753</th>
+</tr>
+<tr>
+<th>name</th>
+<th colspan="10" halign="left">Rohr V-HS-00 V-HS-01</th>
+<th>...</th>
+<th colspan="10" halign="left">Rohr R-H-RATHAUS R-KAS-04</th>
+</tr>
+<tr>
+<th>end_nodes</th>
+<th colspan="10" halign="left">('5431799190353317880', '5141021320509852354', '-1', '-1')</th>
+<th>...</th>
+<th colspan="10" halign="left">('5761893596493624260', '5007908863305915354', '-1', '-1')</th>
+</tr>
+<tr>
+<th>property</th>
+<th>A</th>
+<th>DTTR</th>
+<th>DWVERL</th>
+<th>DWVERLABS</th>
+<th>IAKTIV</th>
+<th>IRTRENN</th>
+<th>JV</th>
+<th>MVEC</th>
+<th>PDAMPF</th>
+<th>PHR</th>
+<th>...</th>
+<th>TTRVEC</th>
+<th>TVEC</th>
+<th>VAV</th>
+<th>VI</th>
+<th>VK</th>
+<th>VOLDA</th>
+<th>WVL</th>
+<th>ZAUS</th>
+<th>ZEIN</th>
+<th>ZVEC</th>
+</tr>
+<tr>
+<th>timestamp</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>2026-01-15 00:00:00.000 +01:00</th>
+<td>0.0</td>
+<td>0.053661</td>
+<td>26.192898</td>
+<td>2.619290</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.084540</td>
+<td>27.24994\t27.24994</td>
+<td>0.577745</td>
+<td>0.008454</td>
+<td>...</td>
+<td>0\t0.05199681</td>
+<td>60\t59.81641</td>
+<td>0.160266</td>
+<td>0.160274</td>
+<td>0.160259</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>210.14\t210.97</td>
+</tr>
+<tr>
+<th>2026-01-16 00:00:00.000 +01:00</th>
+<td>0.0</td>
+<td>0.053662</td>
+<td>26.179714</td>
+<td>2.617971</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.084536</td>
+<td>27.24931\t27.24931</td>
+<td>0.577745</td>
+<td>0.008454</td>
+<td>...</td>
+<td>0\t0.05198273</td>
+<td>60\t59.81638</td>
+<td>0.160310</td>
+<td>0.160317</td>
+<td>0.160302</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>210.14\t210.97</td>
+</tr>
+</tbody>
 </table>
 <p>2 rows × 16588 columns</p>
 </div></div>
 </div>
 </section>
 <section id="Interior-Points-Formatting">
-<h2>Interior Points Formatting<a class="headerlink" href="#Interior-Points-Formatting" title="Link to this heading"></a></h2>
+<h3>Interior Points Formatting<a class="headerlink" href="#Interior-Points-Formatting" title="Link to this heading"></a></h3>
 <p>Interior points make up a large share of the result data and of the read time, so you should only request them if they are actually required.</p>
 <section id="str">
-<h3>str<a class="headerlink" href="#str" title="Link to this heading"></a></h3>
+<h4>str<a class="headerlink" href="#str" title="Link to this heading"></a></h4>
 <p>By default interior point result properties with bulk=True are formatted as tab-separated strings to be compatible with the format from the bulk=False read.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>tk_of_interest = s3s.GetTkFromIDReference("VL-HS-01", s3s.ObjectTypes.Pipe) # first supply pipe of the main street
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tk_of_interest</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetTkFromIDReference" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetTkFromIDReference"><span class="n">s3s</span><span class="o">.</span><span class="n">GetTkFromIDReference</span></a><span class="p">(</span><span class="s2">"VL-HS-01"</span><span class="p">,</span> <span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">Pipe</span><span class="p">)</span> <span class="c1"># first supply pipe of the main street</span>
 </pre></div>
 </div>
 </div>
@@ -640,7 +679,7 @@ dataframe. This can be quite slow.</p>
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>timestamp_of_interest = "2026-01-15 00:00:00.000 +01:00"
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">timestamp_of_interest</span> <span class="o">=</span> <span class="s2">"2026-01-15 00:00:00.000 +01:00"</span>
 </pre></div>
 </div>
 </div>
@@ -648,7 +687,7 @@ dataframe. This can be quite slow.</p>
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>vec = df_results.xs((tk_of_interest, "PVEC"), axis=1, level=["tk", "property"]).loc[timestamp_of_interest]
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">vec</span> <span class="o">=</span> <span class="n">df_results</span><span class="o">.</span><span class="n">xs</span><span class="p">((</span><span class="n">tk_of_interest</span><span class="p">,</span> <span class="s2">"PVEC"</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="p">[</span><span class="s2">"tk"</span><span class="p">,</span> <span class="s2">"property"</span><span class="p">])</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">timestamp_of_interest</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
@@ -656,7 +695,7 @@ dataframe. This can be quite slow.</p>
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>vec.iloc[0]
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">vec</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
@@ -666,16 +705,16 @@ dataframe. This can be quite slow.</p>
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-&#39;8.636661\t8.64151&#39;
+'8.636661\t8.64151'
 </pre></div></div>
 </div>
 <section id="merge-with-model-data">
-<h4>merge with model data<a class="headerlink" href="#merge-with-model-data" title="Link to this heading"></a></h4>
+<h5>merge with model data<a class="headerlink" href="#merge-with-model-data" title="Link to this heading"></a></h5>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_model_data = s3s.generate_element_model_data_dataframe(element_type=s3s.ObjectTypes.Pipe, properties=["Di"])
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_model_data</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_model_data_dataframe" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_model_data_dataframe"><span class="n">s3s</span><span class="o">.</span><span class="n">generate_element_model_data_dataframe</span></a><span class="p">(</span><span class="n">element_type</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">Pipe</span><span class="p">,</span> <span class="n">properties</span><span class="o">=</span><span class="p">[</span><span class="s2">"Di"</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -687,7 +726,7 @@ dataframe. This can be quite slow.</p>
 [2026-11-25 16:26:31,875] INFO in sir3stoolkit.mantle.dataframes: [model_data] Generating model_data dataframe for element type: ObjectTypes.Pipe
 [2026-11-25 16:26:31,879] INFO in sir3stoolkit.mantle.dataframes: [model_data] Retrieved 572 element(s) of element type ObjectTypes.Pipe.
 [2026-11-25 16:26:31,879] INFO in sir3stoolkit.mantle.dataframes: [Resolving model_data Properties] Using 1 model_data properties.
-[2026-11-25 16:26:31,882] INFO in sir3stoolkit.mantle.dataframes: [model_data] Retrieving model_data properties [&#39;Di&#39;]...
+[2026-11-25 16:26:31,882] INFO in sir3stoolkit.mantle.dataframes: [model_data] Retrieving model_data properties ['Di']...
 [2026-11-25 16:26:31,911] INFO in sir3stoolkit.mantle.dataframes: [model_data] Done. Shape: (572, 2)
 </pre></div></div>
 </div>
@@ -695,7 +734,7 @@ dataframe. This can be quite slow.</p>
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_results = s3s.add_interior_points_to_start_end_sequence(df_results)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_results</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.add_interior_points_to_start_end_sequence" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.add_interior_points_to_start_end_sequence"><span class="n">s3s</span><span class="o">.</span><span class="n">add_interior_points_to_start_end_sequence</span></a><span class="p">(</span><span class="n">df_results</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -703,7 +742,7 @@ dataframe. This can be quite slow.</p>
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_results, timestamp_to_tuple_index = s3s.convert_rows_to_single_tuple_row(df_results)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_results</span><span class="p">,</span> <span class="n">timestamp_to_tuple_index</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.convert_rows_to_single_tuple_row" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.convert_rows_to_single_tuple_row"><span class="n">s3s</span><span class="o">.</span><span class="n">convert_rows_to_single_tuple_row</span></a><span class="p">(</span><span class="n">df_results</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -720,7 +759,7 @@ dataframe. This can be quite slow.</p>
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df = s3s.merge_model_data_and_results(df_model_data, df_results)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.merge_model_data_and_results" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.merge_model_data_and_results"><span class="n">s3s</span><span class="o">.</span><span class="n">merge_model_data_and_results</span></a><span class="p">(</span><span class="n">df_model_data</span><span class="p">,</span> <span class="n">df_results</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -728,7 +767,7 @@ dataframe. This can be quite slow.</p>
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df.head()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -738,7 +777,7 @@ dataframe. This can be quite slow.</p>
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -752,154 +791,154 @@ dataframe. This can be quite slow.</p>
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>tk</th>
-      <th>Di</th>
-      <th>A</th>
-      <th>DTTR</th>
-      <th>DWVERL</th>
-      <th>DWVERLABS</th>
-      <th>IAKTIV</th>
-      <th>IRTRENN</th>
-      <th>JV</th>
-      <th>MVEC_end</th>
-      <th>...</th>
-      <th>VAV</th>
-      <th>VI</th>
-      <th>VK</th>
-      <th>VOLDA</th>
-      <th>WVL</th>
-      <th>ZAUS</th>
-      <th>ZEIN</th>
-      <th>ZVEC_end</th>
-      <th>ZVEC_sequence</th>
-      <th>ZVEC_start</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>4612274316321154308</td>
-      <td>30.4</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.017941685, 0.017938588)</td>
-      <td>(13.764609, 13.765386)</td>
-      <td>(0.20646915, 0.20648079)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.6026315, 0.602839)</td>
-      <td>(0.163439, 0.1634675)</td>
-      <td>...</td>
-      <td>(0.23223385, 0.23227394)</td>
-      <td>(0.23225638, 0.23229717)</td>
-      <td>(0.23220964, 0.23225045)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(208.7, 208.7)</td>
-      <td>((208.31, 208.7), (208.31, 208.7))</td>
-      <td>(208.31, 208.31)</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>4614940901611765838</td>
-      <td>30.4</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.017313076, 0.017308816)</td>
-      <td>(13.841067, 13.84068)</td>
-      <td>(0.20761602, 0.2076102)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.6470199, 0.64733833)</td>
-      <td>(0.1693296, 0.1693717)</td>
-      <td>...</td>
-      <td>(0.24066588, 0.24072511)</td>
-      <td>(0.24068691, 0.24074681)</td>
-      <td>(0.24064346, 0.2407033)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(197.97, 197.97)</td>
-      <td>((198.04, 197.97), (198.04, 197.97))</td>
-      <td>(198.04, 198.04)</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>4618102496224966047</td>
-      <td>30.4</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.039666574, 0.039651792)</td>
-      <td>(13.821736, 13.821945)</td>
-      <td>(0.20732605, 0.20732918)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.12326645, 0.12335833)</td>
-      <td>(0.07391112, 0.07393897)</td>
-      <td>...</td>
-      <td>(0.105042264, 0.10508142)</td>
-      <td>(0.10506366, 0.10510327)</td>
-      <td>(0.105019934, 0.105059534)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(200.24, 200.24)</td>
-      <td>((200.32, 200.24), (200.32, 200.24))</td>
-      <td>(200.32, 200.32)</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>4618494560130677338</td>
-      <td>82.5</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.022687588, 0.022679714)</td>
-      <td>(11.63308, 11.637901)</td>
-      <td>(0.581654, 0.58189505)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.5084495, 0.5087894)</td>
-      <td>(3.219939, 3.221066)</td>
-      <td>...</td>
-      <td>(0.61218005, 0.6123926)</td>
-      <td>(0.6121851, 0.6123993)</td>
-      <td>(0.6121717, 0.61238587)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(199.02, 199.02)</td>
-      <td>((199.72, 199.02), (199.72, 199.02))</td>
-      <td>(199.72, 199.72)</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>4619202338427165336</td>
-      <td>54.5</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.038229566, 0.038274378)</td>
-      <td>(14.316172, 14.317654)</td>
-      <td>(0.7158086, 0.7158827)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.3026995, 0.30202326)</td>
-      <td>(0.821668, 0.8207069)</td>
-      <td>...</td>
-      <td>(0.3633023, 0.36287695)</td>
-      <td>(0.36332485, 0.36290008)</td>
-      <td>(0.363278, 0.36285344)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(201.1, 201.1)</td>
-      <td>((199.92, 201.1), (199.92, 201.1))</td>
-      <td>(199.92, 199.92)</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>tk</th>
+<th>Di</th>
+<th>A</th>
+<th>DTTR</th>
+<th>DWVERL</th>
+<th>DWVERLABS</th>
+<th>IAKTIV</th>
+<th>IRTRENN</th>
+<th>JV</th>
+<th>MVEC_end</th>
+<th>...</th>
+<th>VAV</th>
+<th>VI</th>
+<th>VK</th>
+<th>VOLDA</th>
+<th>WVL</th>
+<th>ZAUS</th>
+<th>ZEIN</th>
+<th>ZVEC_end</th>
+<th>ZVEC_sequence</th>
+<th>ZVEC_start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>4612274316321154308</td>
+<td>30.4</td>
+<td>(0.0, 0.0)</td>
+<td>(0.017941685, 0.017938588)</td>
+<td>(13.764609, 13.765386)</td>
+<td>(0.20646915, 0.20648079)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.6026315, 0.602839)</td>
+<td>(0.163439, 0.1634675)</td>
+<td>...</td>
+<td>(0.23223385, 0.23227394)</td>
+<td>(0.23225638, 0.23229717)</td>
+<td>(0.23220964, 0.23225045)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(208.7, 208.7)</td>
+<td>((208.31, 208.7), (208.31, 208.7))</td>
+<td>(208.31, 208.31)</td>
+</tr>
+<tr>
+<th>1</th>
+<td>4614940901611765838</td>
+<td>30.4</td>
+<td>(0.0, 0.0)</td>
+<td>(0.017313076, 0.017308816)</td>
+<td>(13.841067, 13.84068)</td>
+<td>(0.20761602, 0.2076102)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.6470199, 0.64733833)</td>
+<td>(0.1693296, 0.1693717)</td>
+<td>...</td>
+<td>(0.24066588, 0.24072511)</td>
+<td>(0.24068691, 0.24074681)</td>
+<td>(0.24064346, 0.2407033)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(197.97, 197.97)</td>
+<td>((198.04, 197.97), (198.04, 197.97))</td>
+<td>(198.04, 198.04)</td>
+</tr>
+<tr>
+<th>2</th>
+<td>4618102496224966047</td>
+<td>30.4</td>
+<td>(0.0, 0.0)</td>
+<td>(0.039666574, 0.039651792)</td>
+<td>(13.821736, 13.821945)</td>
+<td>(0.20732605, 0.20732918)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.12326645, 0.12335833)</td>
+<td>(0.07391112, 0.07393897)</td>
+<td>...</td>
+<td>(0.105042264, 0.10508142)</td>
+<td>(0.10506366, 0.10510327)</td>
+<td>(0.105019934, 0.105059534)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(200.24, 200.24)</td>
+<td>((200.32, 200.24), (200.32, 200.24))</td>
+<td>(200.32, 200.32)</td>
+</tr>
+<tr>
+<th>3</th>
+<td>4618494560130677338</td>
+<td>82.5</td>
+<td>(0.0, 0.0)</td>
+<td>(0.022687588, 0.022679714)</td>
+<td>(11.63308, 11.637901)</td>
+<td>(0.581654, 0.58189505)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.5084495, 0.5087894)</td>
+<td>(3.219939, 3.221066)</td>
+<td>...</td>
+<td>(0.61218005, 0.6123926)</td>
+<td>(0.6121851, 0.6123993)</td>
+<td>(0.6121717, 0.61238587)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(199.02, 199.02)</td>
+<td>((199.72, 199.02), (199.72, 199.02))</td>
+<td>(199.72, 199.72)</td>
+</tr>
+<tr>
+<th>4</th>
+<td>4619202338427165336</td>
+<td>54.5</td>
+<td>(0.0, 0.0)</td>
+<td>(0.038229566, 0.038274378)</td>
+<td>(14.316172, 14.317654)</td>
+<td>(0.7158086, 0.7158827)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.3026995, 0.30202326)</td>
+<td>(0.821668, 0.8207069)</td>
+<td>...</td>
+<td>(0.3633023, 0.36287695)</td>
+<td>(0.36332485, 0.36290008)</td>
+<td>(0.363278, 0.36285344)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(201.1, 201.1)</td>
+<td>((199.92, 201.1), (199.92, 201.1))</td>
+<td>(199.92, 199.92)</td>
+</tr>
+</tbody>
 </table>
 <p>5 rows × 49 columns</p>
 </div></div>
@@ -907,14 +946,14 @@ dataframe. This can be quite slow.</p>
 </section>
 </section>
 <section id="multiindex">
-<h3>multiindex<a class="headerlink" href="#multiindex" title="Link to this heading"></a></h3>
+<h4>multiindex<a class="headerlink" href="#multiindex" title="Link to this heading"></a></h4>
 <p>But for even faster result retrieval use vec_format = “multiindex”. Every interior point has its own sub column. This scales for larger models and can have quite a large time saving effect.</p>
 <p>Unless you still rely on some older toolkit code using the str formatting to merge the results with model data, multiindex formatting is superior.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_results = s3s.generate_element_results_dataframe(element_type=s3s.ObjectTypes.Pipe, bulk=True, timestamps=[0, -1], vec_format="multiindex")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_results</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_results_dataframe" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_results_dataframe"><span class="n">s3s</span><span class="o">.</span><span class="n">generate_element_results_dataframe</span></a><span class="p">(</span><span class="n">element_type</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">Pipe</span><span class="p">,</span> <span class="n">bulk</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timestamps</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">vec_format</span><span class="o">=</span><span class="s2">"multiindex"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -940,7 +979,7 @@ dataframe. This can be quite slow.</p>
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_results.head()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_results</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -950,7 +989,7 @@ dataframe. This can be quite slow.</p>
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -968,146 +1007,146 @@ dataframe. This can be quite slow.</p>
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr>
-      <th>tk</th>
-      <th colspan="10" halign="left">5448887806005001177</th>
-      <th>...</th>
-      <th colspan="10" halign="left">4622768628845952753</th>
-    </tr>
-    <tr>
-      <th>name</th>
-      <th colspan="10" halign="left">Rohr V-HS-00 V-HS-01</th>
-      <th>...</th>
-      <th colspan="10" halign="left">Rohr R-H-RATHAUS R-KAS-04</th>
-    </tr>
-    <tr>
-      <th>end_nodes</th>
-      <th colspan="10" halign="left">('5431799190353317880', '5141021320509852354', '-1', '-1')</th>
-      <th>...</th>
-      <th colspan="10" halign="left">('5761893596493624260', '5007908863305915354', '-1', '-1')</th>
-    </tr>
-    <tr>
-      <th>property</th>
-      <th>A</th>
-      <th>DTTR</th>
-      <th>DWVERL</th>
-      <th>DWVERLABS</th>
-      <th>IAKTIV</th>
-      <th>IRTRENN</th>
-      <th>JV</th>
-      <th colspan="2" halign="left">MVEC</th>
-      <th>PDAMPF</th>
-      <th>...</th>
-      <th>TVEC</th>
-      <th>VAV</th>
-      <th>VI</th>
-      <th>VK</th>
-      <th>VOLDA</th>
-      <th>WVL</th>
-      <th>ZAUS</th>
-      <th>ZEIN</th>
-      <th colspan="2" halign="left">ZVEC</th>
-    </tr>
-    <tr>
-      <th>interior points</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>0</th>
-      <th>1</th>
-      <th>-1</th>
-      <th>...</th>
-      <th>1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>0</th>
-      <th>1</th>
-    </tr>
-    <tr>
-      <th>timestamp</th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>2026-01-15 00:00:00.000 +01:00</th>
-      <td>0.0</td>
-      <td>0.053661</td>
-      <td>26.192898</td>
-      <td>2.619290</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.084540</td>
-      <td>27.249939</td>
-      <td>27.249939</td>
-      <td>0.577745</td>
-      <td>...</td>
-      <td>59.816406</td>
-      <td>0.160266</td>
-      <td>0.160274</td>
-      <td>0.160259</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>210.139999</td>
-      <td>210.970001</td>
-    </tr>
-    <tr>
-      <th>2026-01-16 00:00:00.000 +01:00</th>
-      <td>0.0</td>
-      <td>0.053662</td>
-      <td>26.179714</td>
-      <td>2.617971</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.084536</td>
-      <td>27.249308</td>
-      <td>27.249308</td>
-      <td>0.577745</td>
-      <td>...</td>
-      <td>59.816376</td>
-      <td>0.160310</td>
-      <td>0.160317</td>
-      <td>0.160302</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>210.139999</td>
-      <td>210.970001</td>
-    </tr>
-  </tbody>
+<thead>
+<tr>
+<th>tk</th>
+<th colspan="10" halign="left">5448887806005001177</th>
+<th>...</th>
+<th colspan="10" halign="left">4622768628845952753</th>
+</tr>
+<tr>
+<th>name</th>
+<th colspan="10" halign="left">Rohr V-HS-00 V-HS-01</th>
+<th>...</th>
+<th colspan="10" halign="left">Rohr R-H-RATHAUS R-KAS-04</th>
+</tr>
+<tr>
+<th>end_nodes</th>
+<th colspan="10" halign="left">('5431799190353317880', '5141021320509852354', '-1', '-1')</th>
+<th>...</th>
+<th colspan="10" halign="left">('5761893596493624260', '5007908863305915354', '-1', '-1')</th>
+</tr>
+<tr>
+<th>property</th>
+<th>A</th>
+<th>DTTR</th>
+<th>DWVERL</th>
+<th>DWVERLABS</th>
+<th>IAKTIV</th>
+<th>IRTRENN</th>
+<th>JV</th>
+<th colspan="2" halign="left">MVEC</th>
+<th>PDAMPF</th>
+<th>...</th>
+<th>TVEC</th>
+<th>VAV</th>
+<th>VI</th>
+<th>VK</th>
+<th>VOLDA</th>
+<th>WVL</th>
+<th>ZAUS</th>
+<th>ZEIN</th>
+<th colspan="2" halign="left">ZVEC</th>
+</tr>
+<tr>
+<th>interior points</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>0</th>
+<th>1</th>
+<th>-1</th>
+<th>...</th>
+<th>1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>0</th>
+<th>1</th>
+</tr>
+<tr>
+<th>timestamp</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>2026-01-15 00:00:00.000 +01:00</th>
+<td>0.0</td>
+<td>0.053661</td>
+<td>26.192898</td>
+<td>2.619290</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.084540</td>
+<td>27.249939</td>
+<td>27.249939</td>
+<td>0.577745</td>
+<td>...</td>
+<td>59.816406</td>
+<td>0.160266</td>
+<td>0.160274</td>
+<td>0.160259</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>210.139999</td>
+<td>210.970001</td>
+</tr>
+<tr>
+<th>2026-01-16 00:00:00.000 +01:00</th>
+<td>0.0</td>
+<td>0.053662</td>
+<td>26.179714</td>
+<td>2.617971</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.084536</td>
+<td>27.249308</td>
+<td>27.249308</td>
+<td>0.577745</td>
+<td>...</td>
+<td>59.816376</td>
+<td>0.160310</td>
+<td>0.160317</td>
+<td>0.160302</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>210.139999</td>
+<td>210.970001</td>
+</tr>
+</tbody>
 </table>
 <p>2 rows × 21880 columns</p>
 </div></div>
@@ -1117,7 +1156,7 @@ dataframe. This can be quite slow.</p>
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>vec = df_results.xs((tk_of_interest, "PVEC"), axis=1, level=["tk", "property"]).loc[timestamp_of_interest].to_list()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">vec</span> <span class="o">=</span> <span class="n">df_results</span><span class="o">.</span><span class="n">xs</span><span class="p">((</span><span class="n">tk_of_interest</span><span class="p">,</span> <span class="s2">"PVEC"</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="p">[</span><span class="s2">"tk"</span><span class="p">,</span> <span class="s2">"property"</span><span class="p">])</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">timestamp_of_interest</span><span class="p">]</span><span class="o">.</span><span class="n">to_list</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1125,7 +1164,7 @@ dataframe. This can be quite slow.</p>
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>type(vec)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">type</span><span class="p">(</span><span class="n">vec</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1142,7 +1181,7 @@ list
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>vec
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">vec</span>
 </pre></div>
 </div>
 </div>
@@ -1160,7 +1199,7 @@ list
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_results.columns = df_results.columns.droplevel(["name", "end_nodes"])
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_results</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="n">df_results</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">droplevel</span><span class="p">([</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"end_nodes"</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -1169,7 +1208,7 @@ list
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_results.head()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_results</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1179,7 +1218,7 @@ list
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -1197,134 +1236,134 @@ list
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr>
-      <th>tk</th>
-      <th colspan="10" halign="left">5448887806005001177</th>
-      <th>...</th>
-      <th colspan="10" halign="left">4622768628845952753</th>
-    </tr>
-    <tr>
-      <th>property</th>
-      <th>A</th>
-      <th>DTTR</th>
-      <th>DWVERL</th>
-      <th>DWVERLABS</th>
-      <th>IAKTIV</th>
-      <th>IRTRENN</th>
-      <th>JV</th>
-      <th colspan="2" halign="left">MVEC</th>
-      <th>PDAMPF</th>
-      <th>...</th>
-      <th>TVEC</th>
-      <th>VAV</th>
-      <th>VI</th>
-      <th>VK</th>
-      <th>VOLDA</th>
-      <th>WVL</th>
-      <th>ZAUS</th>
-      <th>ZEIN</th>
-      <th colspan="2" halign="left">ZVEC</th>
-    </tr>
-    <tr>
-      <th>interior points</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>0</th>
-      <th>1</th>
-      <th>-1</th>
-      <th>...</th>
-      <th>1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>0</th>
-      <th>1</th>
-    </tr>
-    <tr>
-      <th>timestamp</th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>2026-01-15 00:00:00.000 +01:00</th>
-      <td>0.0</td>
-      <td>0.053661</td>
-      <td>26.192898</td>
-      <td>2.619290</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.084540</td>
-      <td>27.249939</td>
-      <td>27.249939</td>
-      <td>0.577745</td>
-      <td>...</td>
-      <td>59.816406</td>
-      <td>0.160266</td>
-      <td>0.160274</td>
-      <td>0.160259</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>210.139999</td>
-      <td>210.970001</td>
-    </tr>
-    <tr>
-      <th>2026-01-16 00:00:00.000 +01:00</th>
-      <td>0.0</td>
-      <td>0.053662</td>
-      <td>26.179714</td>
-      <td>2.617971</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.084536</td>
-      <td>27.249308</td>
-      <td>27.249308</td>
-      <td>0.577745</td>
-      <td>...</td>
-      <td>59.816376</td>
-      <td>0.160310</td>
-      <td>0.160317</td>
-      <td>0.160302</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>210.139999</td>
-      <td>210.970001</td>
-    </tr>
-  </tbody>
+<thead>
+<tr>
+<th>tk</th>
+<th colspan="10" halign="left">5448887806005001177</th>
+<th>...</th>
+<th colspan="10" halign="left">4622768628845952753</th>
+</tr>
+<tr>
+<th>property</th>
+<th>A</th>
+<th>DTTR</th>
+<th>DWVERL</th>
+<th>DWVERLABS</th>
+<th>IAKTIV</th>
+<th>IRTRENN</th>
+<th>JV</th>
+<th colspan="2" halign="left">MVEC</th>
+<th>PDAMPF</th>
+<th>...</th>
+<th>TVEC</th>
+<th>VAV</th>
+<th>VI</th>
+<th>VK</th>
+<th>VOLDA</th>
+<th>WVL</th>
+<th>ZAUS</th>
+<th>ZEIN</th>
+<th colspan="2" halign="left">ZVEC</th>
+</tr>
+<tr>
+<th>interior points</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>0</th>
+<th>1</th>
+<th>-1</th>
+<th>...</th>
+<th>1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>0</th>
+<th>1</th>
+</tr>
+<tr>
+<th>timestamp</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>2026-01-15 00:00:00.000 +01:00</th>
+<td>0.0</td>
+<td>0.053661</td>
+<td>26.192898</td>
+<td>2.619290</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.084540</td>
+<td>27.249939</td>
+<td>27.249939</td>
+<td>0.577745</td>
+<td>...</td>
+<td>59.816406</td>
+<td>0.160266</td>
+<td>0.160274</td>
+<td>0.160259</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>210.139999</td>
+<td>210.970001</td>
+</tr>
+<tr>
+<th>2026-01-16 00:00:00.000 +01:00</th>
+<td>0.0</td>
+<td>0.053662</td>
+<td>26.179714</td>
+<td>2.617971</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.084536</td>
+<td>27.249308</td>
+<td>27.249308</td>
+<td>0.577745</td>
+<td>...</td>
+<td>59.816376</td>
+<td>0.160310</td>
+<td>0.160317</td>
+<td>0.160302</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>210.139999</td>
+<td>210.970001</td>
+</tr>
+</tbody>
 </table>
 <p>2 rows × 21880 columns</p>
 </div></div>
@@ -1333,7 +1372,7 @@ list
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>vec = df_results.loc[timestamp_of_interest, (tk_of_interest, "PVEC")].to_list()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">vec</span> <span class="o">=</span> <span class="n">df_results</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">timestamp_of_interest</span><span class="p">,</span> <span class="p">(</span><span class="n">tk_of_interest</span><span class="p">,</span> <span class="s2">"PVEC"</span><span class="p">)]</span><span class="o">.</span><span class="n">to_list</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1341,7 +1380,7 @@ list
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>vec
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">vec</span>
 </pre></div>
 </div>
 </div>
@@ -1355,12 +1394,12 @@ list
 </pre></div></div>
 </div>
 <section id="id1">
-<h4>merge with model data<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
+<h5>merge with model data<a class="headerlink" href="#id1" title="Link to this heading"></a></h5>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df = s3s.merge_model_data_and_results(df_model_data, df_results)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.merge_model_data_and_results" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.merge_model_data_and_results"><span class="n">s3s</span><span class="o">.</span><span class="n">merge_model_data_and_results</span></a><span class="p">(</span><span class="n">df_model_data</span><span class="p">,</span> <span class="n">df_results</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1368,7 +1407,7 @@ list
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df.head()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1378,7 +1417,7 @@ list
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -1392,154 +1431,154 @@ list
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>tk</th>
-      <th>Di</th>
-      <th>A</th>
-      <th>DTTR</th>
-      <th>DWVERL</th>
-      <th>DWVERLABS</th>
-      <th>IAKTIV</th>
-      <th>IRTRENN</th>
-      <th>JV</th>
-      <th>MVEC_end</th>
-      <th>...</th>
-      <th>VAV</th>
-      <th>VI</th>
-      <th>VK</th>
-      <th>VOLDA</th>
-      <th>WVL</th>
-      <th>ZAUS</th>
-      <th>ZEIN</th>
-      <th>ZVEC_end</th>
-      <th>ZVEC_sequence</th>
-      <th>ZVEC_start</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>4612274316321154308</td>
-      <td>30.4</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.017941685, 0.017938588)</td>
-      <td>(13.764609, 13.765386)</td>
-      <td>(0.20646915, 0.20648079)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.6026315, 0.602839)</td>
-      <td>(0.16343898, 0.16346753)</td>
-      <td>...</td>
-      <td>(0.23223385, 0.23227394)</td>
-      <td>(0.23225638, 0.23229717)</td>
-      <td>(0.23220964, 0.23225045)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(208.7, 208.7)</td>
-      <td>((208.31, 208.7), (208.31, 208.7))</td>
-      <td>(208.31, 208.31)</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>4614940901611765838</td>
-      <td>30.4</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.017313076, 0.017308816)</td>
-      <td>(13.841067, 13.84068)</td>
-      <td>(0.20761602, 0.2076102)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.6470199, 0.64733833)</td>
-      <td>(0.16932957, 0.16937166)</td>
-      <td>...</td>
-      <td>(0.24066588, 0.24072511)</td>
-      <td>(0.24068691, 0.24074681)</td>
-      <td>(0.24064346, 0.2407033)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(197.97, 197.97)</td>
-      <td>((198.04, 197.97), (198.04, 197.97))</td>
-      <td>(198.04, 198.04)</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>4618102496224966047</td>
-      <td>30.4</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.039666574, 0.039651792)</td>
-      <td>(13.821736, 13.821945)</td>
-      <td>(0.20732605, 0.20732918)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.12326645, 0.12335833)</td>
-      <td>(0.07391112, 0.07393897)</td>
-      <td>...</td>
-      <td>(0.105042264, 0.10508142)</td>
-      <td>(0.10506366, 0.10510327)</td>
-      <td>(0.105019934, 0.105059534)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(200.24, 200.24)</td>
-      <td>((200.32, 200.24), (200.32, 200.24))</td>
-      <td>(200.32, 200.32)</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>4618494560130677338</td>
-      <td>82.5</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.022687588, 0.022679714)</td>
-      <td>(11.63308, 11.637901)</td>
-      <td>(0.581654, 0.58189505)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.5084495, 0.5087894)</td>
-      <td>(3.2199388, 3.2210655)</td>
-      <td>...</td>
-      <td>(0.61218005, 0.6123926)</td>
-      <td>(0.6121851, 0.6123993)</td>
-      <td>(0.6121717, 0.61238587)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(199.02, 199.02)</td>
-      <td>((199.72, 199.02), (199.72, 199.02))</td>
-      <td>(199.72, 199.72)</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>4619202338427165336</td>
-      <td>54.5</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.038229566, 0.038274378)</td>
-      <td>(14.316172, 14.317654)</td>
-      <td>(0.7158086, 0.7158827)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.3026995, 0.30202326)</td>
-      <td>(0.821668, 0.8207069)</td>
-      <td>...</td>
-      <td>(0.3633023, 0.36287695)</td>
-      <td>(0.36332485, 0.36290008)</td>
-      <td>(0.363278, 0.36285344)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(201.1, 201.1)</td>
-      <td>((199.92, 201.1), (199.92, 201.1))</td>
-      <td>(199.92, 199.92)</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>tk</th>
+<th>Di</th>
+<th>A</th>
+<th>DTTR</th>
+<th>DWVERL</th>
+<th>DWVERLABS</th>
+<th>IAKTIV</th>
+<th>IRTRENN</th>
+<th>JV</th>
+<th>MVEC_end</th>
+<th>...</th>
+<th>VAV</th>
+<th>VI</th>
+<th>VK</th>
+<th>VOLDA</th>
+<th>WVL</th>
+<th>ZAUS</th>
+<th>ZEIN</th>
+<th>ZVEC_end</th>
+<th>ZVEC_sequence</th>
+<th>ZVEC_start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>4612274316321154308</td>
+<td>30.4</td>
+<td>(0.0, 0.0)</td>
+<td>(0.017941685, 0.017938588)</td>
+<td>(13.764609, 13.765386)</td>
+<td>(0.20646915, 0.20648079)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.6026315, 0.602839)</td>
+<td>(0.16343898, 0.16346753)</td>
+<td>...</td>
+<td>(0.23223385, 0.23227394)</td>
+<td>(0.23225638, 0.23229717)</td>
+<td>(0.23220964, 0.23225045)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(208.7, 208.7)</td>
+<td>((208.31, 208.7), (208.31, 208.7))</td>
+<td>(208.31, 208.31)</td>
+</tr>
+<tr>
+<th>1</th>
+<td>4614940901611765838</td>
+<td>30.4</td>
+<td>(0.0, 0.0)</td>
+<td>(0.017313076, 0.017308816)</td>
+<td>(13.841067, 13.84068)</td>
+<td>(0.20761602, 0.2076102)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.6470199, 0.64733833)</td>
+<td>(0.16932957, 0.16937166)</td>
+<td>...</td>
+<td>(0.24066588, 0.24072511)</td>
+<td>(0.24068691, 0.24074681)</td>
+<td>(0.24064346, 0.2407033)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(197.97, 197.97)</td>
+<td>((198.04, 197.97), (198.04, 197.97))</td>
+<td>(198.04, 198.04)</td>
+</tr>
+<tr>
+<th>2</th>
+<td>4618102496224966047</td>
+<td>30.4</td>
+<td>(0.0, 0.0)</td>
+<td>(0.039666574, 0.039651792)</td>
+<td>(13.821736, 13.821945)</td>
+<td>(0.20732605, 0.20732918)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.12326645, 0.12335833)</td>
+<td>(0.07391112, 0.07393897)</td>
+<td>...</td>
+<td>(0.105042264, 0.10508142)</td>
+<td>(0.10506366, 0.10510327)</td>
+<td>(0.105019934, 0.105059534)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(200.24, 200.24)</td>
+<td>((200.32, 200.24), (200.32, 200.24))</td>
+<td>(200.32, 200.32)</td>
+</tr>
+<tr>
+<th>3</th>
+<td>4618494560130677338</td>
+<td>82.5</td>
+<td>(0.0, 0.0)</td>
+<td>(0.022687588, 0.022679714)</td>
+<td>(11.63308, 11.637901)</td>
+<td>(0.581654, 0.58189505)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.5084495, 0.5087894)</td>
+<td>(3.2199388, 3.2210655)</td>
+<td>...</td>
+<td>(0.61218005, 0.6123926)</td>
+<td>(0.6121851, 0.6123993)</td>
+<td>(0.6121717, 0.61238587)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(199.02, 199.02)</td>
+<td>((199.72, 199.02), (199.72, 199.02))</td>
+<td>(199.72, 199.72)</td>
+</tr>
+<tr>
+<th>4</th>
+<td>4619202338427165336</td>
+<td>54.5</td>
+<td>(0.0, 0.0)</td>
+<td>(0.038229566, 0.038274378)</td>
+<td>(14.316172, 14.317654)</td>
+<td>(0.7158086, 0.7158827)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.3026995, 0.30202326)</td>
+<td>(0.821668, 0.8207069)</td>
+<td>...</td>
+<td>(0.3633023, 0.36287695)</td>
+<td>(0.36332485, 0.36290008)</td>
+<td>(0.363278, 0.36285344)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(201.1, 201.1)</td>
+<td>((199.92, 201.1), (199.92, 201.1))</td>
+<td>(199.92, 199.92)</td>
+</tr>
+</tbody>
 </table>
 <p>5 rows × 49 columns</p>
 </div></div>
@@ -1548,13 +1587,13 @@ list
 </section>
 </section>
 <section id="Without-Names-and-End-Nodes">
-<h2>Without Names and End Nodes<a class="headerlink" href="#Without-Names-and-End-Nodes" title="Link to this heading"></a></h2>
+<h3>Without Names and End Nodes<a class="headerlink" href="#Without-Names-and-End-Nodes" title="Link to this heading"></a></h3>
 <p>Looking up names and end nodes costs two API calls per element - on large models that can take longer than the bulk read itself. If you don’t need them, set include_name_and_end_nodes=False: the columns are then just tk, property and interior points.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[34]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_results = s3s.generate_element_results_dataframe(element_type=s3s.ObjectTypes.Pipe, bulk=True, timestamps=[0, -1], vec_format="multiindex", include_name_and_end_nodes=False)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_results</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_results_dataframe" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_results_dataframe"><span class="n">s3s</span><span class="o">.</span><span class="n">generate_element_results_dataframe</span></a><span class="p">(</span><span class="n">element_type</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">Pipe</span><span class="p">,</span> <span class="n">bulk</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timestamps</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">vec_format</span><span class="o">=</span><span class="s2">"multiindex"</span><span class="p">,</span> <span class="n">include_name_and_end_nodes</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1579,7 +1618,7 @@ list
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[35]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_results.head()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_results</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1589,7 +1628,7 @@ list
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -1607,134 +1646,134 @@ list
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr>
-      <th>tk</th>
-      <th colspan="10" halign="left">5448887806005001177</th>
-      <th>...</th>
-      <th colspan="10" halign="left">4622768628845952753</th>
-    </tr>
-    <tr>
-      <th>property</th>
-      <th>A</th>
-      <th>DTTR</th>
-      <th>DWVERL</th>
-      <th>DWVERLABS</th>
-      <th>IAKTIV</th>
-      <th>IRTRENN</th>
-      <th>JV</th>
-      <th colspan="2" halign="left">MVEC</th>
-      <th>PDAMPF</th>
-      <th>...</th>
-      <th>TVEC</th>
-      <th>VAV</th>
-      <th>VI</th>
-      <th>VK</th>
-      <th>VOLDA</th>
-      <th>WVL</th>
-      <th>ZAUS</th>
-      <th>ZEIN</th>
-      <th colspan="2" halign="left">ZVEC</th>
-    </tr>
-    <tr>
-      <th>interior points</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>0</th>
-      <th>1</th>
-      <th>-1</th>
-      <th>...</th>
-      <th>1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>-1</th>
-      <th>0</th>
-      <th>1</th>
-    </tr>
-    <tr>
-      <th>timestamp</th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>2026-01-15 00:00:00.000 +01:00</th>
-      <td>0.0</td>
-      <td>0.053661</td>
-      <td>26.192898</td>
-      <td>2.619290</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.084540</td>
-      <td>27.249939</td>
-      <td>27.249939</td>
-      <td>0.577745</td>
-      <td>...</td>
-      <td>59.816406</td>
-      <td>0.160266</td>
-      <td>0.160274</td>
-      <td>0.160259</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>210.139999</td>
-      <td>210.970001</td>
-    </tr>
-    <tr>
-      <th>2026-01-16 00:00:00.000 +01:00</th>
-      <td>0.0</td>
-      <td>0.053662</td>
-      <td>26.179714</td>
-      <td>2.617971</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.084536</td>
-      <td>27.249308</td>
-      <td>27.249308</td>
-      <td>0.577745</td>
-      <td>...</td>
-      <td>59.816376</td>
-      <td>0.160310</td>
-      <td>0.160317</td>
-      <td>0.160302</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>210.139999</td>
-      <td>210.970001</td>
-    </tr>
-  </tbody>
+<thead>
+<tr>
+<th>tk</th>
+<th colspan="10" halign="left">5448887806005001177</th>
+<th>...</th>
+<th colspan="10" halign="left">4622768628845952753</th>
+</tr>
+<tr>
+<th>property</th>
+<th>A</th>
+<th>DTTR</th>
+<th>DWVERL</th>
+<th>DWVERLABS</th>
+<th>IAKTIV</th>
+<th>IRTRENN</th>
+<th>JV</th>
+<th colspan="2" halign="left">MVEC</th>
+<th>PDAMPF</th>
+<th>...</th>
+<th>TVEC</th>
+<th>VAV</th>
+<th>VI</th>
+<th>VK</th>
+<th>VOLDA</th>
+<th>WVL</th>
+<th>ZAUS</th>
+<th>ZEIN</th>
+<th colspan="2" halign="left">ZVEC</th>
+</tr>
+<tr>
+<th>interior points</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>0</th>
+<th>1</th>
+<th>-1</th>
+<th>...</th>
+<th>1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>-1</th>
+<th>0</th>
+<th>1</th>
+</tr>
+<tr>
+<th>timestamp</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>2026-01-15 00:00:00.000 +01:00</th>
+<td>0.0</td>
+<td>0.053661</td>
+<td>26.192898</td>
+<td>2.619290</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.084540</td>
+<td>27.249939</td>
+<td>27.249939</td>
+<td>0.577745</td>
+<td>...</td>
+<td>59.816406</td>
+<td>0.160266</td>
+<td>0.160274</td>
+<td>0.160259</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>210.139999</td>
+<td>210.970001</td>
+</tr>
+<tr>
+<th>2026-01-16 00:00:00.000 +01:00</th>
+<td>0.0</td>
+<td>0.053662</td>
+<td>26.179714</td>
+<td>2.617971</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.084536</td>
+<td>27.249308</td>
+<td>27.249308</td>
+<td>0.577745</td>
+<td>...</td>
+<td>59.816376</td>
+<td>0.160310</td>
+<td>0.160317</td>
+<td>0.160302</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>210.139999</td>
+<td>210.970001</td>
+</tr>
+</tbody>
 </table>
 <p>2 rows × 21880 columns</p>
 </div></div>
@@ -1744,7 +1783,7 @@ list
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[36]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df = s3s.merge_model_data_and_results(df_model_data, df_results)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.merge_model_data_and_results" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.merge_model_data_and_results"><span class="n">s3s</span><span class="o">.</span><span class="n">merge_model_data_and_results</span></a><span class="p">(</span><span class="n">df_model_data</span><span class="p">,</span> <span class="n">df_results</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1752,7 +1791,7 @@ list
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df.head()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1762,7 +1801,7 @@ list
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -1776,154 +1815,154 @@ list
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>tk</th>
-      <th>Di</th>
-      <th>A</th>
-      <th>DTTR</th>
-      <th>DWVERL</th>
-      <th>DWVERLABS</th>
-      <th>IAKTIV</th>
-      <th>IRTRENN</th>
-      <th>JV</th>
-      <th>MVEC_end</th>
-      <th>...</th>
-      <th>VAV</th>
-      <th>VI</th>
-      <th>VK</th>
-      <th>VOLDA</th>
-      <th>WVL</th>
-      <th>ZAUS</th>
-      <th>ZEIN</th>
-      <th>ZVEC_end</th>
-      <th>ZVEC_sequence</th>
-      <th>ZVEC_start</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>4612274316321154308</td>
-      <td>30.4</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.017941685, 0.017938588)</td>
-      <td>(13.764609, 13.765386)</td>
-      <td>(0.20646915, 0.20648079)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.6026315, 0.602839)</td>
-      <td>(0.16343898, 0.16346753)</td>
-      <td>...</td>
-      <td>(0.23223385, 0.23227394)</td>
-      <td>(0.23225638, 0.23229717)</td>
-      <td>(0.23220964, 0.23225045)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(208.7, 208.7)</td>
-      <td>((208.31, 208.7), (208.31, 208.7))</td>
-      <td>(208.31, 208.31)</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>4614940901611765838</td>
-      <td>30.4</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.017313076, 0.017308816)</td>
-      <td>(13.841067, 13.84068)</td>
-      <td>(0.20761602, 0.2076102)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.6470199, 0.64733833)</td>
-      <td>(0.16932957, 0.16937166)</td>
-      <td>...</td>
-      <td>(0.24066588, 0.24072511)</td>
-      <td>(0.24068691, 0.24074681)</td>
-      <td>(0.24064346, 0.2407033)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(197.97, 197.97)</td>
-      <td>((198.04, 197.97), (198.04, 197.97))</td>
-      <td>(198.04, 198.04)</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>4618102496224966047</td>
-      <td>30.4</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.039666574, 0.039651792)</td>
-      <td>(13.821736, 13.821945)</td>
-      <td>(0.20732605, 0.20732918)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.12326645, 0.12335833)</td>
-      <td>(0.07391112, 0.07393897)</td>
-      <td>...</td>
-      <td>(0.105042264, 0.10508142)</td>
-      <td>(0.10506366, 0.10510327)</td>
-      <td>(0.105019934, 0.105059534)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(200.24, 200.24)</td>
-      <td>((200.32, 200.24), (200.32, 200.24))</td>
-      <td>(200.32, 200.32)</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>4618494560130677338</td>
-      <td>82.5</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.022687588, 0.022679714)</td>
-      <td>(11.63308, 11.637901)</td>
-      <td>(0.581654, 0.58189505)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.5084495, 0.5087894)</td>
-      <td>(3.2199388, 3.2210655)</td>
-      <td>...</td>
-      <td>(0.61218005, 0.6123926)</td>
-      <td>(0.6121851, 0.6123993)</td>
-      <td>(0.6121717, 0.61238587)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(199.02, 199.02)</td>
-      <td>((199.72, 199.02), (199.72, 199.02))</td>
-      <td>(199.72, 199.72)</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>4619202338427165336</td>
-      <td>54.5</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.038229566, 0.038274378)</td>
-      <td>(14.316172, 14.317654)</td>
-      <td>(0.7158086, 0.7158827)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.3026995, 0.30202326)</td>
-      <td>(0.821668, 0.8207069)</td>
-      <td>...</td>
-      <td>(0.3633023, 0.36287695)</td>
-      <td>(0.36332485, 0.36290008)</td>
-      <td>(0.363278, 0.36285344)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(0.0, 0.0)</td>
-      <td>(201.1, 201.1)</td>
-      <td>((199.92, 201.1), (199.92, 201.1))</td>
-      <td>(199.92, 199.92)</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>tk</th>
+<th>Di</th>
+<th>A</th>
+<th>DTTR</th>
+<th>DWVERL</th>
+<th>DWVERLABS</th>
+<th>IAKTIV</th>
+<th>IRTRENN</th>
+<th>JV</th>
+<th>MVEC_end</th>
+<th>...</th>
+<th>VAV</th>
+<th>VI</th>
+<th>VK</th>
+<th>VOLDA</th>
+<th>WVL</th>
+<th>ZAUS</th>
+<th>ZEIN</th>
+<th>ZVEC_end</th>
+<th>ZVEC_sequence</th>
+<th>ZVEC_start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>4612274316321154308</td>
+<td>30.4</td>
+<td>(0.0, 0.0)</td>
+<td>(0.017941685, 0.017938588)</td>
+<td>(13.764609, 13.765386)</td>
+<td>(0.20646915, 0.20648079)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.6026315, 0.602839)</td>
+<td>(0.16343898, 0.16346753)</td>
+<td>...</td>
+<td>(0.23223385, 0.23227394)</td>
+<td>(0.23225638, 0.23229717)</td>
+<td>(0.23220964, 0.23225045)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(208.7, 208.7)</td>
+<td>((208.31, 208.7), (208.31, 208.7))</td>
+<td>(208.31, 208.31)</td>
+</tr>
+<tr>
+<th>1</th>
+<td>4614940901611765838</td>
+<td>30.4</td>
+<td>(0.0, 0.0)</td>
+<td>(0.017313076, 0.017308816)</td>
+<td>(13.841067, 13.84068)</td>
+<td>(0.20761602, 0.2076102)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.6470199, 0.64733833)</td>
+<td>(0.16932957, 0.16937166)</td>
+<td>...</td>
+<td>(0.24066588, 0.24072511)</td>
+<td>(0.24068691, 0.24074681)</td>
+<td>(0.24064346, 0.2407033)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(197.97, 197.97)</td>
+<td>((198.04, 197.97), (198.04, 197.97))</td>
+<td>(198.04, 198.04)</td>
+</tr>
+<tr>
+<th>2</th>
+<td>4618102496224966047</td>
+<td>30.4</td>
+<td>(0.0, 0.0)</td>
+<td>(0.039666574, 0.039651792)</td>
+<td>(13.821736, 13.821945)</td>
+<td>(0.20732605, 0.20732918)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.12326645, 0.12335833)</td>
+<td>(0.07391112, 0.07393897)</td>
+<td>...</td>
+<td>(0.105042264, 0.10508142)</td>
+<td>(0.10506366, 0.10510327)</td>
+<td>(0.105019934, 0.105059534)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(200.24, 200.24)</td>
+<td>((200.32, 200.24), (200.32, 200.24))</td>
+<td>(200.32, 200.32)</td>
+</tr>
+<tr>
+<th>3</th>
+<td>4618494560130677338</td>
+<td>82.5</td>
+<td>(0.0, 0.0)</td>
+<td>(0.022687588, 0.022679714)</td>
+<td>(11.63308, 11.637901)</td>
+<td>(0.581654, 0.58189505)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.5084495, 0.5087894)</td>
+<td>(3.2199388, 3.2210655)</td>
+<td>...</td>
+<td>(0.61218005, 0.6123926)</td>
+<td>(0.6121851, 0.6123993)</td>
+<td>(0.6121717, 0.61238587)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(199.02, 199.02)</td>
+<td>((199.72, 199.02), (199.72, 199.02))</td>
+<td>(199.72, 199.72)</td>
+</tr>
+<tr>
+<th>4</th>
+<td>4619202338427165336</td>
+<td>54.5</td>
+<td>(0.0, 0.0)</td>
+<td>(0.038229566, 0.038274378)</td>
+<td>(14.316172, 14.317654)</td>
+<td>(0.7158086, 0.7158827)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.3026995, 0.30202326)</td>
+<td>(0.821668, 0.8207069)</td>
+<td>...</td>
+<td>(0.3633023, 0.36287695)</td>
+<td>(0.36332485, 0.36290008)</td>
+<td>(0.363278, 0.36285344)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(0.0, 0.0)</td>
+<td>(201.1, 201.1)</td>
+<td>((199.92, 201.1), (199.92, 201.1))</td>
+<td>(199.92, 199.92)</td>
+</tr>
+</tbody>
 </table>
 <p>5 rows × 49 columns</p>
 </div></div>
@@ -1931,16 +1970,16 @@ list
 </section>
 </section>
 <section id="Output-Factors">
-<h1>Output Factors<a class="headerlink" href="#Output-Factors" title="Link to this heading"></a></h1>
+<h2>Output Factors<a class="headerlink" href="#Output-Factors" title="Link to this heading"></a></h2>
 <p>In SIR 3S calculation settings the output factors large and small are determined. Unless they are identical two result files with output factor as postfix are created. Network 3 uses small = 1 (the time curves, every hour) and large = 2 (all elements, every 2 hours).</p>
 <section id="Large">
-<h2>Large<a class="headerlink" href="#Large" title="Link to this heading"></a></h2>
-<p>We can use the function <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_result_file_properties">get_result_file_properties()</a> to check what properties are stored for a certain output factor.</p>
+<h3>Large<a class="headerlink" href="#Large" title="Link to this heading"></a></h3>
+<p>We can use the function <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_result_file_properties">get_result_file_properties()</a> to check what properties are stored for a certain output factor.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[38]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.get_result_file_properties(output_factor=2).head()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_result_file_properties" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_result_file_properties"><span class="n">s3s</span><span class="o">.</span><span class="n">get_result_file_properties</span></a><span class="p">(</span><span class="n">output_factor</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1958,7 +1997,7 @@ list
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -1972,76 +2011,76 @@ list
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>element_type</th>
-      <th>objtype</th>
-      <th>property</th>
-      <th>unit</th>
-      <th>description</th>
-      <th>stored_for</th>
-      <th>result_file</th>
-      <th>n_timestamps</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>DistrictHeatingFeeder</td>
-      <td>FWES</td>
-      <td>DPH</td>
-      <td>[bar]</td>
-      <td>Reibungsdruckverlust/-druckverlusthöhe</td>
-      <td>all elements</td>
-      <td>M-1-0-1.2.MX1</td>
-      <td>13</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>DistrictHeatingFeeder</td>
-      <td>FWES</td>
-      <td>IAKTIV</td>
-      <td>[]</td>
-      <td>Netztrennstatus</td>
-      <td>all elements</td>
-      <td>M-1-0-1.2.MX1</td>
-      <td>13</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>DistrictHeatingFeeder</td>
-      <td>FWES</td>
-      <td>IHYTYP</td>
-      <td>[]</td>
-      <td>Hydraulische Fahrweise</td>
-      <td>all elements</td>
-      <td>M-1-0-1.2.MX1</td>
-      <td>13</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>DistrictHeatingFeeder</td>
-      <td>FWES</td>
-      <td>ITHTYP</td>
-      <td>[]</td>
-      <td>Thermische Fahrweise</td>
-      <td>all elements</td>
-      <td>M-1-0-1.2.MX1</td>
-      <td>13</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>DistrictHeatingFeeder</td>
-      <td>FWES</td>
-      <td>QM</td>
-      <td>[t/h]</td>
-      <td>Durchfluss</td>
-      <td>all elements</td>
-      <td>M-1-0-1.2.MX1</td>
-      <td>13</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>element_type</th>
+<th>objtype</th>
+<th>property</th>
+<th>unit</th>
+<th>description</th>
+<th>stored_for</th>
+<th>result_file</th>
+<th>n_timestamps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>DistrictHeatingFeeder</td>
+<td>FWES</td>
+<td>DPH</td>
+<td>[bar]</td>
+<td>Reibungsdruckverlust/-druckverlusthöhe</td>
+<td>all elements</td>
+<td>M-1-0-1.2.MX1</td>
+<td>13</td>
+</tr>
+<tr>
+<th>1</th>
+<td>DistrictHeatingFeeder</td>
+<td>FWES</td>
+<td>IAKTIV</td>
+<td>[]</td>
+<td>Netztrennstatus</td>
+<td>all elements</td>
+<td>M-1-0-1.2.MX1</td>
+<td>13</td>
+</tr>
+<tr>
+<th>2</th>
+<td>DistrictHeatingFeeder</td>
+<td>FWES</td>
+<td>IHYTYP</td>
+<td>[]</td>
+<td>Hydraulische Fahrweise</td>
+<td>all elements</td>
+<td>M-1-0-1.2.MX1</td>
+<td>13</td>
+</tr>
+<tr>
+<th>3</th>
+<td>DistrictHeatingFeeder</td>
+<td>FWES</td>
+<td>ITHTYP</td>
+<td>[]</td>
+<td>Thermische Fahrweise</td>
+<td>all elements</td>
+<td>M-1-0-1.2.MX1</td>
+<td>13</td>
+</tr>
+<tr>
+<th>4</th>
+<td>DistrictHeatingFeeder</td>
+<td>FWES</td>
+<td>QM</td>
+<td>[t/h]</td>
+<td>Durchfluss</td>
+<td>all elements</td>
+<td>M-1-0-1.2.MX1</td>
+<td>13</td>
+</tr>
+</tbody>
 </table>
 </div></div>
 </div>
@@ -2050,7 +2089,7 @@ list
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[39]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_results = s3s.generate_element_results_dataframe(element_type=s3s.ObjectTypes.Pipe, properties=["PVEC", "DTTR"], bulk=True, vec_format="multiindex")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_results</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_results_dataframe" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_results_dataframe"><span class="n">s3s</span><span class="o">.</span><span class="n">generate_element_results_dataframe</span></a><span class="p">(</span><span class="n">element_type</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">Pipe</span><span class="p">,</span> <span class="n">properties</span><span class="o">=</span><span class="p">[</span><span class="s2">"PVEC"</span><span class="p">,</span> <span class="s2">"DTTR"</span><span class="p">],</span> <span class="n">bulk</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">vec_format</span><span class="o">=</span><span class="s2">"multiindex"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -2076,7 +2115,7 @@ list
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[40]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_results.index
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_results</span><span class="o">.</span><span class="n">index</span>
 </pre></div>
 </div>
 </div>
@@ -2086,25 +2125,25 @@ list
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Index([&#39;2026-01-15 00:00:00.000 +01:00&#39;, &#39;2026-01-15 02:00:00.000 +01:00&#39;,
-       &#39;2026-01-15 04:00:00.000 +01:00&#39;, &#39;2026-01-15 06:00:00.000 +01:00&#39;,
-       &#39;2026-01-15 08:00:00.000 +01:00&#39;, &#39;2026-01-15 10:00:00.000 +01:00&#39;,
-       &#39;2026-01-15 12:00:00.000 +01:00&#39;, &#39;2026-01-15 14:00:00.000 +01:00&#39;,
-       &#39;2026-01-15 16:00:00.000 +01:00&#39;, &#39;2026-01-15 18:00:00.000 +01:00&#39;,
-       &#39;2026-01-15 20:00:00.000 +01:00&#39;, &#39;2026-01-15 22:00:00.000 +01:00&#39;,
-       &#39;2026-01-16 00:00:00.000 +01:00&#39;],
-      dtype=&#39;object&#39;, name=&#39;timestamp&#39;)
+Index(['2026-01-15 00:00:00.000 +01:00', '2026-01-15 02:00:00.000 +01:00',
+       '2026-01-15 04:00:00.000 +01:00', '2026-01-15 06:00:00.000 +01:00',
+       '2026-01-15 08:00:00.000 +01:00', '2026-01-15 10:00:00.000 +01:00',
+       '2026-01-15 12:00:00.000 +01:00', '2026-01-15 14:00:00.000 +01:00',
+       '2026-01-15 16:00:00.000 +01:00', '2026-01-15 18:00:00.000 +01:00',
+       '2026-01-15 20:00:00.000 +01:00', '2026-01-15 22:00:00.000 +01:00',
+       '2026-01-16 00:00:00.000 +01:00'],
+      dtype='object', name='timestamp')
 </pre></div></div>
 </div>
 </section>
 <section id="Small">
-<h2>Small<a class="headerlink" href="#Small" title="Link to this heading"></a></h2>
+<h3>Small<a class="headerlink" href="#Small" title="Link to this heading"></a></h3>
 <p>Result properties in the file for the small output factor are determined by the time curves set in SIR 3S.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[41]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.get_result_file_properties(output_factor=1)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_result_file_properties" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_result_file_properties"><span class="n">s3s</span><span class="o">.</span><span class="n">get_result_file_properties</span></a><span class="p">(</span><span class="n">output_factor</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -2123,7 +2162,7 @@ Index([&#39;2026-01-15 00:00:00.000 +01:00&#39;, &#39;2026-01-15 02:00:00.000 +0
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -2137,98 +2176,98 @@ Index([&#39;2026-01-15 00:00:00.000 +01:00&#39;, &#39;2026-01-15 02:00:00.000 +0
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>element_type</th>
-      <th>objtype</th>
-      <th>property</th>
-      <th>unit</th>
-      <th>description</th>
-      <th>stored_for</th>
-      <th>result_file</th>
-      <th>n_timestamps</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>DistrictHeatingFeeder</td>
-      <td>FWES</td>
-      <td>W</td>
-      <td>[kW]</td>
-      <td>Wärmeleistung</td>
-      <td>single elements</td>
-      <td>M-1-0-1.1.MX1</td>
-      <td>25</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>Node</td>
-      <td>KNOT</td>
-      <td>PH</td>
-      <td>[bar]</td>
-      <td>Druck</td>
-      <td>single elements</td>
-      <td>M-1-0-1.1.MX1</td>
-      <td>25</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>Node</td>
-      <td>KNOT</td>
-      <td>T</td>
-      <td>[°C]</td>
-      <td>Temperatur</td>
-      <td>single elements</td>
-      <td>M-1-0-1.1.MX1</td>
-      <td>25</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>Pump</td>
-      <td>PUMP</td>
-      <td>QM</td>
-      <td>[t/h]</td>
-      <td>Durchfluss</td>
-      <td>single elements</td>
-      <td>M-1-0-1.1.MX1</td>
-      <td>25</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>WBLZ_ThermalBalance</td>
-      <td>WBLZ</td>
-      <td>WES</td>
-      <td>[MW]</td>
-      <td>Einspeiseleistung</td>
-      <td>single elements</td>
-      <td>M-1-0-1.1.MX1</td>
-      <td>25</td>
-    </tr>
-    <tr>
-      <th>5</th>
-      <td>WBLZ_ThermalBalance</td>
-      <td>WBLZ</td>
-      <td>WVB</td>
-      <td>[MW]</td>
-      <td>Verbrauchsleistung Istwert</td>
-      <td>single elements</td>
-      <td>M-1-0-1.1.MX1</td>
-      <td>25</td>
-    </tr>
-    <tr>
-      <th>6</th>
-      <td>WBLZ_ThermalBalance</td>
-      <td>WBLZ</td>
-      <td>WVERL</td>
-      <td>[MW]</td>
-      <td>Verlustleistung Rohrnetz</td>
-      <td>single elements</td>
-      <td>M-1-0-1.1.MX1</td>
-      <td>25</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>element_type</th>
+<th>objtype</th>
+<th>property</th>
+<th>unit</th>
+<th>description</th>
+<th>stored_for</th>
+<th>result_file</th>
+<th>n_timestamps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>DistrictHeatingFeeder</td>
+<td>FWES</td>
+<td>W</td>
+<td>[kW]</td>
+<td>Wärmeleistung</td>
+<td>single elements</td>
+<td>M-1-0-1.1.MX1</td>
+<td>25</td>
+</tr>
+<tr>
+<th>1</th>
+<td>Node</td>
+<td>KNOT</td>
+<td>PH</td>
+<td>[bar]</td>
+<td>Druck</td>
+<td>single elements</td>
+<td>M-1-0-1.1.MX1</td>
+<td>25</td>
+</tr>
+<tr>
+<th>2</th>
+<td>Node</td>
+<td>KNOT</td>
+<td>T</td>
+<td>[°C]</td>
+<td>Temperatur</td>
+<td>single elements</td>
+<td>M-1-0-1.1.MX1</td>
+<td>25</td>
+</tr>
+<tr>
+<th>3</th>
+<td>Pump</td>
+<td>PUMP</td>
+<td>QM</td>
+<td>[t/h]</td>
+<td>Durchfluss</td>
+<td>single elements</td>
+<td>M-1-0-1.1.MX1</td>
+<td>25</td>
+</tr>
+<tr>
+<th>4</th>
+<td>WBLZ_ThermalBalance</td>
+<td>WBLZ</td>
+<td>WES</td>
+<td>[MW]</td>
+<td>Einspeiseleistung</td>
+<td>single elements</td>
+<td>M-1-0-1.1.MX1</td>
+<td>25</td>
+</tr>
+<tr>
+<th>5</th>
+<td>WBLZ_ThermalBalance</td>
+<td>WBLZ</td>
+<td>WVB</td>
+<td>[MW]</td>
+<td>Verbrauchsleistung Istwert</td>
+<td>single elements</td>
+<td>M-1-0-1.1.MX1</td>
+<td>25</td>
+</tr>
+<tr>
+<th>6</th>
+<td>WBLZ_ThermalBalance</td>
+<td>WBLZ</td>
+<td>WVERL</td>
+<td>[MW]</td>
+<td>Verlustleistung Rohrnetz</td>
+<td>single elements</td>
+<td>M-1-0-1.1.MX1</td>
+<td>25</td>
+</tr>
+</tbody>
 </table>
 </div></div>
 </div>
@@ -2237,7 +2276,7 @@ Index([&#39;2026-01-15 00:00:00.000 +01:00&#39;, &#39;2026-01-15 02:00:00.000 +0
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[42]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_results = s3s.generate_element_results_dataframe(element_type=s3s.ObjectTypes.WBLZ_ThermalBalance, bulk=True, vec_format="multiindex", output_factor=1, properties=["WVB", "WVERL"])
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_results</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_results_dataframe" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_results_dataframe"><span class="n">s3s</span><span class="o">.</span><span class="n">generate_element_results_dataframe</span></a><span class="p">(</span><span class="n">element_type</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">WBLZ_ThermalBalance</span><span class="p">,</span> <span class="n">bulk</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">vec_format</span><span class="o">=</span><span class="s2">"multiindex"</span><span class="p">,</span> <span class="n">output_factor</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">properties</span><span class="o">=</span><span class="p">[</span><span class="s2">"WVB"</span><span class="p">,</span> <span class="s2">"WVERL"</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -2263,7 +2302,7 @@ Index([&#39;2026-01-15 00:00:00.000 +01:00&#39;, &#39;2026-01-15 02:00:00.000 +0
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[43]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_results.head()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_results</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -2273,7 +2312,7 @@ Index([&#39;2026-01-15 00:00:00.000 +01:00&#39;, &#39;2026-01-15 02:00:00.000 +0
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -2291,62 +2330,62 @@ Index([&#39;2026-01-15 00:00:00.000 +01:00&#39;, &#39;2026-01-15 02:00:00.000 +0
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr>
-      <th>tk</th>
-      <th colspan="2" halign="left">5086080348778933807</th>
-    </tr>
-    <tr>
-      <th>name</th>
-      <th colspan="2" halign="left">WärmeblnzGes</th>
-    </tr>
-    <tr>
-      <th>end_nodes</th>
-      <th colspan="2" halign="left">No end nodes on element type</th>
-    </tr>
-    <tr>
-      <th>property</th>
-      <th>WVB</th>
-      <th>WVERL</th>
-    </tr>
-    <tr>
-      <th>interior points</th>
-      <th>-1</th>
-      <th>-1</th>
-    </tr>
-    <tr>
-      <th>timestamp</th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>2026-01-15 00:00:00.000 +01:00</th>
-      <td>2.695431</td>
-      <td>0.263402</td>
-    </tr>
-    <tr>
-      <th>2026-01-15 01:00:00.000 +01:00</th>
-      <td>2.488828</td>
-      <td>0.263093</td>
-    </tr>
-    <tr>
-      <th>2026-01-15 02:00:00.000 +01:00</th>
-      <td>2.489110</td>
-      <td>0.263097</td>
-    </tr>
-    <tr>
-      <th>2026-01-15 03:00:00.000 +01:00</th>
-      <td>2.489101</td>
-      <td>0.263096</td>
-    </tr>
-    <tr>
-      <th>2026-01-15 04:00:00.000 +01:00</th>
-      <td>2.766253</td>
-      <td>0.263513</td>
-    </tr>
-  </tbody>
+<thead>
+<tr>
+<th>tk</th>
+<th colspan="2" halign="left">5086080348778933807</th>
+</tr>
+<tr>
+<th>name</th>
+<th colspan="2" halign="left">WärmeblnzGes</th>
+</tr>
+<tr>
+<th>end_nodes</th>
+<th colspan="2" halign="left">No end nodes on element type</th>
+</tr>
+<tr>
+<th>property</th>
+<th>WVB</th>
+<th>WVERL</th>
+</tr>
+<tr>
+<th>interior points</th>
+<th>-1</th>
+<th>-1</th>
+</tr>
+<tr>
+<th>timestamp</th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>2026-01-15 00:00:00.000 +01:00</th>
+<td>2.695431</td>
+<td>0.263402</td>
+</tr>
+<tr>
+<th>2026-01-15 01:00:00.000 +01:00</th>
+<td>2.488828</td>
+<td>0.263093</td>
+</tr>
+<tr>
+<th>2026-01-15 02:00:00.000 +01:00</th>
+<td>2.489110</td>
+<td>0.263097</td>
+</tr>
+<tr>
+<th>2026-01-15 03:00:00.000 +01:00</th>
+<td>2.489101</td>
+<td>0.263096</td>
+</tr>
+<tr>
+<th>2026-01-15 04:00:00.000 +01:00</th>
+<td>2.766253</td>
+<td>0.263513</td>
+</tr>
+</tbody>
 </table>
 </div></div>
 </div>
@@ -2354,7 +2393,7 @@ Index([&#39;2026-01-15 00:00:00.000 +01:00&#39;, &#39;2026-01-15 02:00:00.000 +0
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[44]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_results.index
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_results</span><span class="o">.</span><span class="n">index</span>
 </pre></div>
 </div>
 </div>
@@ -2364,34 +2403,38 @@ Index([&#39;2026-01-15 00:00:00.000 +01:00&#39;, &#39;2026-01-15 02:00:00.000 +0
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Index([&#39;2026-01-15 00:00:00.000 +01:00&#39;, &#39;2026-01-15 01:00:00.000 +01:00&#39;,
-       &#39;2026-01-15 02:00:00.000 +01:00&#39;, &#39;2026-01-15 03:00:00.000 +01:00&#39;,
-       &#39;2026-01-15 04:00:00.000 +01:00&#39;, &#39;2026-01-15 05:00:00.000 +01:00&#39;,
-       &#39;2026-01-15 06:00:00.000 +01:00&#39;, &#39;2026-01-15 07:00:00.000 +01:00&#39;,
-       &#39;2026-01-15 08:00:00.000 +01:00&#39;, &#39;2026-01-15 09:00:00.000 +01:00&#39;,
-       &#39;2026-01-15 10:00:00.000 +01:00&#39;, &#39;2026-01-15 11:00:00.000 +01:00&#39;,
-       &#39;2026-01-15 12:00:00.000 +01:00&#39;, &#39;2026-01-15 13:00:00.000 +01:00&#39;,
-       &#39;2026-01-15 14:00:00.000 +01:00&#39;, &#39;2026-01-15 15:00:00.000 +01:00&#39;,
-       &#39;2026-01-15 16:00:00.000 +01:00&#39;, &#39;2026-01-15 17:00:00.000 +01:00&#39;,
-       &#39;2026-01-15 18:00:00.000 +01:00&#39;, &#39;2026-01-15 19:00:00.000 +01:00&#39;,
-       &#39;2026-01-15 20:00:00.000 +01:00&#39;, &#39;2026-01-15 21:00:00.000 +01:00&#39;,
-       &#39;2026-01-15 22:00:00.000 +01:00&#39;, &#39;2026-01-15 23:00:00.000 +01:00&#39;,
-       &#39;2026-01-16 00:00:00.000 +01:00&#39;],
-      dtype=&#39;object&#39;, name=&#39;timestamp&#39;)
+Index(['2026-01-15 00:00:00.000 +01:00', '2026-01-15 01:00:00.000 +01:00',
+       '2026-01-15 02:00:00.000 +01:00', '2026-01-15 03:00:00.000 +01:00',
+       '2026-01-15 04:00:00.000 +01:00', '2026-01-15 05:00:00.000 +01:00',
+       '2026-01-15 06:00:00.000 +01:00', '2026-01-15 07:00:00.000 +01:00',
+       '2026-01-15 08:00:00.000 +01:00', '2026-01-15 09:00:00.000 +01:00',
+       '2026-01-15 10:00:00.000 +01:00', '2026-01-15 11:00:00.000 +01:00',
+       '2026-01-15 12:00:00.000 +01:00', '2026-01-15 13:00:00.000 +01:00',
+       '2026-01-15 14:00:00.000 +01:00', '2026-01-15 15:00:00.000 +01:00',
+       '2026-01-15 16:00:00.000 +01:00', '2026-01-15 17:00:00.000 +01:00',
+       '2026-01-15 18:00:00.000 +01:00', '2026-01-15 19:00:00.000 +01:00',
+       '2026-01-15 20:00:00.000 +01:00', '2026-01-15 21:00:00.000 +01:00',
+       '2026-01-15 22:00:00.000 +01:00', '2026-01-15 23:00:00.000 +01:00',
+       '2026-01-16 00:00:00.000 +01:00'],
+      dtype='object', name='timestamp')
 </pre></div></div>
 </div>
 </section>
 </section>
 <section id="Limitations">
-<h1>Limitations<a class="headerlink" href="#Limitations" title="Link to this heading"></a></h1>
+<h2>Limitations<a class="headerlink" href="#Limitations" title="Link to this heading"></a></h2>
 <p>If a single pipe is invalid (e.g. its length is 0 or negative), it can make an interior-point property unreadable for all pipes with bulk=True: the property is left out with a warning. bulk=False still returns it via the API.</p>
+</section>
 </section>
 
 
            </div>
           </div>
 
-          <footer>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Tutorial056_Assets/ToolkitTutorial056.html" class="btn btn-neutral float-left" title="Tutorial 56: Nominal Diameter Tables" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../Tutorial061_Assets/ToolkitTutorial061.html" class="btn btn-neutral float-right" title="Tutorial 61: nx-Graph" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
 
   <hr/>
 

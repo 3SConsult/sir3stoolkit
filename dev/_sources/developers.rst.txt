@@ -217,6 +217,8 @@ We currently use the following workflows:
      - Push to ``main``
      - Builds the Sphinx documentation (including API docs via ``sphinx-apidoc``) of the current development state and deploys it to the
        ``dev/`` folder of the ``gh-pages`` branch: https://3sconsult.github.io/sir3stoolkit/dev/ (with a "Development version" banner).
+       Before the build, it points the tutorials' links to the documentation at ``dev/`` (only in the workflow's checkout - the committed
+       notebooks link to the released documentation).
    * - ``.github/workflows/release.yml``
      - Push of a tag ``v<version>``, or a manual run with ``main`` or an existing tag
      - Checks that the tag matches the version in ``pyproject.toml`` and that its commit is on ``main``, builds the package and publishes it to
@@ -364,7 +366,7 @@ You find all necssary packages in the dev and sphinx optional project dependenci
 
    .. code-block:: bash
 
-      pip install sphinx nbsphinx sphinx_copybutton sphinx-rtd-theme sphinx-togglebutton
+      pip install sphinx nbsphinx sphinx_copybutton sphinx-rtd-theme sphinx-togglebutton sphinx-codeautolink
 
 To generate documentation, follow these steps:
 

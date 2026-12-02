@@ -7,11 +7,13 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tutorial 52: General Creation of Element Dataframes &mdash; sir3stoolkit  documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-codeautolink.css?v=b2176991" />
       <link rel="stylesheet" type="text/css" href="../../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=9421d89a" />
 
   
     <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
@@ -21,7 +23,7 @@
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
-      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/copybutton.js?v=399867e4"></script>
       <script>let toggleHintShow = 'Click to show';</script>
       <script>let toggleHintHide = 'Click to hide';</script>
       <script>let toggleOpenOnPrint = 'true';</script>
@@ -30,9 +32,12 @@
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
       <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
       <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../../../_static/custom.js?v=044e557b"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
-    <link rel="search" title="Search" href="../../../search.html" /> 
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Tutorial 53: Creation of Longitudinal Section - and Edge Dataframe" href="../Tutorial053_Assets/ToolkitTutorial053.html" />
+    <link rel="prev" title="Tutorial 51: Manual Creation of Element Dataframes" href="../Tutorial051_Assets/ToolkitTutorial051.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -55,9 +60,37 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul>
+<ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../../started.html">Getting Started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../examples.html">Tutorials</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../examples.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../examples.html#getting-the-tutorials">Getting the tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples.html#sir3s-model">SIR3S_Model()</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../examples.html#sir3s-model-mantle">SIR3S_Model_Mantle()</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial050_Assets/ToolkitTutorial050.html">Tutorial 50: Mantle Import</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial051_Assets/ToolkitTutorial051.html">Tutorial 51: Manual Creation of Element Dataframes</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Tutorial 52: General Creation of Element Dataframes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Toolkit-Release">Toolkit Release</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Imports">Imports</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Open-Model">Open Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Calculate-Model">Calculate Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Generate-Element-Dataframes">Generate Element Dataframes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial053_Assets/ToolkitTutorial053.html">Tutorial 53: Creation of Longitudinal Section - and Edge Dataframe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial054_Assets/ToolkitTutorial054.html">Tutorial 54: Time Tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial055_Assets/ToolkitTutorial055.html">Tutorial 55: Compare Calculations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial056_Assets/ToolkitTutorial056.html">Tutorial 56: Nominal Diameter Tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial057_Assets/ToolkitTutorial057.html">Tutorial 57: Bulk Result Read, Output Factors, and Time Curve Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial061_Assets/ToolkitTutorial061.html">Tutorial 61: nx-Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial062_Assets/ToolkitTutorial062.html">Tutorial 62: Pandapipes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial071_Assets/ToolkitTutorial071.html">Tutorial 71: Time Curves</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial072_Assets/ToolkitTutorial072.html">Tutorial 72: Longitudinal Sections (work in progress)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial073_Assets/ToolkitTutorial073.html">Tutorial 73: Network Color Depiction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial081_Assets/ToolkitTutorial081.html">Tutorial 81: Groups</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../../../modules.html">API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../releases.html">Releases</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../developers.html">For Developers</a></li>
@@ -77,6 +110,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../examples.html">Tutorials</a></li>
       <li class="breadcrumb-item active">Tutorial 52: General Creation of Element Dataframes</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../../../_sources/tutorials/SIR3S_Model_Mantle/Tutorial052_Assets/ToolkitTutorial052.ipynb.txt" rel="nofollow"> View page source</a>
@@ -96,32 +130,35 @@
   
            <div itemprop="articleBody">
              
-  <section id="Tutorial-52:-General-Creation-of-Element-Dataframes">
+  <div class="nb-prolog docutils container">
+<p>This tutorial is a Jupyter notebook, shown with its saved outputs. To run it yourself, download it with its
+models: <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">sir3stoolkit</span> <span class="pre">tutorials</span> <span class="pre">&lt;folder&gt;</span></code> (see <a class="reference internal" href="../../../examples.html#tutorials-download-label"><span class="std std-ref">Getting the tutorials</span></a>).</p>
+</div>
+<section id="Tutorial-52:-General-Creation-of-Element-Dataframes">
 <h1>Tutorial 52: General Creation of Element Dataframes<a class="headerlink" href="#Tutorial-52:-General-Creation-of-Element-Dataframes" title="Link to this heading"></a></h1>
 <p>This Example demonstrates the capabilities of the class Dataframes_SIR3S_Model that extends SIR3S_Model be abilities to work directley with pandas dataframes. It is shown how to create dataframes containing information about elements such as Nodes, Pipes, etc. existing in a SIR 3S Model. The methods presented are not user-defined and neither efficient, but get you the most important information quickly. For more detailed methods of creating dataframes, see Tutorial 51.</p>
-</section>
 <section id="Toolkit-Release">
-<h1>Toolkit Release<a class="headerlink" href="#Toolkit-Release" title="Link to this heading"></a></h1>
+<h2>Toolkit Release<a class="headerlink" href="#Toolkit-Release" title="Link to this heading"></a></h2>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>#pip install
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#pip install</span>
 </pre></div>
 </div>
 </div>
 </section>
 <section id="Imports">
-<h1>Imports<a class="headerlink" href="#Imports" title="Link to this heading"></a></h1>
+<h2>Imports<a class="headerlink" href="#Imports" title="Link to this heading"></a></h2>
 <section id="SIR-3S-Toolkit">
-<h2>SIR 3S Toolkit<a class="headerlink" href="#SIR-3S-Toolkit" title="Link to this heading"></a></h2>
+<h3>SIR 3S Toolkit<a class="headerlink" href="#SIR-3S-Toolkit" title="Link to this heading"></a></h3>
 <section id="Regular-Import/Init">
-<h3>Regular Import/Init<a class="headerlink" href="#Regular-Import/Init" title="Link to this heading"></a></h3>
+<h4>Regular Import/Init<a class="headerlink" href="#Regular-Import/Init" title="Link to this heading"></a></h4>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>SIR3S_SIRGRAF_DIR = r"C:\3S\SIR 3S\SirGraf-90-15-00-24_Quebec-Upd2" #change to local path
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">SIR3S_SIRGRAF_DIR</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\3S\SIR 3S\SirGraf-90-15-00-24_Quebec-Upd2"</span> <span class="c1">#change to local path</span>
 </pre></div>
 </div>
 </div>
@@ -129,7 +166,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>from sir3stoolkit.core import wrapper
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#module-sir3stoolkit.core"><span class="nn">sir3stoolkit.core</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#module-sir3stoolkit.core.wrapper" title="sir3stoolkit.core.wrapper"><span class="n">wrapper</span></a>
 </pre></div>
 </div>
 </div>
@@ -137,7 +174,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>wrapper
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#module-sir3stoolkit.core.wrapper" title="sir3stoolkit.core.wrapper"><span class="n">wrapper</span></a>
 </pre></div>
 </div>
 </div>
@@ -147,14 +184,14 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-&lt;module &#39;sir3stoolkit.core.wrapper&#39; from &#39;C:\\Users\\aUsername\\3S\\sir3stoolkit\\src\\sir3stoolkit\\core\\wrapper.py&#39;&gt;
+&lt;module 'sir3stoolkit.core.wrapper' from 'C:\\Users\\aUsername\\3S\\sir3stoolkit\\src\\sir3stoolkit\\core\\wrapper.py'&gt;
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>wrapper.Initialize_Toolkit(SIR3S_SIRGRAF_DIR)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.Initialize_Toolkit" title="sir3stoolkit.core.wrapper.Initialize_Toolkit"><span class="n">wrapper</span><span class="o">.</span><span class="n">Initialize_Toolkit</span></a><span class="p">(</span><span class="n">SIR3S_SIRGRAF_DIR</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -171,12 +208,12 @@
 </div>
 </section>
 <section id="Additional-Import/Init-for-Dataframes-class">
-<h3>Additional Import/Init for Dataframes class<a class="headerlink" href="#Additional-Import/Init-for-Dataframes-class" title="Link to this heading"></a></h3>
+<h4>Additional Import/Init for Dataframes class<a class="headerlink" href="#Additional-Import/Init-for-Dataframes-class" title="Link to this heading"></a></h4>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>from sir3stoolkit.mantle.dataframes import SIR3S_Model_Dataframes
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#module-sir3stoolkit.mantle.dataframes"><span class="nn">sir3stoolkit.mantle.dataframes</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes"><span class="n">SIR3S_Model_Dataframes</span></a>
 </pre></div>
 </div>
 </div>
@@ -184,7 +221,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s = SIR3S_Model_Dataframes()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes"><span class="n">s3s</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes"><span class="n">SIR3S_Model_Dataframes</span></a><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -200,20 +237,20 @@
 </section>
 </section>
 <section id="Open-Model">
-<h1>Open Model<a class="headerlink" href="#Open-Model" title="Link to this heading"></a></h1>
+<h2>Open Model<a class="headerlink" href="#Open-Model" title="Link to this heading"></a></h2>
 <p>The tutorial uses <em>Network 3</em>, a fictional district heating network shared by the mantle tutorials: a heat plant (in its own container “Heizwerk”), about 180 consumers, a ring road and two longitudinal sections, calculated over one day. It is built from scratch with the SIR 3S Toolkit by <a class="reference external" href="https://github.com/3SConsult/sir3stoolkit/blob/main/docs/source/networks/Network3.py">Network3.py</a>; <code class="docutils literal notranslate"><span class="pre">Network3.db3</span></code> is included in the tutorial’s ZIP archive.</p>
-<p>Its elements have unique ID references (IDREFERENZ), e.g. <code class="docutils literal notranslate"><span class="pre">VL-HS-01</span></code> for the first supply pipe of the main street. They are used below to look up tks with <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetTkFromIDReference">GetTkFromIDReference()</a> - the tks themselves differ between builds of the model.</p>
+<p>Its elements have unique ID references (IDREFERENZ), e.g. <code class="docutils literal notranslate"><span class="pre">VL-HS-01</span></code> for the first supply pipe of the main street. They are used below to look up tks with <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetTkFromIDReference">GetTkFromIDReference()</a> - the tks themselves differ between builds of the model.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.OpenModel(dbName=r"Network3.db3",
-              providerType=s3s.ProviderTypes.SQLite,
-              Mid="M-1-0-1",
-              saveCurrentlyOpenModel=False,
-              namedInstance="",
-              userID="",
-              password="")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.OpenModel" title="sir3stoolkit.core.wrapper.SIR3S_Model.OpenModel"><span class="n">s3s</span><span class="o">.</span><span class="n">OpenModel</span></a><span class="p">(</span><span class="n">dbName</span><span class="o">=</span><span class="sa">r</span><span class="s2">"Network3.db3"</span><span class="p">,</span>
+              <span class="n">providerType</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ProviderTypes</span><span class="o">.</span><span class="n">SQLite</span><span class="p">,</span>
+              <span class="n">Mid</span><span class="o">=</span><span class="s2">"M-1-0-1"</span><span class="p">,</span>
+              <span class="n">saveCurrentlyOpenModel</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+              <span class="n">namedInstance</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+              <span class="n">userID</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+              <span class="n">password</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -227,12 +264,12 @@
 </div>
 </section>
 <section id="Calculate-Model">
-<h1>Calculate Model<a class="headerlink" href="#Calculate-Model" title="Link to this heading"></a></h1>
+<h2>Calculate Model<a class="headerlink" href="#Calculate-Model" title="Link to this heading"></a></h2>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.ExecCalculation(True) # To ensure result data
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.ExecCalculation" title="sir3stoolkit.core.wrapper.SIR3S_Model.ExecCalculation"><span class="n">s3s</span><span class="o">.</span><span class="n">ExecCalculation</span></a><span class="p">(</span><span class="kc">True</span><span class="p">)</span> <span class="c1"># To ensure result data</span>
 </pre></div>
 </div>
 </div>
@@ -246,16 +283,16 @@
 </div>
 </section>
 <section id="Generate-Element-Dataframes">
-<h1>Generate Element Dataframes<a class="headerlink" href="#Generate-Element-Dataframes" title="Link to this heading"></a></h1>
-<p>We can use the <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_dataframe">generate_element_dataframe()</a> method to quickly generate basic dataframes containing all instances of hydraulic element types (Node, Pipe, etc.) in a SIR 3S model.</p>
+<h2>Generate Element Dataframes<a class="headerlink" href="#Generate-Element-Dataframes" title="Link to this heading"></a></h2>
+<p>We can use the <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_dataframe">generate_element_dataframe()</a> method to quickly generate basic dataframes containing all instances of hydraulic element types (Node, Pipe, etc.) in a SIR 3S model.</p>
 <p>All model_data and result values (self.GetResultProperties_from_elementType(onlySelectedVectors=False)) for the static timestamp are included. Result values are given as floats.</p>
 <p>The pd.Dataframe will automatically be transformed into a gpd.GeoDataFrame if a SRID is defined in the model, after a geometry column is created.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>object_types = [item for item in dir(s3s.ObjectTypes) if not (item.startswith('__') and item.endswith('__'))]
-print(object_types) # Check for hydraulic elmement types
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">object_types</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">dir</span><span class="p">(</span><span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'__'</span><span class="p">)</span> <span class="ow">and</span> <span class="n">item</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'__'</span><span class="p">))]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">object_types</span><span class="p">)</span> <span class="c1"># Check for hydraulic elmement types</span>
 </pre></div>
 </div>
 </div>
@@ -264,18 +301,18 @@ print(object_types) # Check for hydraulic elmement types
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-[&#39;AGSN_HydraulicProfile&#39;, &#39;AirVessel&#39;, &#39;Arrow&#39;, &#39;Atmosphere&#39;, &#39;BlockConnectionNode&#39;, &#39;CalcPari&#39;, &#39;CharacteristicLossTable&#39;, &#39;CharacteristicLossTable_Row&#39;, &#39;Circle&#39;, &#39;Compressor&#39;, &#39;CompressorTable&#39;, &#39;CompressorTable_Row&#39;, &#39;ControlEngineeringNexus&#39;, &#39;ControlMode&#39;, &#39;ControlPointTable&#39;, &#39;ControlPointTable_Row&#39;, &#39;ControlValve&#39;, &#39;ControlVariableConverter&#39;, &#39;ControlVariableConverterRSTE&#39;, &#39;CrossSectionTable&#39;, &#39;CrossSectionTable_Row&#39;, &#39;DPGR_DPKT_DatapointDpgrConnection&#39;, &#39;DPGR_DataPointGroup&#39;, &#39;DPKT_Datapoint&#39;, &#39;DamageRatesTable&#39;, &#39;DamageRatesTable_Row&#39;, &#39;DeadTimeElement&#39;, &#39;Demand&#39;, &#39;DifferentialRegulator&#39;, &#39;DirectionalArrow&#39;, &#39;DistrictHeatingConsumer&#39;, &#39;DistrictHeatingFeeder&#39;, &#39;Divider&#39;, &#39;DriveEfficiencyTable&#39;, &#39;DriveEfficiencyTable_Row&#39;, &#39;DrivePowerTable&#39;, &#39;DrivePowerTable_Row&#39;, &#39;EBES_FeederGroups&#39;, &#39;EfficiencyConverterTable&#39;, &#39;EfficiencyConverterTable_Row&#39;, &#39;ElementQuery&#39;, &#39;EnergyRecoveryTable&#39;, &#39;EnergyRecoveryTable_Row&#39;, &#39;EnvironmentTemp&#39;, &#39;FWBZ_DistrictHeatingReferenceValues&#39;, &#39;FlapValve&#39;, &#39;FlowControlUnit&#39;, &#39;FluidQualityParamSet&#39;, &#39;FluidQualityParamSet_OS&#39;, &#39;FluidThermalPropertyGroup&#39;, &#39;FreeDuct&#39;, &#39;FunctionGenerator&#39;, &#39;FunctionTable&#39;, &#39;FunctionTable_Row&#39;, &#39;GasComponent&#39;, &#39;GasMixture&#39;, &#39;GeneralSection&#39;, &#39;Gravitation&#39;, &#39;HeatExchanger&#39;, &#39;HeatFeederConsumerStation&#39;, &#39;HeaterCooler&#39;, &#39;Histeresis&#39;, &#39;House&#39;, &#39;Hydrant&#39;, &#39;Integrator&#39;, &#39;LAYR_Layer&#39;, &#39;LoadFactorTable&#39;, &#39;LoadFactorTable_Row&#39;, &#39;LogicalComparison&#39;, &#39;LogicalStorage&#39;, &#39;MeasuredVariableTable&#39;, &#39;MeasuredVariableTable_Row&#39;, &#39;MinMaxSelection&#39;, &#39;Multiplier&#39;, &#39;NetValve&#39;, &#39;Node&#39;, &#39;NonReturnValvesTable&#39;, &#39;NonReturnValvesTable_Row&#39;, &#39;NumericalDisplay&#39;, &#39;ObjectContainerSymbol&#39;, &#39;OpenContainer&#39;, &#39;Oval&#39;, &#39;PARZ_TransientCalculationParameters&#39;, &#39;PhaseSeparation&#39;, &#39;PidController&#39;, &#39;Pipe&#39;, &#39;PipeGroup&#39;, &#39;PipeTable&#39;, &#39;PipeTable_Row&#39;, &#39;PipeVertex&#39;, &#39;Polygon&#39;, &#39;Polyline&#39;, &#39;PressureRegulator&#39;, &#39;PressureZone&#39;, &#39;Pt1Controller&#39;, &#39;Pump&#39;, &#39;PumpCharTable&#39;, &#39;PumpCharTable_Row&#39;, &#39;PumpGroup&#39;, &#39;PumpOfPumpGroup&#39;, &#39;PumpSpeedTable&#39;, &#39;PumpSpeedTable_Row&#39;, &#39;RART_ControlMode&#39;, &#39;REGP_ControlParameters&#39;, &#39;RMES_DPTS_RmesInternalDataPoint&#39;, &#39;Rectangle&#39;, &#39;RegulatorsTable&#39;, &#39;RegulatorsTable_Row&#39;, &#39;ReturnTemperaturTable&#39;, &#39;ReturnTemperaturTable_Row&#39;, &#39;RoundRectangle&#39;, &#39;SIRGRAF&#39;, &#39;SPLZ_TimeSeries&#39;, &#39;SafetyValve&#39;, &#39;SetpointDevice&#39;, &#39;SolarCollector&#39;, &#39;StandPipe&#39;, &#39;Street&#39;, &#39;SummingPoint&#39;, &#39;SwitchInBlock&#39;, &#39;TemperatureTable&#39;, &#39;TemperatureTable_Row&#39;, &#39;Text&#39;, &#39;ThermalOutputTable&#39;, &#39;ThermalOutputTable_Row&#39;, &#39;ThermophysPropTable&#39;, &#39;ThermophysPropTable_Row&#39;, &#39;TransitionSymbol&#39;, &#39;Transmitter&#39;, &#39;TransportVariable&#39;, &#39;USCH_UserDefinedProperties&#39;, &#39;Unknown&#39;, &#39;VARA_ColorScale&#39;, &#39;VARA_ROWS_WidthOrScale&#39;, &#39;VRCT_ViewRectangle&#39;, &#39;Valve&#39;, &#39;ValveLiftTable&#39;, &#39;ValveLiftTable_Row&#39;, &#39;VarFlowTable&#39;, &#39;VarFlowTable_Row&#39;, &#39;VarPressureTable&#39;, &#39;VarPressureTable_Row&#39;, &#39;VentOpenCloseTable&#39;, &#39;VentOpenCloseTable_Row&#39;, &#39;VentValve&#39;, &#39;VentilatedPressureAirVessel&#39;, &#39;WBLZ_ThermalBalance&#39;, &#39;WeatherDataTable&#39;, &#39;WeatherDataTable_Row&#39;]
+['AGSN_HydraulicProfile', 'AirVessel', 'Arrow', 'Atmosphere', 'BlockConnectionNode', 'CalcPari', 'CharacteristicLossTable', 'CharacteristicLossTable_Row', 'Circle', 'Compressor', 'CompressorTable', 'CompressorTable_Row', 'ControlEngineeringNexus', 'ControlMode', 'ControlPointTable', 'ControlPointTable_Row', 'ControlValve', 'ControlVariableConverter', 'ControlVariableConverterRSTE', 'CrossSectionTable', 'CrossSectionTable_Row', 'DPGR_DPKT_DatapointDpgrConnection', 'DPGR_DataPointGroup', 'DPKT_Datapoint', 'DamageRatesTable', 'DamageRatesTable_Row', 'DeadTimeElement', 'Demand', 'DifferentialRegulator', 'DirectionalArrow', 'DistrictHeatingConsumer', 'DistrictHeatingFeeder', 'Divider', 'DriveEfficiencyTable', 'DriveEfficiencyTable_Row', 'DrivePowerTable', 'DrivePowerTable_Row', 'EBES_FeederGroups', 'EfficiencyConverterTable', 'EfficiencyConverterTable_Row', 'ElementQuery', 'EnergyRecoveryTable', 'EnergyRecoveryTable_Row', 'EnvironmentTemp', 'FWBZ_DistrictHeatingReferenceValues', 'FlapValve', 'FlowControlUnit', 'FluidQualityParamSet', 'FluidQualityParamSet_OS', 'FluidThermalPropertyGroup', 'FreeDuct', 'FunctionGenerator', 'FunctionTable', 'FunctionTable_Row', 'GasComponent', 'GasMixture', 'GeneralSection', 'Gravitation', 'HeatExchanger', 'HeatFeederConsumerStation', 'HeaterCooler', 'Histeresis', 'House', 'Hydrant', 'Integrator', 'LAYR_Layer', 'LoadFactorTable', 'LoadFactorTable_Row', 'LogicalComparison', 'LogicalStorage', 'MeasuredVariableTable', 'MeasuredVariableTable_Row', 'MinMaxSelection', 'Multiplier', 'NetValve', 'Node', 'NonReturnValvesTable', 'NonReturnValvesTable_Row', 'NumericalDisplay', 'ObjectContainerSymbol', 'OpenContainer', 'Oval', 'PARZ_TransientCalculationParameters', 'PhaseSeparation', 'PidController', 'Pipe', 'PipeGroup', 'PipeTable', 'PipeTable_Row', 'PipeVertex', 'Polygon', 'Polyline', 'PressureRegulator', 'PressureZone', 'Pt1Controller', 'Pump', 'PumpCharTable', 'PumpCharTable_Row', 'PumpGroup', 'PumpOfPumpGroup', 'PumpSpeedTable', 'PumpSpeedTable_Row', 'RART_ControlMode', 'REGP_ControlParameters', 'RMES_DPTS_RmesInternalDataPoint', 'Rectangle', 'RegulatorsTable', 'RegulatorsTable_Row', 'ReturnTemperaturTable', 'ReturnTemperaturTable_Row', 'RoundRectangle', 'SIRGRAF', 'SPLZ_TimeSeries', 'SafetyValve', 'SetpointDevice', 'SolarCollector', 'StandPipe', 'Street', 'SummingPoint', 'SwitchInBlock', 'TemperatureTable', 'TemperatureTable_Row', 'Text', 'ThermalOutputTable', 'ThermalOutputTable_Row', 'ThermophysPropTable', 'ThermophysPropTable_Row', 'TransitionSymbol', 'Transmitter', 'TransportVariable', 'USCH_UserDefinedProperties', 'Unknown', 'VARA_ColorScale', 'VARA_ROWS_WidthOrScale', 'VRCT_ViewRectangle', 'Valve', 'ValveLiftTable', 'ValveLiftTable_Row', 'VarFlowTable', 'VarFlowTable_Row', 'VarPressureTable', 'VarPressureTable_Row', 'VentOpenCloseTable', 'VentOpenCloseTable_Row', 'VentValve', 'VentilatedPressureAirVessel', 'WBLZ_ThermalBalance', 'WeatherDataTable', 'WeatherDataTable_Row']
 </pre></div></div>
 </div>
 <p>This function allows for little user definition the only paramters are element_type and tks of that element type to exclusively use. For more user defined dataframe creation see Tutorial 51.</p>
 <section id="Node">
-<h2>Node<a class="headerlink" href="#Node" title="Link to this heading"></a></h2>
+<h3>Node<a class="headerlink" href="#Node" title="Link to this heading"></a></h3>
 <p>We can parametrize the function to only include certain tks of the element type in the dataframe.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>good_tks = []
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">good_tks</span> <span class="o">=</span> <span class="p">[]</span>
 </pre></div>
 </div>
 </div>
@@ -283,9 +320,9 @@ print(object_types) # Check for hydraulic elmement types
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>for tk in s3s.GetTksofElementType(s3s.ObjectTypes.Node):
-    if s3s.GetValue(tk, "FkCont")[0] == s3s.GetMainContainer()[0]: # Main container
-        good_tks.append(tk)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">tk</span> <span class="ow">in</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetTksofElementType" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetTksofElementType"><span class="n">s3s</span><span class="o">.</span><span class="n">GetTksofElementType</span></a><span class="p">(</span><span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">Node</span><span class="p">):</span>
+    <span class="k">if</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">GetValue</span></a><span class="p">(</span><span class="n">tk</span><span class="p">,</span> <span class="s2">"FkCont"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetMainContainer" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetMainContainer"><span class="n">s3s</span><span class="o">.</span><span class="n">GetMainContainer</span></a><span class="p">()[</span><span class="mi">0</span><span class="p">]:</span> <span class="c1"># Main container</span>
+        <span class="n">good_tks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tk</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -293,8 +330,8 @@ print(object_types) # Check for hydraulic elmement types
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_node, timestamp_to_tuple_index = s3s.generate_element_dataframe(element_type=s3s.ObjectTypes.Node, tks=None)
-df_node.head(3)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_node</span><span class="p">,</span> <span class="n">timestamp_to_tuple_index</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_dataframe" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_dataframe"><span class="n">s3s</span><span class="o">.</span><span class="n">generate_element_dataframe</span></a><span class="p">(</span><span class="n">element_type</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">Node</span><span class="p">,</span> <span class="n">tks</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">df_node</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -309,7 +346,7 @@ df_node.head(3)
 [2026-11-25 16:23:59,699] INFO in sir3stoolkit.mantle.dataframes: [model_data] Retrieved 592 element(s) of element type ObjectTypes.Node.
 [2026-11-25 16:23:59,710] INFO in sir3stoolkit.mantle.dataframes: [Resolving model_data Properties] No properties given → using ALL model_data properties for ObjectTypes.Node.
 [2026-11-25 16:23:59,710] INFO in sir3stoolkit.mantle.dataframes: [Resolving model_data Properties] Using 37 model_data properties.
-[2026-11-25 16:23:59,710] INFO in sir3stoolkit.mantle.dataframes: [model_data] Retrieving model_data properties [&#39;Name&#39;, &#39;Ktyp&#39;, &#39;Zkor&#39;, &#39;QmEin&#39;, &#39;Lfakt&#39;, &#39;Fkpzon&#39;, &#39;Fkfstf&#39;, &#39;Fkutmp&#39;, &#39;Fkfqps&#39;, &#39;Fkcont&#39;, &#39;Fk2lknot&#39;, &#39;Beschreibung&#39;, &#39;Idreferenz&#39;, &#39;Iplanung&#39;, &#39;Kvr&#39;, &#39;Qakt&#39;, &#39;Xkor&#39;, &#39;Ykor&#39;, &#39;NodeNamePosition&#39;, &#39;ShowNodeName&#39;, &#39;KvrKlartext&#39;, &#39;NumberOfVERB&#39;, &#39;HasBlockConnection&#39;, &#39;Tk&#39;, &#39;Pk&#39;, &#39;InVariant&#39;, &#39;GeometriesDiffer&#39;, &#39;SymbolFactor&#39;, &#39;bz.Drakonz&#39;, &#39;bz.Fk&#39;, &#39;bz.Fkpvar&#39;, &#39;bz.Fkqvar&#39;, &#39;bz.Fklfkt&#39;, &#39;bz.PhEin&#39;, &#39;bz.Tm&#39;, &#39;bz.Te&#39;, &#39;bz.PhMin&#39;], geometry...
+[2026-11-25 16:23:59,710] INFO in sir3stoolkit.mantle.dataframes: [model_data] Retrieving model_data properties ['Name', 'Ktyp', 'Zkor', 'QmEin', 'Lfakt', 'Fkpzon', 'Fkfstf', 'Fkutmp', 'Fkfqps', 'Fkcont', 'Fk2lknot', 'Beschreibung', 'Idreferenz', 'Iplanung', 'Kvr', 'Qakt', 'Xkor', 'Ykor', 'NodeNamePosition', 'ShowNodeName', 'KvrKlartext', 'NumberOfVERB', 'HasBlockConnection', 'Tk', 'Pk', 'InVariant', 'GeometriesDiffer', 'SymbolFactor', 'bz.Drakonz', 'bz.Fk', 'bz.Fkpvar', 'bz.Fkqvar', 'bz.Fklfkt', 'bz.PhEin', 'bz.Tm', 'bz.Te', 'bz.PhMin'], geometry...
 [2026-11-25 16:24:00,673] WARNING in sir3stoolkit.mantle.dataframes: [model_data] Spatial Reference Identifier (SRID) not defined in model. DataFrame cannot be transformed to GeoDataFrame but geometry column can be created independently of SRID. Returning regular DataFrame with a geometry column.
 [2026-11-25 16:24:00,673] INFO in sir3stoolkit.mantle.dataframes: [model_data] Done. Shape: (592, 39)
 [2026-11-25 16:24:00,725] INFO in sir3stoolkit.mantle.dataframes: [generate_element_dataframe] Generating df_results for element type: ObjectTypes.Node ...
@@ -337,7 +374,7 @@ df_node.head(3)
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -351,106 +388,106 @@ df_node.head(3)
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>tk</th>
-      <th>Name</th>
-      <th>Ktyp</th>
-      <th>Zkor</th>
-      <th>QmEin</th>
-      <th>Lfakt</th>
-      <th>Fkpzon</th>
-      <th>Fkfstf</th>
-      <th>Fkutmp</th>
-      <th>Fkfqps</th>
-      <th>...</th>
-      <th>PHMINMAXDIF</th>
-      <th>PH_EIN</th>
-      <th>PH_MIN</th>
-      <th>PMAX_INST</th>
-      <th>PMIN_INST</th>
-      <th>QM</th>
-      <th>RHO</th>
-      <th>T</th>
-      <th>TTR</th>
-      <th>VOLD</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>4611793922327382578</td>
-      <td>R-H-BWN-04O</td>
-      <td>QKON</td>
-      <td>199.73</td>
-      <td>0</td>
-      <td>1</td>
-      <td>-1</td>
-      <td>5233359644433413774</td>
-      <td>5363574168628413302</td>
-      <td>-1</td>
-      <td>...</td>
-      <td>(0.0,)</td>
-      <td>(4.065771,)</td>
-      <td>(0.0,)</td>
-      <td>(5.065771,)</td>
-      <td>(5.065771,)</td>
-      <td>(0.0,)</td>
-      <td>(983.7,)</td>
-      <td>(60.0,)</td>
-      <td>(0.0,)</td>
-      <td>(0.0,)</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>4614525762964559797</td>
-      <td>R-H-LSN-06W</td>
-      <td>QKON</td>
-      <td>213.43</td>
-      <td>0</td>
-      <td>1</td>
-      <td>-1</td>
-      <td>5233359644433413774</td>
-      <td>5363574168628413302</td>
-      <td>-1</td>
-      <td>...</td>
-      <td>(0.0,)</td>
-      <td>(2.8121,)</td>
-      <td>(0.0,)</td>
-      <td>(3.8121,)</td>
-      <td>(3.8121,)</td>
-      <td>(0.0,)</td>
-      <td>(983.7,)</td>
-      <td>(60.0,)</td>
-      <td>(0.0,)</td>
-      <td>(0.0,)</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>4615306792408208499</td>
-      <td>V-HS-12</td>
-      <td>QKON</td>
-      <td>210.61</td>
-      <td>0</td>
-      <td>1</td>
-      <td>-1</td>
-      <td>5233359644433413774</td>
-      <td>5363574168628413302</td>
-      <td>-1</td>
-      <td>...</td>
-      <td>(0.0,)</td>
-      <td>(6.266668,)</td>
-      <td>(0.0,)</td>
-      <td>(7.266668,)</td>
-      <td>(7.266668,)</td>
-      <td>(0.0,)</td>
-      <td>(969.2823,)</td>
-      <td>(84.52936,)</td>
-      <td>(0.5989156,)</td>
-      <td>(0.0,)</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>tk</th>
+<th>Name</th>
+<th>Ktyp</th>
+<th>Zkor</th>
+<th>QmEin</th>
+<th>Lfakt</th>
+<th>Fkpzon</th>
+<th>Fkfstf</th>
+<th>Fkutmp</th>
+<th>Fkfqps</th>
+<th>...</th>
+<th>PHMINMAXDIF</th>
+<th>PH_EIN</th>
+<th>PH_MIN</th>
+<th>PMAX_INST</th>
+<th>PMIN_INST</th>
+<th>QM</th>
+<th>RHO</th>
+<th>T</th>
+<th>TTR</th>
+<th>VOLD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>4611793922327382578</td>
+<td>R-H-BWN-04O</td>
+<td>QKON</td>
+<td>199.73</td>
+<td>0</td>
+<td>1</td>
+<td>-1</td>
+<td>5233359644433413774</td>
+<td>5363574168628413302</td>
+<td>-1</td>
+<td>...</td>
+<td>(0.0,)</td>
+<td>(4.065771,)</td>
+<td>(0.0,)</td>
+<td>(5.065771,)</td>
+<td>(5.065771,)</td>
+<td>(0.0,)</td>
+<td>(983.7,)</td>
+<td>(60.0,)</td>
+<td>(0.0,)</td>
+<td>(0.0,)</td>
+</tr>
+<tr>
+<th>1</th>
+<td>4614525762964559797</td>
+<td>R-H-LSN-06W</td>
+<td>QKON</td>
+<td>213.43</td>
+<td>0</td>
+<td>1</td>
+<td>-1</td>
+<td>5233359644433413774</td>
+<td>5363574168628413302</td>
+<td>-1</td>
+<td>...</td>
+<td>(0.0,)</td>
+<td>(2.8121,)</td>
+<td>(0.0,)</td>
+<td>(3.8121,)</td>
+<td>(3.8121,)</td>
+<td>(0.0,)</td>
+<td>(983.7,)</td>
+<td>(60.0,)</td>
+<td>(0.0,)</td>
+<td>(0.0,)</td>
+</tr>
+<tr>
+<th>2</th>
+<td>4615306792408208499</td>
+<td>V-HS-12</td>
+<td>QKON</td>
+<td>210.61</td>
+<td>0</td>
+<td>1</td>
+<td>-1</td>
+<td>5233359644433413774</td>
+<td>5363574168628413302</td>
+<td>-1</td>
+<td>...</td>
+<td>(0.0,)</td>
+<td>(6.266668,)</td>
+<td>(0.0,)</td>
+<td>(7.266668,)</td>
+<td>(7.266668,)</td>
+<td>(0.0,)</td>
+<td>(969.2823,)</td>
+<td>(84.52936,)</td>
+<td>(0.5989156,)</td>
+<td>(0.0,)</td>
+</tr>
+</tbody>
 </table>
 <p>3 rows × 65 columns</p>
 </div></div>
@@ -460,7 +497,7 @@ df_node.head(3)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_node["DP"].iloc[0][0]
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_node</span><span class="p">[</span><span class="s2">"DP"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
@@ -475,13 +512,13 @@ df_node.head(3)
 </div>
 </section>
 <section id="Pipe">
-<h2>Pipe<a class="headerlink" href="#Pipe" title="Link to this heading"></a></h2>
+<h3>Pipe<a class="headerlink" href="#Pipe" title="Link to this heading"></a></h3>
 <p>We can also request a list of timestamps (int or str) to be included in the results.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.GetTimeStamps()[0]
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetTimeStamps" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetTimeStamps"><span class="n">s3s</span><span class="o">.</span><span class="n">GetTimeStamps</span></a><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
@@ -491,19 +528,19 @@ df_node.head(3)
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-[&#39;2026-01-15 00:00:00.000 +01:00&#39;,
- &#39;2026-01-15 02:00:00.000 +01:00&#39;,
- &#39;2026-01-15 04:00:00.000 +01:00&#39;,
- &#39;2026-01-15 06:00:00.000 +01:00&#39;,
- &#39;2026-01-15 08:00:00.000 +01:00&#39;,
- &#39;2026-01-15 10:00:00.000 +01:00&#39;,
- &#39;2026-01-15 12:00:00.000 +01:00&#39;,
- &#39;2026-01-15 14:00:00.000 +01:00&#39;,
- &#39;2026-01-15 16:00:00.000 +01:00&#39;,
- &#39;2026-01-15 18:00:00.000 +01:00&#39;,
- &#39;2026-01-15 20:00:00.000 +01:00&#39;,
- &#39;2026-01-15 22:00:00.000 +01:00&#39;,
- &#39;2026-01-16 00:00:00.000 +01:00&#39;]
+['2026-01-15 00:00:00.000 +01:00',
+ '2026-01-15 02:00:00.000 +01:00',
+ '2026-01-15 04:00:00.000 +01:00',
+ '2026-01-15 06:00:00.000 +01:00',
+ '2026-01-15 08:00:00.000 +01:00',
+ '2026-01-15 10:00:00.000 +01:00',
+ '2026-01-15 12:00:00.000 +01:00',
+ '2026-01-15 14:00:00.000 +01:00',
+ '2026-01-15 16:00:00.000 +01:00',
+ '2026-01-15 18:00:00.000 +01:00',
+ '2026-01-15 20:00:00.000 +01:00',
+ '2026-01-15 22:00:00.000 +01:00',
+ '2026-01-16 00:00:00.000 +01:00']
 </pre></div></div>
 </div>
 <p>Let’s include the first three timestamps.</p>
@@ -511,8 +548,8 @@ df_node.head(3)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_pipe, timestamp_to_tuple_index = s3s.generate_element_dataframe(element_type=s3s.ObjectTypes.Pipe
-                                                                    ,timestamps=[0, 1, 2])
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_pipe</span><span class="p">,</span> <span class="n">timestamp_to_tuple_index</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_dataframe" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_dataframe"><span class="n">s3s</span><span class="o">.</span><span class="n">generate_element_dataframe</span></a><span class="p">(</span><span class="n">element_type</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">Pipe</span>
+                                                                    <span class="p">,</span><span class="n">timestamps</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -527,13 +564,13 @@ df_node.head(3)
 [2026-11-25 16:24:05,605] INFO in sir3stoolkit.mantle.dataframes: [model_data] Retrieved 572 element(s) of element type ObjectTypes.Pipe.
 [2026-11-25 16:24:05,605] INFO in sir3stoolkit.mantle.dataframes: [Resolving model_data Properties] No properties given → using ALL model_data properties for ObjectTypes.Pipe.
 [2026-11-25 16:24:05,608] INFO in sir3stoolkit.mantle.dataframes: [Resolving model_data Properties] Using 46 model_data properties.
-[2026-11-25 16:24:05,608] INFO in sir3stoolkit.mantle.dataframes: [model_data] Retrieving model_data properties [&#39;Name&#39;, &#39;FkdtroRowd&#39;, &#39;Fkltgr&#39;, &#39;Fkstrasse&#39;, &#39;L&#39;, &#39;Lzu&#39;, &#39;Rau&#39;, &#39;Jlambs&#39;, &#39;Lambda0&#39;, &#39;Zein&#39;, &#39;Zaus&#39;, &#39;Zuml&#39;, &#39;Asoll&#39;, &#39;Indschall&#39;, &#39;Baujahr&#39;, &#39;Hal&#39;, &#39;Fkcont&#39;, &#39;Fk2lrohr&#39;, &#39;Beschreibung&#39;, &#39;Idreferenz&#39;, &#39;Iplanung&#39;, &#39;Kvr&#39;, &#39;LineWidthMM&#39;, &#39;DottedLine&#39;, &#39;DN&#39;, &#39;Di&#39;, &#39;KvrKlartext&#39;, &#39;HasClosedNSCHs&#39;, &#39;Tk&#39;, &#39;Pk&#39;, &#39;InVariant&#39;, &#39;Xkor&#39;, &#39;Ykor&#39;, &#39;GeometriesDiffer&#39;, &#39;bz.Fk&#39;, &#39;bz.Qsvb&#39;, &#39;bz.Irtrenn&#39;, &#39;bz.Leckstatus&#39;, &#39;bz.Leckstart&#39;, &#39;bz.Leckend&#39;, &#39;bz.Leckort&#39;, &#39;bz.Leckmenge&#39;, &#39;bz.Imptnz&#39;, &#39;bz.Zvlimptnz&#39;, &#39;bz.Kantenzv&#39;, &#39;bz.ITrennWithNSCH&#39;], geometry, end nodes...
+[2026-11-25 16:24:05,608] INFO in sir3stoolkit.mantle.dataframes: [model_data] Retrieving model_data properties ['Name', 'FkdtroRowd', 'Fkltgr', 'Fkstrasse', 'L', 'Lzu', 'Rau', 'Jlambs', 'Lambda0', 'Zein', 'Zaus', 'Zuml', 'Asoll', 'Indschall', 'Baujahr', 'Hal', 'Fkcont', 'Fk2lrohr', 'Beschreibung', 'Idreferenz', 'Iplanung', 'Kvr', 'LineWidthMM', 'DottedLine', 'DN', 'Di', 'KvrKlartext', 'HasClosedNSCHs', 'Tk', 'Pk', 'InVariant', 'Xkor', 'Ykor', 'GeometriesDiffer', 'bz.Fk', 'bz.Qsvb', 'bz.Irtrenn', 'bz.Leckstatus', 'bz.Leckstart', 'bz.Leckend', 'bz.Leckort', 'bz.Leckmenge', 'bz.Imptnz', 'bz.Zvlimptnz', 'bz.Kantenzv', 'bz.ITrennWithNSCH'], geometry, end nodes...
 [2026-11-25 16:24:07,207] INFO in sir3stoolkit.mantle.dataframes: [model_data] 2 non-empty end node columns were created.
 [2026-11-25 16:24:07,544] WARNING in sir3stoolkit.mantle.dataframes: [model_data] Spatial Reference Identifier (SRID) not defined in model. DataFrame cannot be transformed to GeoDataFrame but geometry column can be created independently of SRID. Returning regular DataFrame with a geometry column.
 [2026-11-25 16:24:07,544] INFO in sir3stoolkit.mantle.dataframes: [model_data] Done. Shape: (572, 67)
 [2026-11-25 16:24:07,554] INFO in sir3stoolkit.mantle.dataframes: [generate_element_dataframe] Generating df_results for element type: ObjectTypes.Pipe ...
 [2026-11-25 16:24:07,554] INFO in sir3stoolkit.mantle.dataframes: [results] Generating results dataframe for element type: ObjectTypes.Pipe
-[2026-11-25 16:24:07,623] INFO in sir3stoolkit.mantle.dataframes: [Resolving Timestamps] Using 3 timestamps: [&#39;2026-01-15 00:00:00.000 +01:00&#39;, &#39;2026-01-15 02:00:00.000 +01:00&#39;, &#39;2026-01-15 04:00:00.000 +01:00&#39;]
+[2026-11-25 16:24:07,623] INFO in sir3stoolkit.mantle.dataframes: [Resolving Timestamps] Using 3 timestamps: ['2026-01-15 00:00:00.000 +01:00', '2026-01-15 02:00:00.000 +01:00', '2026-01-15 04:00:00.000 +01:00']
 [2026-11-25 16:24:07,628] INFO in sir3stoolkit.mantle.dataframes: [Resolving tks] Retrieved 572 element(s) of element type ObjectTypes.Pipe.
 [2026-11-25 16:24:07,630] INFO in sir3stoolkit.mantle.dataframes: [results] Using 82 result properties.
 [2026-11-25 16:24:07,631] INFO in sir3stoolkit.mantle.dataframes: [results] 3 timestamp(s), 572 element(s), 82 properties resolved (0.1 s).
@@ -554,7 +591,7 @@ df_node.head(3)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_pipe.head()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_pipe</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -564,7 +601,7 @@ df_node.head(3)
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -578,154 +615,154 @@ df_node.head(3)
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>tk</th>
-      <th>Name</th>
-      <th>FkdtroRowd</th>
-      <th>Fkltgr</th>
-      <th>Fkstrasse</th>
-      <th>L</th>
-      <th>Lzu</th>
-      <th>Rau</th>
-      <th>Jlambs</th>
-      <th>Lambda0</th>
-      <th>...</th>
-      <th>VAV</th>
-      <th>VI</th>
-      <th>VK</th>
-      <th>VOLDA</th>
-      <th>WVL</th>
-      <th>ZAUS</th>
-      <th>ZEIN</th>
-      <th>ZVEC_end</th>
-      <th>ZVEC_sequence</th>
-      <th>ZVEC_start</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>4612274316321154308</td>
-      <td>Rohr V-KAN-05 V-H-KAN-05O</td>
-      <td>5741544704281189497</td>
-      <td>4778210553065428736</td>
-      <td>-1</td>
-      <td>15</td>
-      <td>0</td>
-      <td>0.1</td>
-      <td>1</td>
-      <td>0.025</td>
-      <td>...</td>
-      <td>(0.2322339, 0.2120379, 0.2322075)</td>
-      <td>(0.2322564, 0.2120621, 0.2322309)</td>
-      <td>(0.2322096, 0.2120136, 0.2321844)</td>
-      <td>(0.0, 0.0, 0.0)</td>
-      <td>(0.0, 0.0, 0.0)</td>
-      <td>(0.0, 0.0, 0.0)</td>
-      <td>(0.0, 0.0, 0.0)</td>
-      <td>(208.7, 208.7, 208.7)</td>
-      <td>((208.31, 208.7), (208.31, 208.7), (208.31, 20...</td>
-      <td>(208.31, 208.31, 208.31)</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>4614940901611765838</td>
-      <td>Rohr V-AWN-04 V-H-AWN-04O</td>
-      <td>5741544704281189497</td>
-      <td>4778210553065428736</td>
-      <td>-1</td>
-      <td>15</td>
-      <td>0</td>
-      <td>0.1</td>
-      <td>1</td>
-      <td>0.025</td>
-      <td>...</td>
-      <td>(0.2406659, 0.2194403, 0.2406915)</td>
-      <td>(0.2406869, 0.219462, 0.2407133)</td>
-      <td>(0.2406435, 0.2194185, 0.2406698)</td>
-      <td>(0.0, 0.0, 0.0)</td>
-      <td>(0.0, 0.0, 0.0)</td>
-      <td>(0.0, 0.0, 0.0)</td>
-      <td>(0.0, 0.0, 0.0)</td>
-      <td>(197.97, 197.97, 197.97)</td>
-      <td>((198.04, 197.97), (198.04, 197.97), (198.04, ...</td>
-      <td>(198.04, 198.04, 198.04)</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>4618102496224966047</td>
-      <td>Rohr V-AWS-03 V-H-AWS-03O</td>
-      <td>5741544704281189497</td>
-      <td>4778210553065428736</td>
-      <td>-1</td>
-      <td>15</td>
-      <td>0</td>
-      <td>0.1</td>
-      <td>1</td>
-      <td>0.025</td>
-      <td>...</td>
-      <td>(0.1050423, 0.09591155, 0.1050787)</td>
-      <td>(0.1050637, 0.09593386, 0.1051005)</td>
-      <td>(0.1050199, 0.09588925, 0.1050568)</td>
-      <td>(0.0, 0.0, 0.0)</td>
-      <td>(0.0, 0.0, 0.0)</td>
-      <td>(0.0, 0.0, 0.0)</td>
-      <td>(0.0, 0.0, 0.0)</td>
-      <td>(200.24, 200.24, 200.24)</td>
-      <td>((200.32, 200.24), (200.32, 200.24), (200.32, ...</td>
-      <td>(200.32, 200.32, 200.32)</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>4618494560130677338</td>
-      <td>Rohr R-BWS-01 R-BWS-A1</td>
-      <td>5727924218879267289</td>
-      <td>4778210553065428736</td>
-      <td>-1</td>
-      <td>50</td>
-      <td>0</td>
-      <td>0.1</td>
-      <td>1</td>
-      <td>0.025</td>
-      <td>...</td>
-      <td>(0.6121801, 0.5711334, 0.6351361)</td>
-      <td>(0.6121851, 0.5711401, 0.6351428)</td>
-      <td>(0.6121717, 0.5711267, 0.6351294)</td>
-      <td>(0.0, 0.0, 0.0)</td>
-      <td>(0.0, 0.0, 0.0)</td>
-      <td>(0.0, 0.0, 0.0)</td>
-      <td>(0.0, 0.0, 0.0)</td>
-      <td>(199.02, 199.02, 199.02)</td>
-      <td>((199.72, 199.02), (199.72, 199.02), (199.72, ...</td>
-      <td>(199.72, 199.72, 199.72)</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>4619202338427165336</td>
-      <td>Rohr V-AWN-06 V-AWN-07</td>
-      <td>5424610760398623711</td>
-      <td>4778210553065428736</td>
-      <td>-1</td>
-      <td>50</td>
-      <td>0</td>
-      <td>0.1</td>
-      <td>1</td>
-      <td>0.025</td>
-      <td>...</td>
-      <td>(0.3633023, 0.336959, 0.3700724)</td>
-      <td>(0.3633249, 0.3369825, 0.370096)</td>
-      <td>(0.363278, 0.3369356, 0.3700493)</td>
-      <td>(0.0, 0.0, 0.0)</td>
-      <td>(0.0, 0.0, 0.0)</td>
-      <td>(0.0, 0.0, 0.0)</td>
-      <td>(0.0, 0.0, 0.0)</td>
-      <td>(201.1, 201.1, 201.1)</td>
-      <td>((199.92, 201.1), (199.92, 201.1), (199.92, 20...</td>
-      <td>(199.92, 199.92, 199.92)</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>tk</th>
+<th>Name</th>
+<th>FkdtroRowd</th>
+<th>Fkltgr</th>
+<th>Fkstrasse</th>
+<th>L</th>
+<th>Lzu</th>
+<th>Rau</th>
+<th>Jlambs</th>
+<th>Lambda0</th>
+<th>...</th>
+<th>VAV</th>
+<th>VI</th>
+<th>VK</th>
+<th>VOLDA</th>
+<th>WVL</th>
+<th>ZAUS</th>
+<th>ZEIN</th>
+<th>ZVEC_end</th>
+<th>ZVEC_sequence</th>
+<th>ZVEC_start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>4612274316321154308</td>
+<td>Rohr V-KAN-05 V-H-KAN-05O</td>
+<td>5741544704281189497</td>
+<td>4778210553065428736</td>
+<td>-1</td>
+<td>15</td>
+<td>0</td>
+<td>0.1</td>
+<td>1</td>
+<td>0.025</td>
+<td>...</td>
+<td>(0.2322339, 0.2120379, 0.2322075)</td>
+<td>(0.2322564, 0.2120621, 0.2322309)</td>
+<td>(0.2322096, 0.2120136, 0.2321844)</td>
+<td>(0.0, 0.0, 0.0)</td>
+<td>(0.0, 0.0, 0.0)</td>
+<td>(0.0, 0.0, 0.0)</td>
+<td>(0.0, 0.0, 0.0)</td>
+<td>(208.7, 208.7, 208.7)</td>
+<td>((208.31, 208.7), (208.31, 208.7), (208.31, 20...</td>
+<td>(208.31, 208.31, 208.31)</td>
+</tr>
+<tr>
+<th>1</th>
+<td>4614940901611765838</td>
+<td>Rohr V-AWN-04 V-H-AWN-04O</td>
+<td>5741544704281189497</td>
+<td>4778210553065428736</td>
+<td>-1</td>
+<td>15</td>
+<td>0</td>
+<td>0.1</td>
+<td>1</td>
+<td>0.025</td>
+<td>...</td>
+<td>(0.2406659, 0.2194403, 0.2406915)</td>
+<td>(0.2406869, 0.219462, 0.2407133)</td>
+<td>(0.2406435, 0.2194185, 0.2406698)</td>
+<td>(0.0, 0.0, 0.0)</td>
+<td>(0.0, 0.0, 0.0)</td>
+<td>(0.0, 0.0, 0.0)</td>
+<td>(0.0, 0.0, 0.0)</td>
+<td>(197.97, 197.97, 197.97)</td>
+<td>((198.04, 197.97), (198.04, 197.97), (198.04, ...</td>
+<td>(198.04, 198.04, 198.04)</td>
+</tr>
+<tr>
+<th>2</th>
+<td>4618102496224966047</td>
+<td>Rohr V-AWS-03 V-H-AWS-03O</td>
+<td>5741544704281189497</td>
+<td>4778210553065428736</td>
+<td>-1</td>
+<td>15</td>
+<td>0</td>
+<td>0.1</td>
+<td>1</td>
+<td>0.025</td>
+<td>...</td>
+<td>(0.1050423, 0.09591155, 0.1050787)</td>
+<td>(0.1050637, 0.09593386, 0.1051005)</td>
+<td>(0.1050199, 0.09588925, 0.1050568)</td>
+<td>(0.0, 0.0, 0.0)</td>
+<td>(0.0, 0.0, 0.0)</td>
+<td>(0.0, 0.0, 0.0)</td>
+<td>(0.0, 0.0, 0.0)</td>
+<td>(200.24, 200.24, 200.24)</td>
+<td>((200.32, 200.24), (200.32, 200.24), (200.32, ...</td>
+<td>(200.32, 200.32, 200.32)</td>
+</tr>
+<tr>
+<th>3</th>
+<td>4618494560130677338</td>
+<td>Rohr R-BWS-01 R-BWS-A1</td>
+<td>5727924218879267289</td>
+<td>4778210553065428736</td>
+<td>-1</td>
+<td>50</td>
+<td>0</td>
+<td>0.1</td>
+<td>1</td>
+<td>0.025</td>
+<td>...</td>
+<td>(0.6121801, 0.5711334, 0.6351361)</td>
+<td>(0.6121851, 0.5711401, 0.6351428)</td>
+<td>(0.6121717, 0.5711267, 0.6351294)</td>
+<td>(0.0, 0.0, 0.0)</td>
+<td>(0.0, 0.0, 0.0)</td>
+<td>(0.0, 0.0, 0.0)</td>
+<td>(0.0, 0.0, 0.0)</td>
+<td>(199.02, 199.02, 199.02)</td>
+<td>((199.72, 199.02), (199.72, 199.02), (199.72, ...</td>
+<td>(199.72, 199.72, 199.72)</td>
+</tr>
+<tr>
+<th>4</th>
+<td>4619202338427165336</td>
+<td>Rohr V-AWN-06 V-AWN-07</td>
+<td>5424610760398623711</td>
+<td>4778210553065428736</td>
+<td>-1</td>
+<td>50</td>
+<td>0</td>
+<td>0.1</td>
+<td>1</td>
+<td>0.025</td>
+<td>...</td>
+<td>(0.3633023, 0.336959, 0.3700724)</td>
+<td>(0.3633249, 0.3369825, 0.370096)</td>
+<td>(0.363278, 0.3369356, 0.3700493)</td>
+<td>(0.0, 0.0, 0.0)</td>
+<td>(0.0, 0.0, 0.0)</td>
+<td>(0.0, 0.0, 0.0)</td>
+<td>(0.0, 0.0, 0.0)</td>
+<td>(201.1, 201.1, 201.1)</td>
+<td>((199.92, 201.1), (199.92, 201.1), (199.92, 20...</td>
+<td>(199.92, 199.92, 199.92)</td>
+</tr>
+</tbody>
 </table>
 <p>5 rows × 114 columns</p>
 </div></div>
@@ -735,7 +772,7 @@ df_node.head(3)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_pipe["VAV"].iloc[0]
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_pipe</span><span class="p">[</span><span class="s2">"VAV"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
@@ -753,7 +790,7 @@ df_node.head(3)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>timestamp_to_tuple_index
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">timestamp_to_tuple_index</span>
 </pre></div>
 </div>
 </div>
@@ -763,16 +800,16 @@ df_node.head(3)
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-{&#39;2026-01-15 00:00:00.000 +01:00&#39;: 0,
- &#39;2026-01-15 02:00:00.000 +01:00&#39;: 1,
- &#39;2026-01-15 04:00:00.000 +01:00&#39;: 2}
+{'2026-01-15 00:00:00.000 +01:00': 0,
+ '2026-01-15 02:00:00.000 +01:00': 1,
+ '2026-01-15 04:00:00.000 +01:00': 2}
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_pipe["VAV"].iloc[0][timestamp_to_tuple_index["2026-01-15 02:00:00.000 +01:00"]]
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_pipe</span><span class="p">[</span><span class="s2">"VAV"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">timestamp_to_tuple_index</span><span class="p">[</span><span class="s2">"2026-01-15 02:00:00.000 +01:00"</span><span class="p">]]</span>
 </pre></div>
 </div>
 </div>
@@ -790,7 +827,7 @@ df_node.head(3)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_pipe["TTRVEC_sequence"].iloc[0]
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_pipe</span><span class="p">[</span><span class="s2">"TTRVEC_sequence"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
@@ -807,7 +844,7 @@ df_node.head(3)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_pipe["TTRVEC_sequence"].iloc[0][timestamp_to_tuple_index["2026-01-15 02:00:00.000 +01:00"]]
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_pipe</span><span class="p">[</span><span class="s2">"TTRVEC_sequence"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">timestamp_to_tuple_index</span><span class="p">[</span><span class="s2">"2026-01-15 02:00:00.000 +01:00"</span><span class="p">]]</span>
 </pre></div>
 </div>
 </div>
@@ -822,14 +859,14 @@ df_node.head(3)
 </div>
 </section>
 <section id="DistrictHeatingConsumer">
-<h2>DistrictHeatingConsumer<a class="headerlink" href="#DistrictHeatingConsumer" title="Link to this heading"></a></h2>
+<h3>DistrictHeatingConsumer<a class="headerlink" href="#DistrictHeatingConsumer" title="Link to this heading"></a></h3>
 <p>We can specify the timestamp we want the result data for either as “2026-01-15 02:00:00.000 +01:00” or 1 meaning the second element in s3s.GetTimeStamps()[0], otherwise static is used.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_dhc, timestamp_to_tuple_index = s3s.generate_element_dataframe(element_type=s3s.ObjectTypes.DistrictHeatingConsumer, tks=None, timestamps=[1])
-df_dhc.head(3)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_dhc</span><span class="p">,</span> <span class="n">timestamp_to_tuple_index</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_dataframe" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.generate_element_dataframe"><span class="n">s3s</span><span class="o">.</span><span class="n">generate_element_dataframe</span></a><span class="p">(</span><span class="n">element_type</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">DistrictHeatingConsumer</span><span class="p">,</span> <span class="n">tks</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">timestamps</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">df_dhc</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -844,13 +881,13 @@ df_dhc.head(3)
 [2026-11-25 16:24:24,434] INFO in sir3stoolkit.mantle.dataframes: [model_data] Retrieved 175 element(s) of element type ObjectTypes.DistrictHeatingConsumer.
 [2026-11-25 16:24:24,435] INFO in sir3stoolkit.mantle.dataframes: [Resolving model_data Properties] No properties given → using ALL model_data properties for ObjectTypes.DistrictHeatingConsumer.
 [2026-11-25 16:24:24,436] INFO in sir3stoolkit.mantle.dataframes: [Resolving model_data Properties] Using 55 model_data properties.
-[2026-11-25 16:24:24,437] INFO in sir3stoolkit.mantle.dataframes: [model_data] Retrieving model_data properties [&#39;Name&#39;, &#39;Beschreibung&#39;, &#39;Ind0&#39;, &#39;W0&#39;, &#39;Qm0&#39;, &#39;Tvl0&#39;, &#39;Trs0&#39;, &#39;Lfk&#39;, &#39;Rho0&#39;, &#39;Dtmin&#39;, &#39;Indtr&#39;, &#39;Trsk&#39;, &#39;Fktrft&#39;, &#39;A&#39;, &#39;B&#39;, &#39;C&#39;, &#39;Vtyp&#39;, &#39;V0&#39;, &#39;P1soll&#39;, &#39;Dpvlmin&#39;, &#39;Fkzep1vl&#39;, &#39;Tsvl&#39;, &#39;Zevk&#39;, &#39;Dphaus&#39;, &#39;Dprlmin&#39;, &#39;Fkzep1rl&#39;, &#39;Tsrl&#39;, &#39;Imbg&#39;, &#39;Irfv&#39;, &#39;Fkcont&#39;, &#39;Idreferenz&#39;, &#39;Iplanung&#39;, &#39;CPM&#39;, &#39;NumberOfVERB&#39;, &#39;IndtrKlartext&#39;, &#39;M0Estimated&#39;, &#39;W0Estimated&#39;, &#39;Tk&#39;, &#39;Pk&#39;, &#39;InVariant&#39;, &#39;Xkor&#39;, &#39;Ykor&#39;, &#39;ShowDescription&#39;, &#39;PositionOfDescription&#39;, &#39;Angle&#39;, &#39;SymbolFactor&#39;, &#39;GeometriesDiffer&#39;, &#39;bz.Fk&#39;, &#39;bz.Indlast&#39;, &#39;bz.Indlfkt2&#39;, &#39;bz.Fklfkt&#39;, &#39;bz.Fklfkt2&#39;, &#39;bz.Fkqvar&#39;, &#39;bz.Fktevt&#39;, &#39;bz.IndlastKlartext&#39;], geometry, end nodes...
+[2026-11-25 16:24:24,437] INFO in sir3stoolkit.mantle.dataframes: [model_data] Retrieving model_data properties ['Name', 'Beschreibung', 'Ind0', 'W0', 'Qm0', 'Tvl0', 'Trs0', 'Lfk', 'Rho0', 'Dtmin', 'Indtr', 'Trsk', 'Fktrft', 'A', 'B', 'C', 'Vtyp', 'V0', 'P1soll', 'Dpvlmin', 'Fkzep1vl', 'Tsvl', 'Zevk', 'Dphaus', 'Dprlmin', 'Fkzep1rl', 'Tsrl', 'Imbg', 'Irfv', 'Fkcont', 'Idreferenz', 'Iplanung', 'CPM', 'NumberOfVERB', 'IndtrKlartext', 'M0Estimated', 'W0Estimated', 'Tk', 'Pk', 'InVariant', 'Xkor', 'Ykor', 'ShowDescription', 'PositionOfDescription', 'Angle', 'SymbolFactor', 'GeometriesDiffer', 'bz.Fk', 'bz.Indlast', 'bz.Indlfkt2', 'bz.Fklfkt', 'bz.Fklfkt2', 'bz.Fkqvar', 'bz.Fktevt', 'bz.IndlastKlartext'], geometry, end nodes...
 [2026-11-25 16:24:25,011] INFO in sir3stoolkit.mantle.dataframes: [model_data] 2 non-empty end node columns were created.
 [2026-11-25 16:24:25,122] WARNING in sir3stoolkit.mantle.dataframes: [model_data] Spatial Reference Identifier (SRID) not defined in model. DataFrame cannot be transformed to GeoDataFrame but geometry column can be created independently of SRID. Returning regular DataFrame with a geometry column.
 [2026-11-25 16:24:25,123] INFO in sir3stoolkit.mantle.dataframes: [model_data] Done. Shape: (175, 59)
 [2026-11-25 16:24:25,123] INFO in sir3stoolkit.mantle.dataframes: [generate_element_dataframe] Generating df_results for element type: ObjectTypes.DistrictHeatingConsumer ...
 [2026-11-25 16:24:25,126] INFO in sir3stoolkit.mantle.dataframes: [results] Generating results dataframe for element type: ObjectTypes.DistrictHeatingConsumer
-[2026-11-25 16:24:25,173] INFO in sir3stoolkit.mantle.dataframes: [Resolving Timestamps] Using 1 timestamps: [&#39;2026-01-15 02:00:00.000 +01:00&#39;]
+[2026-11-25 16:24:25,173] INFO in sir3stoolkit.mantle.dataframes: [Resolving Timestamps] Using 1 timestamps: ['2026-01-15 02:00:00.000 +01:00']
 [2026-11-25 16:24:25,173] INFO in sir3stoolkit.mantle.dataframes: [Resolving tks] Retrieved 175 element(s) of element type ObjectTypes.DistrictHeatingConsumer.
 [2026-11-25 16:24:25,187] INFO in sir3stoolkit.mantle.dataframes: [results] Using 36 result properties.
 [2026-11-25 16:24:25,187] INFO in sir3stoolkit.mantle.dataframes: [results] 1 timestamp(s), 175 element(s), 36 properties resolved (0.1 s).
@@ -873,7 +910,7 @@ df_dhc.head(3)
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -887,110 +924,111 @@ df_dhc.head(3)
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>tk</th>
-      <th>Name</th>
-      <th>Beschreibung</th>
-      <th>Ind0</th>
-      <th>W0</th>
-      <th>Qm0</th>
-      <th>Tvl0</th>
-      <th>Trs0</th>
-      <th>Lfk</th>
-      <th>Rho0</th>
-      <th>...</th>
-      <th>PHIRL</th>
-      <th>PHIVL</th>
-      <th>QM</th>
-      <th>TI</th>
-      <th>TK</th>
-      <th>TVMIN</th>
-      <th>W</th>
-      <th>WHYUV</th>
-      <th>WSOLL</th>
-      <th>WTHUV</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>4619274837930594515</td>
-      <td>Fernwärmeverbraucher V-H-AWN-06O R-H-AWN-06O</td>
-      <td>Wohnhaus Ahornweg Nord 12</td>
-      <td>0</td>
-      <td>22.8</td>
-      <td>1</td>
-      <td>90</td>
-      <td>60</td>
-      <td>1</td>
-      <td>1000</td>
-      <td>...</td>
-      <td>(-3.333333e+32,)</td>
-      <td>(-3.333333e+32,)</td>
-      <td>(0.4119196,)</td>
-      <td>(83.78574,)</td>
-      <td>(60.0,)</td>
-      <td>(75.01807,)</td>
-      <td>(11.40001,)</td>
-      <td>(-1.430511e-05,)</td>
-      <td>(11.4,)</td>
-      <td>(0.0,)</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>4626565215742718797</td>
-      <td>Fernwärmeverbraucher V-H-AWN-02O R-H-AWN-02O</td>
-      <td>Wohnhaus Ahornweg Nord 4</td>
-      <td>0</td>
-      <td>25.9</td>
-      <td>1</td>
-      <td>90</td>
-      <td>60</td>
-      <td>1</td>
-      <td>1000</td>
-      <td>...</td>
-      <td>(-3.333333e+32,)</td>
-      <td>(-3.333333e+32,)</td>
-      <td>(0.4570484,)</td>
-      <td>(84.35065,)</td>
-      <td>(60.0,)</td>
-      <td>(75.01807,)</td>
-      <td>(12.95,)</td>
-      <td>(0.0,)</td>
-      <td>(12.95,)</td>
-      <td>(0.0,)</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>4628630515449372392</td>
-      <td>Fernwärmeverbraucher V-H-AWN-05W R-H-AWN-05W</td>
-      <td>Wohnhaus Ahornweg Nord 9</td>
-      <td>0</td>
-      <td>18.0</td>
-      <td>1</td>
-      <td>90</td>
-      <td>60</td>
-      <td>1</td>
-      <td>1000</td>
-      <td>...</td>
-      <td>(-3.333333e+32,)</td>
-      <td>(-3.333333e+32,)</td>
-      <td>(0.3245689,)</td>
-      <td>(83.83185,)</td>
-      <td>(60.0,)</td>
-      <td>(75.01807,)</td>
-      <td>(9.000011,)</td>
-      <td>(-1.144409e-05,)</td>
-      <td>(9.0,)</td>
-      <td>(0.0,)</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>tk</th>
+<th>Name</th>
+<th>Beschreibung</th>
+<th>Ind0</th>
+<th>W0</th>
+<th>Qm0</th>
+<th>Tvl0</th>
+<th>Trs0</th>
+<th>Lfk</th>
+<th>Rho0</th>
+<th>...</th>
+<th>PHIRL</th>
+<th>PHIVL</th>
+<th>QM</th>
+<th>TI</th>
+<th>TK</th>
+<th>TVMIN</th>
+<th>W</th>
+<th>WHYUV</th>
+<th>WSOLL</th>
+<th>WTHUV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>4619274837930594515</td>
+<td>Fernwärmeverbraucher V-H-AWN-06O R-H-AWN-06O</td>
+<td>Wohnhaus Ahornweg Nord 12</td>
+<td>0</td>
+<td>22.8</td>
+<td>1</td>
+<td>90</td>
+<td>60</td>
+<td>1</td>
+<td>1000</td>
+<td>...</td>
+<td>(-3.333333e+32,)</td>
+<td>(-3.333333e+32,)</td>
+<td>(0.4119196,)</td>
+<td>(83.78574,)</td>
+<td>(60.0,)</td>
+<td>(75.01807,)</td>
+<td>(11.40001,)</td>
+<td>(-1.430511e-05,)</td>
+<td>(11.4,)</td>
+<td>(0.0,)</td>
+</tr>
+<tr>
+<th>1</th>
+<td>4626565215742718797</td>
+<td>Fernwärmeverbraucher V-H-AWN-02O R-H-AWN-02O</td>
+<td>Wohnhaus Ahornweg Nord 4</td>
+<td>0</td>
+<td>25.9</td>
+<td>1</td>
+<td>90</td>
+<td>60</td>
+<td>1</td>
+<td>1000</td>
+<td>...</td>
+<td>(-3.333333e+32,)</td>
+<td>(-3.333333e+32,)</td>
+<td>(0.4570484,)</td>
+<td>(84.35065,)</td>
+<td>(60.0,)</td>
+<td>(75.01807,)</td>
+<td>(12.95,)</td>
+<td>(0.0,)</td>
+<td>(12.95,)</td>
+<td>(0.0,)</td>
+</tr>
+<tr>
+<th>2</th>
+<td>4628630515449372392</td>
+<td>Fernwärmeverbraucher V-H-AWN-05W R-H-AWN-05W</td>
+<td>Wohnhaus Ahornweg Nord 9</td>
+<td>0</td>
+<td>18.0</td>
+<td>1</td>
+<td>90</td>
+<td>60</td>
+<td>1</td>
+<td>1000</td>
+<td>...</td>
+<td>(-3.333333e+32,)</td>
+<td>(-3.333333e+32,)</td>
+<td>(0.3245689,)</td>
+<td>(83.83185,)</td>
+<td>(60.0,)</td>
+<td>(75.01807,)</td>
+<td>(9.000011,)</td>
+<td>(-1.144409e-05,)</td>
+<td>(9.0,)</td>
+<td>(0.0,)</td>
+</tr>
+</tbody>
 </table>
 <p>3 rows × 77 columns</p>
 </div></div>
 </div>
+</section>
 </section>
 </section>
 
@@ -998,7 +1036,10 @@ df_dhc.head(3)
            </div>
           </div>
 
-          <footer>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Tutorial051_Assets/ToolkitTutorial051.html" class="btn btn-neutral float-left" title="Tutorial 51: Manual Creation of Element Dataframes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../Tutorial053_Assets/ToolkitTutorial053.html" class="btn btn-neutral float-right" title="Tutorial 53: Creation of Longitudinal Section - and Edge Dataframe" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
 
   <hr/>
 

@@ -7,11 +7,13 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tutorial 54: Time Tables &mdash; sir3stoolkit  documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-codeautolink.css?v=b2176991" />
       <link rel="stylesheet" type="text/css" href="../../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=9421d89a" />
 
   
     <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
@@ -21,7 +23,7 @@
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
-      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/copybutton.js?v=399867e4"></script>
       <script>let toggleHintShow = 'Click to show';</script>
       <script>let toggleHintHide = 'Click to hide';</script>
       <script>let toggleOpenOnPrint = 'true';</script>
@@ -30,9 +32,12 @@
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
       <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
       <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../../../_static/custom.js?v=044e557b"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
-    <link rel="search" title="Search" href="../../../search.html" /> 
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Tutorial 55: Compare Calculations" href="../Tutorial055_Assets/ToolkitTutorial055.html" />
+    <link rel="prev" title="Tutorial 53: Creation of Longitudinal Section - and Edge Dataframe" href="../Tutorial053_Assets/ToolkitTutorial053.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -55,9 +60,40 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul>
+<ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../../started.html">Getting Started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../examples.html">Tutorials</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../examples.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../examples.html#getting-the-tutorials">Getting the tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples.html#sir3s-model">SIR3S_Model()</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../examples.html#sir3s-model-mantle">SIR3S_Model_Mantle()</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial050_Assets/ToolkitTutorial050.html">Tutorial 50: Mantle Import</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial051_Assets/ToolkitTutorial051.html">Tutorial 51: Manual Creation of Element Dataframes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial052_Assets/ToolkitTutorial052.html">Tutorial 52: General Creation of Element Dataframes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial053_Assets/ToolkitTutorial053.html">Tutorial 53: Creation of Longitudinal Section - and Edge Dataframe</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Tutorial 54: Time Tables</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#SIR-3S-Installation">SIR 3S Installation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Imports">Imports</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Initialization">Initialization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Open-Model">Open Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Create-new-measured-variable-tables">Create new measured variable tables</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#View-measured-value-tables">View measured value tables</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Delete-measured-variable-table">Delete measured variable table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Joint-view">Joint view</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial055_Assets/ToolkitTutorial055.html">Tutorial 55: Compare Calculations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial056_Assets/ToolkitTutorial056.html">Tutorial 56: Nominal Diameter Tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial057_Assets/ToolkitTutorial057.html">Tutorial 57: Bulk Result Read, Output Factors, and Time Curve Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial061_Assets/ToolkitTutorial061.html">Tutorial 61: nx-Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial062_Assets/ToolkitTutorial062.html">Tutorial 62: Pandapipes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial071_Assets/ToolkitTutorial071.html">Tutorial 71: Time Curves</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial072_Assets/ToolkitTutorial072.html">Tutorial 72: Longitudinal Sections (work in progress)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial073_Assets/ToolkitTutorial073.html">Tutorial 73: Network Color Depiction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tutorial081_Assets/ToolkitTutorial081.html">Tutorial 81: Groups</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../../../modules.html">API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../releases.html">Releases</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../developers.html">For Developers</a></li>
@@ -77,6 +113,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../examples.html">Tutorials</a></li>
       <li class="breadcrumb-item active">Tutorial 54: Time Tables</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../../../_sources/tutorials/SIR3S_Model_Mantle/Tutorial054_Assets/ToolkitTutorial054.ipynb.txt" rel="nofollow"> View page source</a>
@@ -96,28 +133,31 @@
   
            <div itemprop="articleBody">
              
-  <section id="Tutorial-54:-Time-Tables">
+  <div class="nb-prolog docutils container">
+<p>This tutorial is a Jupyter notebook, shown with its saved outputs. To run it yourself, download it with its
+models: <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">sir3stoolkit</span> <span class="pre">tutorials</span> <span class="pre">&lt;folder&gt;</span></code> (see <a class="reference internal" href="../../../examples.html#tutorials-download-label"><span class="std std-ref">Getting the tutorials</span></a>).</p>
+</div>
+<section id="Tutorial-54:-Time-Tables">
 <h1>Tutorial 54: Time Tables<a class="headerlink" href="#Tutorial-54:-Time-Tables" title="Link to this heading"></a></h1>
 <p>This example demonstrates how view, create, delete and edit measured variable tables (Sollwerttabellen) with pandas dataframes as python representation. The shown operation work for other time table types ([“VarPressureTable”, “VarFlowTable”, “ValveLiftTable”, “PumpSpeedTable”, “MeasuredVariableTable”, “LoadFactorTable”, “ThermalOutputTable”, “TemperatureTable”].) as well.</p>
-</section>
 <section id="SIR-3S-Installation">
-<h1>SIR 3S Installation<a class="headerlink" href="#SIR-3S-Installation" title="Link to this heading"></a></h1>
+<h2>SIR 3S Installation<a class="headerlink" href="#SIR-3S-Installation" title="Link to this heading"></a></h2>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>SIR3S_SIRGRAF_DIR = r"C:\3S\SIR 3S\SirGraf-90-15-00-24_Quebec-Upd2" #change to local path
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">SIR3S_SIRGRAF_DIR</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\3S\SIR 3S\SirGraf-90-15-00-24_Quebec-Upd2"</span> <span class="c1">#change to local path</span>
 </pre></div>
 </div>
 </div>
 </section>
 <section id="Imports">
-<h1>Imports<a class="headerlink" href="#Imports" title="Link to this heading"></a></h1>
+<h2>Imports<a class="headerlink" href="#Imports" title="Link to this heading"></a></h2>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>from sir3stoolkit.core import wrapper
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#module-sir3stoolkit.core"><span class="nn">sir3stoolkit.core</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#module-sir3stoolkit.core.wrapper" title="sir3stoolkit.core.wrapper"><span class="n">wrapper</span></a>
 </pre></div>
 </div>
 </div>
@@ -125,7 +165,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>from sir3stoolkit.mantle import mantle
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#module-sir3stoolkit.mantle"><span class="nn">sir3stoolkit.mantle</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#module-sir3stoolkit.mantle.mantle" title="sir3stoolkit.mantle.mantle"><span class="n">mantle</span></a>
 </pre></div>
 </div>
 </div>
@@ -134,7 +174,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>wrapper.Initialize_Toolkit(SIR3S_SIRGRAF_DIR)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.Initialize_Toolkit" title="sir3stoolkit.core.wrapper.Initialize_Toolkit"><span class="n">wrapper</span><span class="o">.</span><span class="n">Initialize_Toolkit</span></a><span class="p">(</span><span class="n">SIR3S_SIRGRAF_DIR</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -149,16 +189,16 @@
 </pre></div></div>
 </div>
 <section id="Additional-imports">
-<h2>Additional imports<a class="headerlink" href="#Additional-imports" title="Link to this heading"></a></h2>
+<h3>Additional imports<a class="headerlink" href="#Additional-imports" title="Link to this heading"></a></h3>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>import pandas as pd
-import numpy as np
-import pandas as pd
-import numpy as np
-from datetime import datetime, timedelta
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span>
 </pre></div>
 </div>
 </div>
@@ -166,12 +206,12 @@ from datetime import datetime, timedelta
 </section>
 </section>
 <section id="Initialization">
-<h1>Initialization<a class="headerlink" href="#Initialization" title="Link to this heading"></a></h1>
+<h2>Initialization<a class="headerlink" href="#Initialization" title="Link to this heading"></a></h2>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s = mantle.SIR3S_Model_Mantle()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.mantle.SIR3S_Model_Mantle" title="sir3stoolkit.mantle.mantle.SIR3S_Model_Mantle"><span class="n">s3s</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.mantle.SIR3S_Model_Mantle" title="sir3stoolkit.mantle.mantle.SIR3S_Model_Mantle"><span class="n">mantle</span><span class="o">.</span><span class="n">SIR3S_Model_Mantle</span></a><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -187,8 +227,8 @@ from datetime import datetime, timedelta
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>from sir3stoolkit.mantle import dataframes
-s3s = dataframes.SIR3S_Model_Dataframes()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#module-sir3stoolkit.mantle"><span class="nn">sir3stoolkit.mantle</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#module-sir3stoolkit.mantle.dataframes" title="sir3stoolkit.mantle.dataframes"><span class="n">dataframes</span></a>
+<a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes"><span class="n">s3s</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes"><span class="n">dataframes</span><span class="o">.</span><span class="n">SIR3S_Model_Dataframes</span></a><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -202,12 +242,12 @@ s3s = dataframes.SIR3S_Model_Dataframes()
 </div>
 </section>
 <section id="Open-Model">
-<h1>Open Model<a class="headerlink" href="#Open-Model" title="Link to this heading"></a></h1>
+<h2>Open Model<a class="headerlink" href="#Open-Model" title="Link to this heading"></a></h2>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>dbFilePath=r"Toolkit_Tutorial54_Model.db3"
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dbFilePath</span><span class="o">=</span><span class="sa">r</span><span class="s2">"Toolkit_Tutorial54_Model.db3"</span>
 </pre></div>
 </div>
 </div>
@@ -215,13 +255,13 @@ s3s = dataframes.SIR3S_Model_Dataframes()
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.OpenModel(dbName=dbFilePath,
-              providerType=s3s.ProviderTypes.SQLite,
-              Mid="M-1-0-1",
-              saveCurrentlyOpenModel=False,
-              namedInstance="",
-              userID="",
-              password="")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.OpenModel" title="sir3stoolkit.core.wrapper.SIR3S_Model.OpenModel"><span class="n">s3s</span><span class="o">.</span><span class="n">OpenModel</span></a><span class="p">(</span><span class="n">dbName</span><span class="o">=</span><span class="n">dbFilePath</span><span class="p">,</span>
+              <span class="n">providerType</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ProviderTypes</span><span class="o">.</span><span class="n">SQLite</span><span class="p">,</span>
+              <span class="n">Mid</span><span class="o">=</span><span class="s2">"M-1-0-1"</span><span class="p">,</span>
+              <span class="n">saveCurrentlyOpenModel</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+              <span class="n">namedInstance</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+              <span class="n">userID</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+              <span class="n">password</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -235,13 +275,13 @@ s3s = dataframes.SIR3S_Model_Dataframes()
 </div>
 </section>
 <section id="Create-new-measured-variable-tables">
-<h1>Create new measured variable tables<a class="headerlink" href="#Create-new-measured-variable-tables" title="Link to this heading"></a></h1>
+<h2>Create new measured variable tables<a class="headerlink" href="#Create-new-measured-variable-tables" title="Link to this heading"></a></h2>
 <p>Let’s insert Variable 1 as a placeholder example.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.GetPropertiesofElementType(ElementType=s3s.ObjectTypes.MeasuredVariableTable)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetPropertiesofElementType" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetPropertiesofElementType"><span class="n">s3s</span><span class="o">.</span><span class="n">GetPropertiesofElementType</span></a><span class="p">(</span><span class="n">ElementType</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">MeasuredVariableTable</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -251,20 +291,20 @@ s3s = dataframes.SIR3S_Model_Dataframes()
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-[&#39;Name&#39;,
- &#39;Beschreibung&#39;,
- &#39;Zeitoption&#39;,
- &#39;Intpol&#39;,
- &#39;Idreferenz&#39;,
- &#39;Pk&#39;,
- &#39;InVariant&#39;]
+['Name',
+ 'Beschreibung',
+ 'Zeitoption',
+ 'Intpol',
+ 'Idreferenz',
+ 'Pk',
+ 'InVariant']
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>measured_variable_table_1 = s3s.InsertElement(ElementType=s3s.ObjectTypes.MeasuredVariableTable, IdRef="1")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">measured_variable_table_1</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.InsertElement" title="sir3stoolkit.core.wrapper.SIR3S_Model.InsertElement"><span class="n">s3s</span><span class="o">.</span><span class="n">InsertElement</span></a><span class="p">(</span><span class="n">ElementType</span><span class="o">=</span><span class="n">s3s</span><span class="o">.</span><span class="n">ObjectTypes</span><span class="o">.</span><span class="n">MeasuredVariableTable</span><span class="p">,</span> <span class="n">IdRef</span><span class="o">=</span><span class="s2">"1"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -280,7 +320,7 @@ s3s = dataframes.SIR3S_Model_Dataframes()
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.SetValue(Tk=measured_variable_table_1, propertyName="Name", Value="Variable 1")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.SetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.SetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">SetValue</span></a><span class="p">(</span><span class="n">Tk</span><span class="o">=</span><span class="n">measured_variable_table_1</span><span class="p">,</span> <span class="n">propertyName</span><span class="o">=</span><span class="s2">"Name"</span><span class="p">,</span> <span class="n">Value</span><span class="o">=</span><span class="s2">"Variable 1"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -296,7 +336,7 @@ s3s = dataframes.SIR3S_Model_Dataframes()
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.SetValue(Tk=measured_variable_table_1, propertyName="Zeitoption", Value="0") # We do not want special time reference, see general SIR 3S documentation for details
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.SetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.SetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">SetValue</span></a><span class="p">(</span><span class="n">Tk</span><span class="o">=</span><span class="n">measured_variable_table_1</span><span class="p">,</span> <span class="n">propertyName</span><span class="o">=</span><span class="s2">"Zeitoption"</span><span class="p">,</span> <span class="n">Value</span><span class="o">=</span><span class="s2">"0"</span><span class="p">)</span> <span class="c1"># We do not want special time reference, see general SIR 3S documentation for details</span>
 </pre></div>
 </div>
 </div>
@@ -312,7 +352,7 @@ s3s = dataframes.SIR3S_Model_Dataframes()
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.SetValue(Tk=measured_variable_table_1, propertyName="Intpol", Value="0") # We choose linear interpolation scheme. Use 9 for step function
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.SetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.SetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">SetValue</span></a><span class="p">(</span><span class="n">Tk</span><span class="o">=</span><span class="n">measured_variable_table_1</span><span class="p">,</span> <span class="n">propertyName</span><span class="o">=</span><span class="s2">"Intpol"</span><span class="p">,</span> <span class="n">Value</span><span class="o">=</span><span class="s2">"0"</span><span class="p">)</span> <span class="c1"># We choose linear interpolation scheme. Use 9 for step function</span>
 </pre></div>
 </div>
 </div>
@@ -325,12 +365,12 @@ s3s = dataframes.SIR3S_Model_Dataframes()
 </pre></div></div>
 </div>
 <section id="Import-values---populate-newly-created-Time-Table">
-<h2>Import values - populate newly created Time Table<a class="headerlink" href="#Import-values---populate-newly-created-Time-Table" title="Link to this heading"></a></h2>
+<h3>Import values - populate newly created Time Table<a class="headerlink" href="#Import-values---populate-newly-created-Time-Table" title="Link to this heading"></a></h3>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.StartEditSession(SessionName="Insert DataFrame into Time Table")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.StartEditSession" title="sir3stoolkit.core.wrapper.SIR3S_Model.StartEditSession"><span class="n">s3s</span><span class="o">.</span><span class="n">StartEditSession</span></a><span class="p">(</span><span class="n">SessionName</span><span class="o">=</span><span class="s2">"Insert DataFrame into Time Table"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -348,41 +388,41 @@ s3s = dataframes.SIR3S_Model_Dataframes()
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span># Create time vector: 0 to 600 seconds, step 20
-time_seconds = np.arange(0, 601, 20)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create time vector: 0 to 600 seconds, step 20</span>
+<span class="n">time_seconds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">601</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
 
-# Create variable values between 0 and 100
-np.random.seed(42)
-werte = np.random.rand(len(time_seconds)) * 100
+<span class="c1"># Create variable values between 0 and 100</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">werte</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">time_seconds</span><span class="p">))</span> <span class="o">*</span> <span class="mi">100</span>
 
-YEAR = 2026
-DATE = datetime(YEAR, 1, 1)  # constant date for all entries
+<span class="n">YEAR</span> <span class="o">=</span> <span class="mi">2026</span>
+<span class="n">DATE</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="n">YEAR</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># constant date for all entries</span>
 
-rows = []
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
 
-for t, w in zip(time_seconds, werte):
-    timestamp = DATE + timedelta(seconds=int(t))
-    tag = timestamp.strftime("%Y-%m-%d")
-    uhrzeit = timestamp.strftime("%H:%M:%S.%f")
+<span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">time_seconds</span><span class="p">,</span> <span class="n">werte</span><span class="p">):</span>
+    <span class="n">timestamp</span> <span class="o">=</span> <span class="n">DATE</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+    <span class="n">tag</span> <span class="o">=</span> <span class="n">timestamp</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">uhrzeit</span> <span class="o">=</span> <span class="n">timestamp</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%H:%M:%S.</span><span class="si">%f</span><span class="s2">"</span><span class="p">)</span>
 
-    rows.append({
-        "TAG": tag,
-        "UHRZEIT": uhrzeit,
-        "WERT": w
-    })
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s2">"TAG"</span><span class="p">:</span> <span class="n">tag</span><span class="p">,</span>
+        <span class="s2">"UHRZEIT"</span><span class="p">:</span> <span class="n">uhrzeit</span><span class="p">,</span>
+        <span class="s2">"WERT"</span><span class="p">:</span> <span class="n">w</span>
+    <span class="p">})</span>
 
-# duplicate timestamp to check behavior
-timestamp = DATE + timedelta(seconds=int(0))
-tag = timestamp.strftime("%Y-%m-%d")
-uhrzeit = timestamp.strftime("%H:%M:%S.%f")
-rows.append({
-        "TAG": tag,
-        "UHRZEIT": uhrzeit,
-        "WERT": 0.00001 # low numerical value
-    })
+<span class="c1"># duplicate timestamp to check behavior</span>
+<span class="n">timestamp</span> <span class="o">=</span> <span class="n">DATE</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">tag</span> <span class="o">=</span> <span class="n">timestamp</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">uhrzeit</span> <span class="o">=</span> <span class="n">timestamp</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%H:%M:%S.</span><span class="si">%f</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s2">"TAG"</span><span class="p">:</span> <span class="n">tag</span><span class="p">,</span>
+        <span class="s2">"UHRZEIT"</span><span class="p">:</span> <span class="n">uhrzeit</span><span class="p">,</span>
+        <span class="s2">"WERT"</span><span class="p">:</span> <span class="mf">0.00001</span> <span class="c1"># low numerical value</span>
+    <span class="p">})</span>
 
-# Build DataFrame
-df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
+<span class="c1"># Build DataFrame</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"TAG"</span><span class="p">,</span> <span class="s2">"UHRZEIT"</span><span class="p">,</span> <span class="s2">"WERT"</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -390,7 +430,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df.head(3)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -400,7 +440,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -414,45 +454,45 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>TAG</th>
-      <th>UHRZEIT</th>
-      <th>WERT</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>2026-01-01</td>
-      <td>00:00:00.000000</td>
-      <td>37.454012</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>2026-01-01</td>
-      <td>00:00:20.000000</td>
-      <td>95.071431</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>2026-01-01</td>
-      <td>00:00:40.000000</td>
-      <td>73.199394</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>TAG</th>
+<th>UHRZEIT</th>
+<th>WERT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>2026-01-01</td>
+<td>00:00:00.000000</td>
+<td>37.454012</td>
+</tr>
+<tr>
+<th>1</th>
+<td>2026-01-01</td>
+<td>00:00:20.000000</td>
+<td>95.071431</td>
+</tr>
+<tr>
+<th>2</th>
+<td>2026-01-01</td>
+<td>00:00:40.000000</td>
+<td>73.199394</td>
+</tr>
+</tbody>
 </table>
 </div></div>
 </div>
-<p>We can use the <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.insert_dataframe_into_time_table">insert_dataframe_into_time_table()</a> method to insert the dataframe into the model as a measured variable table.</p>
+<p>We can use the <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.insert_dataframe_into_time_table">insert_dataframe_into_time_table()</a> method to insert the dataframe into the model as a measured variable table.</p>
 <p>We provide the tk of the newly created time table and the df we want to insert.</p>
 <p>We can ignore the params overwrite and keep as they only have an effect if the time table is previousley populated.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_measured_variable_table_1 = s3s.insert_dataframe_into_time_table(time_table_tk=measured_variable_table_1, dataframe=df)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_measured_variable_table_1</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.insert_dataframe_into_time_table" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.insert_dataframe_into_time_table"><span class="n">s3s</span><span class="o">.</span><span class="n">insert_dataframe_into_time_table</span></a><span class="p">(</span><span class="n">time_table_tk</span><span class="o">=</span><span class="n">measured_variable_table_1</span><span class="p">,</span> <span class="n">dataframe</span><span class="o">=</span><span class="n">df</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -603,7 +643,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_measured_variable_table_1
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_measured_variable_table_1</span>
 </pre></div>
 </div>
 </div>
@@ -613,7 +653,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -627,258 +667,258 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>tk</th>
-      <th>WERT</th>
-      <th>operation_flag</th>
-    </tr>
-    <tr>
-      <th>Zeit [s]</th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0.0</th>
-      <td>4625831370746248697</td>
-      <td>0.000010</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>20.0</th>
-      <td>4655908162597039876</td>
-      <td>95.071430</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>40.0</th>
-      <td>5734066045313944363</td>
-      <td>73.199390</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>60.0</th>
-      <td>5368535497299875319</td>
-      <td>59.865850</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>80.0</th>
-      <td>5699739914269006414</td>
-      <td>15.601860</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>100.0</th>
-      <td>4643909720047781597</td>
-      <td>15.599450</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>120.0</th>
-      <td>5610620583249502886</td>
-      <td>5.808361</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>140.0</th>
-      <td>5747418083827855209</td>
-      <td>86.617610</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>160.0</th>
-      <td>5611081131852672740</td>
-      <td>60.111500</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>180.0</th>
-      <td>5163704987402972986</td>
-      <td>70.807260</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>200.0</th>
-      <td>5653535470062808950</td>
-      <td>2.058450</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>220.0</th>
-      <td>5720321945947745964</td>
-      <td>96.990980</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>240.0</th>
-      <td>4632712025463895188</td>
-      <td>83.244260</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>260.0</th>
-      <td>4781404444982733808</td>
-      <td>21.233910</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>280.0</th>
-      <td>4771703416782823826</td>
-      <td>18.182500</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>300.0</th>
-      <td>4780513761930500972</td>
-      <td>18.340450</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>320.0</th>
-      <td>5463689616861961669</td>
-      <td>30.424220</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>340.0</th>
-      <td>5228397547015722967</td>
-      <td>52.475640</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>360.0</th>
-      <td>5446779899707687465</td>
-      <td>43.194500</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>380.0</th>
-      <td>5286908254793078596</td>
-      <td>29.122910</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>400.0</th>
-      <td>5239486905614020349</td>
-      <td>61.185290</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>420.0</th>
-      <td>5452404597142364466</td>
-      <td>13.949390</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>440.0</th>
-      <td>5200668954288433337</td>
-      <td>29.214460</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>460.0</th>
-      <td>5688570984205172557</td>
-      <td>36.636180</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>480.0</th>
-      <td>5511693225148222410</td>
-      <td>45.607000</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>500.0</th>
-      <td>4879785364487089689</td>
-      <td>78.517590</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>520.0</th>
-      <td>5556811585222757218</td>
-      <td>19.967380</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>540.0</th>
-      <td>4658620214979422299</td>
-      <td>51.423440</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>560.0</th>
-      <td>5414238948993259824</td>
-      <td>59.241460</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>580.0</th>
-      <td>5247215439932537426</td>
-      <td>4.645041</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>600.0</th>
-      <td>5354833806071329616</td>
-      <td>60.754490</td>
-      <td>inserted</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>tk</th>
+<th>WERT</th>
+<th>operation_flag</th>
+</tr>
+<tr>
+<th>Zeit [s]</th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0.0</th>
+<td>4625831370746248697</td>
+<td>0.000010</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>20.0</th>
+<td>4655908162597039876</td>
+<td>95.071430</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>40.0</th>
+<td>5734066045313944363</td>
+<td>73.199390</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>60.0</th>
+<td>5368535497299875319</td>
+<td>59.865850</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>80.0</th>
+<td>5699739914269006414</td>
+<td>15.601860</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>100.0</th>
+<td>4643909720047781597</td>
+<td>15.599450</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>120.0</th>
+<td>5610620583249502886</td>
+<td>5.808361</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>140.0</th>
+<td>5747418083827855209</td>
+<td>86.617610</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>160.0</th>
+<td>5611081131852672740</td>
+<td>60.111500</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>180.0</th>
+<td>5163704987402972986</td>
+<td>70.807260</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>200.0</th>
+<td>5653535470062808950</td>
+<td>2.058450</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>220.0</th>
+<td>5720321945947745964</td>
+<td>96.990980</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>240.0</th>
+<td>4632712025463895188</td>
+<td>83.244260</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>260.0</th>
+<td>4781404444982733808</td>
+<td>21.233910</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>280.0</th>
+<td>4771703416782823826</td>
+<td>18.182500</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>300.0</th>
+<td>4780513761930500972</td>
+<td>18.340450</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>320.0</th>
+<td>5463689616861961669</td>
+<td>30.424220</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>340.0</th>
+<td>5228397547015722967</td>
+<td>52.475640</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>360.0</th>
+<td>5446779899707687465</td>
+<td>43.194500</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>380.0</th>
+<td>5286908254793078596</td>
+<td>29.122910</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>400.0</th>
+<td>5239486905614020349</td>
+<td>61.185290</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>420.0</th>
+<td>5452404597142364466</td>
+<td>13.949390</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>440.0</th>
+<td>5200668954288433337</td>
+<td>29.214460</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>460.0</th>
+<td>5688570984205172557</td>
+<td>36.636180</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>480.0</th>
+<td>5511693225148222410</td>
+<td>45.607000</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>500.0</th>
+<td>4879785364487089689</td>
+<td>78.517590</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>520.0</th>
+<td>5556811585222757218</td>
+<td>19.967380</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>540.0</th>
+<td>4658620214979422299</td>
+<td>51.423440</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>560.0</th>
+<td>5414238948993259824</td>
+<td>59.241460</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>580.0</th>
+<td>5247215439932537426</td>
+<td>4.645041</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>600.0</th>
+<td>5354833806071329616</td>
+<td>60.754490</td>
+<td>inserted</td>
+</tr>
+</tbody>
 </table>
 </div></div>
 </div>
 <p>Side note: Our duplicate timestamp was utilised as it has the lower numerical value than the duplicate value at that timestamp in our df to be imported.</p>
 </section>
 <section id="Import-values---partly-overwrite-Time-Table-(keep-others)">
-<h2>Import values - partly overwrite Time Table (keep others)<a class="headerlink" href="#Import-values---partly-overwrite-Time-Table-(keep-others)" title="Link to this heading"></a></h2>
+<h3>Import values - partly overwrite Time Table (keep others)<a class="headerlink" href="#Import-values---partly-overwrite-Time-Table-(keep-others)" title="Link to this heading"></a></h3>
 <p>Now let’s pretend we have some new data for the 0 to 2 min and from the 3 to 6 min time frame, we want to write those new values and keep time value pairs not in that timeframe.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span># Create time vector: 0 to 120s and 180 to 360 seconds, step 20
-time_seconds = np.concatenate([
-    np.arange(0, 121, 20),   # 0, 20, ..., 120
-    np.arange(180, 361, 20)  # 180, 200, ..., 360
-])
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create time vector: 0 to 120s and 180 to 360 seconds, step 20</span>
+<span class="n">time_seconds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">121</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span>   <span class="c1"># 0, 20, ..., 120</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="mi">361</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>  <span class="c1"># 180, 200, ..., 360</span>
+<span class="p">])</span>
 
-# Create variable values between 0 and 100
-np.random.seed(43)
-werte = np.random.rand(len(time_seconds)) * 100
+<span class="c1"># Create variable values between 0 and 100</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">43</span><span class="p">)</span>
+<span class="n">werte</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">time_seconds</span><span class="p">))</span> <span class="o">*</span> <span class="mi">100</span>
 
-YEAR = 2026
-DATE = datetime(YEAR, 1, 1)  # constant date for all entries
+<span class="n">YEAR</span> <span class="o">=</span> <span class="mi">2026</span>
+<span class="n">DATE</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="n">YEAR</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># constant date for all entries</span>
 
-rows = []
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
 
-for t, w in zip(time_seconds, werte):
-    timestamp = DATE + timedelta(seconds=int(t))
-    tag = timestamp.strftime("%Y-%m-%d")
-    uhrzeit = timestamp.strftime("%H:%M:%S.%f")
+<span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">time_seconds</span><span class="p">,</span> <span class="n">werte</span><span class="p">):</span>
+    <span class="n">timestamp</span> <span class="o">=</span> <span class="n">DATE</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+    <span class="n">tag</span> <span class="o">=</span> <span class="n">timestamp</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">uhrzeit</span> <span class="o">=</span> <span class="n">timestamp</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%H:%M:%S.</span><span class="si">%f</span><span class="s2">"</span><span class="p">)</span>
 
-    rows.append({
-        "TAG": tag,
-        "UHRZEIT": uhrzeit,
-        "WERT": w
-    })
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s2">"TAG"</span><span class="p">:</span> <span class="n">tag</span><span class="p">,</span>
+        <span class="s2">"UHRZEIT"</span><span class="p">:</span> <span class="n">uhrzeit</span><span class="p">,</span>
+        <span class="s2">"WERT"</span><span class="p">:</span> <span class="n">w</span>
+    <span class="p">})</span>
 
-# duplicate timestamp to check behavior
-timestamp = DATE + timedelta(seconds=int(300))
-tag = timestamp.strftime("%Y-%m-%d")
-uhrzeit = timestamp.strftime("%H:%M:%S.%f")
-rows.append({
-        "TAG": tag,
-        "UHRZEIT": uhrzeit,
-        "WERT": 10000 # high numerical value
-    })
+<span class="c1"># duplicate timestamp to check behavior</span>
+<span class="n">timestamp</span> <span class="o">=</span> <span class="n">DATE</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="mi">300</span><span class="p">))</span>
+<span class="n">tag</span> <span class="o">=</span> <span class="n">timestamp</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">uhrzeit</span> <span class="o">=</span> <span class="n">timestamp</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%H:%M:%S.</span><span class="si">%f</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s2">"TAG"</span><span class="p">:</span> <span class="n">tag</span><span class="p">,</span>
+        <span class="s2">"UHRZEIT"</span><span class="p">:</span> <span class="n">uhrzeit</span><span class="p">,</span>
+        <span class="s2">"WERT"</span><span class="p">:</span> <span class="mi">10000</span> <span class="c1"># high numerical value</span>
+    <span class="p">})</span>
 
-# Build DataFrame
-df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
+<span class="c1"># Build DataFrame</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"TAG"</span><span class="p">,</span> <span class="s2">"UHRZEIT"</span><span class="p">,</span> <span class="s2">"WERT"</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -886,7 +926,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span>
 </pre></div>
 </div>
 </div>
@@ -896,7 +936,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -910,124 +950,124 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>TAG</th>
-      <th>UHRZEIT</th>
-      <th>WERT</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>2026-01-01</td>
-      <td>00:00:00.000000</td>
-      <td>11.505457</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>2026-01-01</td>
-      <td>00:00:20.000000</td>
-      <td>60.906654</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>2026-01-01</td>
-      <td>00:00:40.000000</td>
-      <td>13.339096</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>2026-01-01</td>
-      <td>00:01:00.000000</td>
-      <td>24.058962</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>2026-01-01</td>
-      <td>00:01:20.000000</td>
-      <td>32.713906</td>
-    </tr>
-    <tr>
-      <th>5</th>
-      <td>2026-01-01</td>
-      <td>00:01:40.000000</td>
-      <td>85.913749</td>
-    </tr>
-    <tr>
-      <th>6</th>
-      <td>2026-01-01</td>
-      <td>00:02:00.000000</td>
-      <td>66.609021</td>
-    </tr>
-    <tr>
-      <th>7</th>
-      <td>2026-01-01</td>
-      <td>00:03:00.000000</td>
-      <td>54.116221</td>
-    </tr>
-    <tr>
-      <th>8</th>
-      <td>2026-01-01</td>
-      <td>00:03:20.000000</td>
-      <td>2.901382</td>
-    </tr>
-    <tr>
-      <th>9</th>
-      <td>2026-01-01</td>
-      <td>00:03:40.000000</td>
-      <td>73.374830</td>
-    </tr>
-    <tr>
-      <th>10</th>
-      <td>2026-01-01</td>
-      <td>00:04:00.000000</td>
-      <td>39.495002</td>
-    </tr>
-    <tr>
-      <th>11</th>
-      <td>2026-01-01</td>
-      <td>00:04:20.000000</td>
-      <td>80.204712</td>
-    </tr>
-    <tr>
-      <th>12</th>
-      <td>2026-01-01</td>
-      <td>00:04:40.000000</td>
-      <td>25.442113</td>
-    </tr>
-    <tr>
-      <th>13</th>
-      <td>2026-01-01</td>
-      <td>00:05:00.000000</td>
-      <td>5.688494</td>
-    </tr>
-    <tr>
-      <th>14</th>
-      <td>2026-01-01</td>
-      <td>00:05:20.000000</td>
-      <td>86.664864</td>
-    </tr>
-    <tr>
-      <th>15</th>
-      <td>2026-01-01</td>
-      <td>00:05:40.000000</td>
-      <td>22.102900</td>
-    </tr>
-    <tr>
-      <th>16</th>
-      <td>2026-01-01</td>
-      <td>00:06:00.000000</td>
-      <td>40.498945</td>
-    </tr>
-    <tr>
-      <th>17</th>
-      <td>2026-01-01</td>
-      <td>00:05:00.000000</td>
-      <td>10000.000000</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>TAG</th>
+<th>UHRZEIT</th>
+<th>WERT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>2026-01-01</td>
+<td>00:00:00.000000</td>
+<td>11.505457</td>
+</tr>
+<tr>
+<th>1</th>
+<td>2026-01-01</td>
+<td>00:00:20.000000</td>
+<td>60.906654</td>
+</tr>
+<tr>
+<th>2</th>
+<td>2026-01-01</td>
+<td>00:00:40.000000</td>
+<td>13.339096</td>
+</tr>
+<tr>
+<th>3</th>
+<td>2026-01-01</td>
+<td>00:01:00.000000</td>
+<td>24.058962</td>
+</tr>
+<tr>
+<th>4</th>
+<td>2026-01-01</td>
+<td>00:01:20.000000</td>
+<td>32.713906</td>
+</tr>
+<tr>
+<th>5</th>
+<td>2026-01-01</td>
+<td>00:01:40.000000</td>
+<td>85.913749</td>
+</tr>
+<tr>
+<th>6</th>
+<td>2026-01-01</td>
+<td>00:02:00.000000</td>
+<td>66.609021</td>
+</tr>
+<tr>
+<th>7</th>
+<td>2026-01-01</td>
+<td>00:03:00.000000</td>
+<td>54.116221</td>
+</tr>
+<tr>
+<th>8</th>
+<td>2026-01-01</td>
+<td>00:03:20.000000</td>
+<td>2.901382</td>
+</tr>
+<tr>
+<th>9</th>
+<td>2026-01-01</td>
+<td>00:03:40.000000</td>
+<td>73.374830</td>
+</tr>
+<tr>
+<th>10</th>
+<td>2026-01-01</td>
+<td>00:04:00.000000</td>
+<td>39.495002</td>
+</tr>
+<tr>
+<th>11</th>
+<td>2026-01-01</td>
+<td>00:04:20.000000</td>
+<td>80.204712</td>
+</tr>
+<tr>
+<th>12</th>
+<td>2026-01-01</td>
+<td>00:04:40.000000</td>
+<td>25.442113</td>
+</tr>
+<tr>
+<th>13</th>
+<td>2026-01-01</td>
+<td>00:05:00.000000</td>
+<td>5.688494</td>
+</tr>
+<tr>
+<th>14</th>
+<td>2026-01-01</td>
+<td>00:05:20.000000</td>
+<td>86.664864</td>
+</tr>
+<tr>
+<th>15</th>
+<td>2026-01-01</td>
+<td>00:05:40.000000</td>
+<td>22.102900</td>
+</tr>
+<tr>
+<th>16</th>
+<td>2026-01-01</td>
+<td>00:06:00.000000</td>
+<td>40.498945</td>
+</tr>
+<tr>
+<th>17</th>
+<td>2026-01-01</td>
+<td>00:05:00.000000</td>
+<td>10000.000000</td>
+</tr>
+</tbody>
 </table>
 </div></div>
 </div>
@@ -1037,7 +1077,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_measured_variable_table_1 = s3s.insert_dataframe_into_time_table(time_table_tk=measured_variable_table_1, dataframe=df, overwrite=True, keep=True)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_measured_variable_table_1</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.insert_dataframe_into_time_table" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.insert_dataframe_into_time_table"><span class="n">s3s</span><span class="o">.</span><span class="n">insert_dataframe_into_time_table</span></a><span class="p">(</span><span class="n">time_table_tk</span><span class="o">=</span><span class="n">measured_variable_table_1</span><span class="p">,</span> <span class="n">dataframe</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1111,7 +1151,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_measured_variable_table_1
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_measured_variable_table_1</span>
 </pre></div>
 </div>
 </div>
@@ -1121,7 +1161,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -1135,208 +1175,208 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>tk</th>
-      <th>WERT</th>
-      <th>operation_flag</th>
-    </tr>
-    <tr>
-      <th>Zeit [s]</th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0.0</th>
-      <td>4625831370746248697</td>
-      <td>11.505460</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>20.0</th>
-      <td>4655908162597039876</td>
-      <td>60.906650</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>40.0</th>
-      <td>5734066045313944363</td>
-      <td>13.339100</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>60.0</th>
-      <td>5368535497299875319</td>
-      <td>24.058960</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>80.0</th>
-      <td>5699739914269006414</td>
-      <td>32.713910</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>100.0</th>
-      <td>4643909720047781597</td>
-      <td>85.913750</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>120.0</th>
-      <td>5610620583249502886</td>
-      <td>66.609020</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>140.0</th>
-      <td>5747418083827855209</td>
-      <td>86.617610</td>
-      <td>kept</td>
-    </tr>
-    <tr>
-      <th>160.0</th>
-      <td>5611081131852672740</td>
-      <td>60.111500</td>
-      <td>kept</td>
-    </tr>
-    <tr>
-      <th>180.0</th>
-      <td>5163704987402972986</td>
-      <td>54.116220</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>200.0</th>
-      <td>5653535470062808950</td>
-      <td>2.901382</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>220.0</th>
-      <td>5720321945947745964</td>
-      <td>73.374830</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>240.0</th>
-      <td>4632712025463895188</td>
-      <td>39.495000</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>260.0</th>
-      <td>4781404444982733808</td>
-      <td>80.204710</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>280.0</th>
-      <td>4771703416782823826</td>
-      <td>25.442110</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>300.0</th>
-      <td>4780513761930500972</td>
-      <td>5.688494</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>320.0</th>
-      <td>5463689616861961669</td>
-      <td>86.664860</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>340.0</th>
-      <td>5228397547015722967</td>
-      <td>22.102900</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>360.0</th>
-      <td>5446779899707687465</td>
-      <td>40.498940</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>380.0</th>
-      <td>5286908254793078596</td>
-      <td>29.122910</td>
-      <td>kept</td>
-    </tr>
-    <tr>
-      <th>400.0</th>
-      <td>5239486905614020349</td>
-      <td>61.185290</td>
-      <td>kept</td>
-    </tr>
-    <tr>
-      <th>420.0</th>
-      <td>5452404597142364466</td>
-      <td>13.949390</td>
-      <td>kept</td>
-    </tr>
-    <tr>
-      <th>440.0</th>
-      <td>5200668954288433337</td>
-      <td>29.214460</td>
-      <td>kept</td>
-    </tr>
-    <tr>
-      <th>460.0</th>
-      <td>5688570984205172557</td>
-      <td>36.636180</td>
-      <td>kept</td>
-    </tr>
-    <tr>
-      <th>480.0</th>
-      <td>5511693225148222410</td>
-      <td>45.607000</td>
-      <td>kept</td>
-    </tr>
-    <tr>
-      <th>500.0</th>
-      <td>4879785364487089689</td>
-      <td>78.517590</td>
-      <td>kept</td>
-    </tr>
-    <tr>
-      <th>520.0</th>
-      <td>5556811585222757218</td>
-      <td>19.967380</td>
-      <td>kept</td>
-    </tr>
-    <tr>
-      <th>540.0</th>
-      <td>4658620214979422299</td>
-      <td>51.423440</td>
-      <td>kept</td>
-    </tr>
-    <tr>
-      <th>560.0</th>
-      <td>5414238948993259824</td>
-      <td>59.241460</td>
-      <td>kept</td>
-    </tr>
-    <tr>
-      <th>580.0</th>
-      <td>5247215439932537426</td>
-      <td>4.645041</td>
-      <td>kept</td>
-    </tr>
-    <tr>
-      <th>600.0</th>
-      <td>5354833806071329616</td>
-      <td>60.754490</td>
-      <td>kept</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>tk</th>
+<th>WERT</th>
+<th>operation_flag</th>
+</tr>
+<tr>
+<th>Zeit [s]</th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0.0</th>
+<td>4625831370746248697</td>
+<td>11.505460</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>20.0</th>
+<td>4655908162597039876</td>
+<td>60.906650</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>40.0</th>
+<td>5734066045313944363</td>
+<td>13.339100</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>60.0</th>
+<td>5368535497299875319</td>
+<td>24.058960</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>80.0</th>
+<td>5699739914269006414</td>
+<td>32.713910</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>100.0</th>
+<td>4643909720047781597</td>
+<td>85.913750</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>120.0</th>
+<td>5610620583249502886</td>
+<td>66.609020</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>140.0</th>
+<td>5747418083827855209</td>
+<td>86.617610</td>
+<td>kept</td>
+</tr>
+<tr>
+<th>160.0</th>
+<td>5611081131852672740</td>
+<td>60.111500</td>
+<td>kept</td>
+</tr>
+<tr>
+<th>180.0</th>
+<td>5163704987402972986</td>
+<td>54.116220</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>200.0</th>
+<td>5653535470062808950</td>
+<td>2.901382</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>220.0</th>
+<td>5720321945947745964</td>
+<td>73.374830</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>240.0</th>
+<td>4632712025463895188</td>
+<td>39.495000</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>260.0</th>
+<td>4781404444982733808</td>
+<td>80.204710</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>280.0</th>
+<td>4771703416782823826</td>
+<td>25.442110</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>300.0</th>
+<td>4780513761930500972</td>
+<td>5.688494</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>320.0</th>
+<td>5463689616861961669</td>
+<td>86.664860</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>340.0</th>
+<td>5228397547015722967</td>
+<td>22.102900</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>360.0</th>
+<td>5446779899707687465</td>
+<td>40.498940</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>380.0</th>
+<td>5286908254793078596</td>
+<td>29.122910</td>
+<td>kept</td>
+</tr>
+<tr>
+<th>400.0</th>
+<td>5239486905614020349</td>
+<td>61.185290</td>
+<td>kept</td>
+</tr>
+<tr>
+<th>420.0</th>
+<td>5452404597142364466</td>
+<td>13.949390</td>
+<td>kept</td>
+</tr>
+<tr>
+<th>440.0</th>
+<td>5200668954288433337</td>
+<td>29.214460</td>
+<td>kept</td>
+</tr>
+<tr>
+<th>460.0</th>
+<td>5688570984205172557</td>
+<td>36.636180</td>
+<td>kept</td>
+</tr>
+<tr>
+<th>480.0</th>
+<td>5511693225148222410</td>
+<td>45.607000</td>
+<td>kept</td>
+</tr>
+<tr>
+<th>500.0</th>
+<td>4879785364487089689</td>
+<td>78.517590</td>
+<td>kept</td>
+</tr>
+<tr>
+<th>520.0</th>
+<td>5556811585222757218</td>
+<td>19.967380</td>
+<td>kept</td>
+</tr>
+<tr>
+<th>540.0</th>
+<td>4658620214979422299</td>
+<td>51.423440</td>
+<td>kept</td>
+</tr>
+<tr>
+<th>560.0</th>
+<td>5414238948993259824</td>
+<td>59.241460</td>
+<td>kept</td>
+</tr>
+<tr>
+<th>580.0</th>
+<td>5247215439932537426</td>
+<td>4.645041</td>
+<td>kept</td>
+</tr>
+<tr>
+<th>600.0</th>
+<td>5354833806071329616</td>
+<td>60.754490</td>
+<td>kept</td>
+</tr>
+</tbody>
 </table>
 </div></div>
 </div>
@@ -1344,37 +1384,37 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 <p>The operation flag column now indicates, what operation was performed on that row.</p>
 </section>
 <section id="Import-values---partly-overwrite-Time-Table-(don't-keep-others)">
-<h2>Import values - partly overwrite Time Table (don’t keep others)<a class="headerlink" href="#Import-values---partly-overwrite-Time-Table-(don't-keep-others)" title="Link to this heading"></a></h2>
+<h3>Import values - partly overwrite Time Table (don’t keep others)<a class="headerlink" href="#Import-values---partly-overwrite-Time-Table-(don't-keep-others)" title="Link to this heading"></a></h3>
 <p>Now let’s pretend we have some new data for the 0 to 6 min time frame, we want to write those new values and remove time value pairs not in that timeframe.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span># Create time vector: 0 to 360 seconds, step 20
-time_seconds = np.arange(0, 361, 20)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create time vector: 0 to 360 seconds, step 20</span>
+<span class="n">time_seconds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">361</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
 
-# Create variable values between 0 and 100
-np.random.seed(44)
-werte = np.random.rand(len(time_seconds)) * 100
+<span class="c1"># Create variable values between 0 and 100</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">44</span><span class="p">)</span>
+<span class="n">werte</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">time_seconds</span><span class="p">))</span> <span class="o">*</span> <span class="mi">100</span>
 
-YEAR = 2026
-DATE = datetime(YEAR, 1, 1)  # constant date for all entries
+<span class="n">YEAR</span> <span class="o">=</span> <span class="mi">2026</span>
+<span class="n">DATE</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="n">YEAR</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># constant date for all entries</span>
 
-rows = []
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
 
-for t, w in zip(time_seconds, werte):
-    timestamp = DATE + timedelta(seconds=int(t))
-    tag = timestamp.strftime("%Y-%m-%d")
-    uhrzeit = timestamp.strftime("%H:%M:%S.%f")
+<span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">time_seconds</span><span class="p">,</span> <span class="n">werte</span><span class="p">):</span>
+    <span class="n">timestamp</span> <span class="o">=</span> <span class="n">DATE</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+    <span class="n">tag</span> <span class="o">=</span> <span class="n">timestamp</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">uhrzeit</span> <span class="o">=</span> <span class="n">timestamp</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%H:%M:%S.</span><span class="si">%f</span><span class="s2">"</span><span class="p">)</span>
 
-    rows.append({
-        "TAG": tag,
-        "UHRZEIT": uhrzeit,
-        "WERT": w
-    })
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s2">"TAG"</span><span class="p">:</span> <span class="n">tag</span><span class="p">,</span>
+        <span class="s2">"UHRZEIT"</span><span class="p">:</span> <span class="n">uhrzeit</span><span class="p">,</span>
+        <span class="s2">"WERT"</span><span class="p">:</span> <span class="n">w</span>
+    <span class="p">})</span>
 
-# Build DataFrame
-df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
+<span class="c1"># Build DataFrame</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"TAG"</span><span class="p">,</span> <span class="s2">"UHRZEIT"</span><span class="p">,</span> <span class="s2">"WERT"</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -1382,7 +1422,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span>
 </pre></div>
 </div>
 </div>
@@ -1392,7 +1432,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -1406,130 +1446,130 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>TAG</th>
-      <th>UHRZEIT</th>
-      <th>WERT</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>2026-01-01</td>
-      <td>00:00:00.000000</td>
-      <td>83.484215</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>2026-01-01</td>
-      <td>00:00:20.000000</td>
-      <td>10.479610</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>2026-01-01</td>
-      <td>00:00:40.000000</td>
-      <td>74.464048</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>2026-01-01</td>
-      <td>00:01:00.000000</td>
-      <td>36.050084</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>2026-01-01</td>
-      <td>00:01:20.000000</td>
-      <td>35.931084</td>
-    </tr>
-    <tr>
-      <th>5</th>
-      <td>2026-01-01</td>
-      <td>00:01:40.000000</td>
-      <td>60.923838</td>
-    </tr>
-    <tr>
-      <th>6</th>
-      <td>2026-01-01</td>
-      <td>00:02:00.000000</td>
-      <td>39.377955</td>
-    </tr>
-    <tr>
-      <th>7</th>
-      <td>2026-01-01</td>
-      <td>00:02:20.000000</td>
-      <td>40.907261</td>
-    </tr>
-    <tr>
-      <th>8</th>
-      <td>2026-01-01</td>
-      <td>00:02:40.000000</td>
-      <td>50.990241</td>
-    </tr>
-    <tr>
-      <th>9</th>
-      <td>2026-01-01</td>
-      <td>00:03:00.000000</td>
-      <td>71.014799</td>
-    </tr>
-    <tr>
-      <th>10</th>
-      <td>2026-01-01</td>
-      <td>00:03:20.000000</td>
-      <td>96.052623</td>
-    </tr>
-    <tr>
-      <th>11</th>
-      <td>2026-01-01</td>
-      <td>00:03:40.000000</td>
-      <td>45.662111</td>
-    </tr>
-    <tr>
-      <th>12</th>
-      <td>2026-01-01</td>
-      <td>00:04:00.000000</td>
-      <td>42.765152</td>
-    </tr>
-    <tr>
-      <th>13</th>
-      <td>2026-01-01</td>
-      <td>00:04:20.000000</td>
-      <td>11.346370</td>
-    </tr>
-    <tr>
-      <th>14</th>
-      <td>2026-01-01</td>
-      <td>00:04:40.000000</td>
-      <td>21.789887</td>
-    </tr>
-    <tr>
-      <th>15</th>
-      <td>2026-01-01</td>
-      <td>00:05:00.000000</td>
-      <td>95.747207</td>
-    </tr>
-    <tr>
-      <th>16</th>
-      <td>2026-01-01</td>
-      <td>00:05:20.000000</td>
-      <td>94.335072</td>
-    </tr>
-    <tr>
-      <th>17</th>
-      <td>2026-01-01</td>
-      <td>00:05:40.000000</td>
-      <td>88.182428</td>
-    </tr>
-    <tr>
-      <th>18</th>
-      <td>2026-01-01</td>
-      <td>00:06:00.000000</td>
-      <td>64.641056</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>TAG</th>
+<th>UHRZEIT</th>
+<th>WERT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>2026-01-01</td>
+<td>00:00:00.000000</td>
+<td>83.484215</td>
+</tr>
+<tr>
+<th>1</th>
+<td>2026-01-01</td>
+<td>00:00:20.000000</td>
+<td>10.479610</td>
+</tr>
+<tr>
+<th>2</th>
+<td>2026-01-01</td>
+<td>00:00:40.000000</td>
+<td>74.464048</td>
+</tr>
+<tr>
+<th>3</th>
+<td>2026-01-01</td>
+<td>00:01:00.000000</td>
+<td>36.050084</td>
+</tr>
+<tr>
+<th>4</th>
+<td>2026-01-01</td>
+<td>00:01:20.000000</td>
+<td>35.931084</td>
+</tr>
+<tr>
+<th>5</th>
+<td>2026-01-01</td>
+<td>00:01:40.000000</td>
+<td>60.923838</td>
+</tr>
+<tr>
+<th>6</th>
+<td>2026-01-01</td>
+<td>00:02:00.000000</td>
+<td>39.377955</td>
+</tr>
+<tr>
+<th>7</th>
+<td>2026-01-01</td>
+<td>00:02:20.000000</td>
+<td>40.907261</td>
+</tr>
+<tr>
+<th>8</th>
+<td>2026-01-01</td>
+<td>00:02:40.000000</td>
+<td>50.990241</td>
+</tr>
+<tr>
+<th>9</th>
+<td>2026-01-01</td>
+<td>00:03:00.000000</td>
+<td>71.014799</td>
+</tr>
+<tr>
+<th>10</th>
+<td>2026-01-01</td>
+<td>00:03:20.000000</td>
+<td>96.052623</td>
+</tr>
+<tr>
+<th>11</th>
+<td>2026-01-01</td>
+<td>00:03:40.000000</td>
+<td>45.662111</td>
+</tr>
+<tr>
+<th>12</th>
+<td>2026-01-01</td>
+<td>00:04:00.000000</td>
+<td>42.765152</td>
+</tr>
+<tr>
+<th>13</th>
+<td>2026-01-01</td>
+<td>00:04:20.000000</td>
+<td>11.346370</td>
+</tr>
+<tr>
+<th>14</th>
+<td>2026-01-01</td>
+<td>00:04:40.000000</td>
+<td>21.789887</td>
+</tr>
+<tr>
+<th>15</th>
+<td>2026-01-01</td>
+<td>00:05:00.000000</td>
+<td>95.747207</td>
+</tr>
+<tr>
+<th>16</th>
+<td>2026-01-01</td>
+<td>00:05:20.000000</td>
+<td>94.335072</td>
+</tr>
+<tr>
+<th>17</th>
+<td>2026-01-01</td>
+<td>00:05:40.000000</td>
+<td>88.182428</td>
+</tr>
+<tr>
+<th>18</th>
+<td>2026-01-01</td>
+<td>00:06:00.000000</td>
+<td>64.641056</td>
+</tr>
+</tbody>
 </table>
 </div></div>
 </div>
@@ -1539,7 +1579,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_measured_variable_table_1 = s3s.insert_dataframe_into_time_table(time_table_tk=measured_variable_table_1, dataframe=df, overwrite=True, keep=False)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_measured_variable_table_1</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.insert_dataframe_into_time_table" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.insert_dataframe_into_time_table"><span class="n">s3s</span><span class="o">.</span><span class="n">insert_dataframe_into_time_table</span></a><span class="p">(</span><span class="n">time_table_tk</span><span class="o">=</span><span class="n">measured_variable_table_1</span><span class="p">,</span> <span class="n">dataframe</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1626,7 +1666,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_measured_variable_table_1
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_measured_variable_table_1</span>
 </pre></div>
 </div>
 </div>
@@ -1636,7 +1676,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -1650,172 +1690,172 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>tk</th>
-      <th>WERT</th>
-      <th>operation_flag</th>
-    </tr>
-    <tr>
-      <th>Zeit [s]</th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0.0</th>
-      <td>4625831370746248697</td>
-      <td>83.48421</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>20.0</th>
-      <td>4655908162597039876</td>
-      <td>10.47961</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>40.0</th>
-      <td>5734066045313944363</td>
-      <td>74.46405</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>60.0</th>
-      <td>5368535497299875319</td>
-      <td>36.05008</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>80.0</th>
-      <td>5699739914269006414</td>
-      <td>35.93108</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>100.0</th>
-      <td>4643909720047781597</td>
-      <td>60.92384</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>120.0</th>
-      <td>5610620583249502886</td>
-      <td>39.37796</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>140.0</th>
-      <td>5747418083827855209</td>
-      <td>40.90726</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>160.0</th>
-      <td>5611081131852672740</td>
-      <td>50.99024</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>180.0</th>
-      <td>5163704987402972986</td>
-      <td>71.01480</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>200.0</th>
-      <td>5653535470062808950</td>
-      <td>96.05262</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>220.0</th>
-      <td>5720321945947745964</td>
-      <td>45.66211</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>240.0</th>
-      <td>4632712025463895188</td>
-      <td>42.76515</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>260.0</th>
-      <td>4781404444982733808</td>
-      <td>11.34637</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>280.0</th>
-      <td>4771703416782823826</td>
-      <td>21.78989</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>300.0</th>
-      <td>4780513761930500972</td>
-      <td>95.74721</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>320.0</th>
-      <td>5463689616861961669</td>
-      <td>94.33508</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>340.0</th>
-      <td>5228397547015722967</td>
-      <td>88.18243</td>
-      <td>overwritten</td>
-    </tr>
-    <tr>
-      <th>360.0</th>
-      <td>5446779899707687465</td>
-      <td>64.64106</td>
-      <td>overwritten</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>tk</th>
+<th>WERT</th>
+<th>operation_flag</th>
+</tr>
+<tr>
+<th>Zeit [s]</th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0.0</th>
+<td>4625831370746248697</td>
+<td>83.48421</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>20.0</th>
+<td>4655908162597039876</td>
+<td>10.47961</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>40.0</th>
+<td>5734066045313944363</td>
+<td>74.46405</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>60.0</th>
+<td>5368535497299875319</td>
+<td>36.05008</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>80.0</th>
+<td>5699739914269006414</td>
+<td>35.93108</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>100.0</th>
+<td>4643909720047781597</td>
+<td>60.92384</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>120.0</th>
+<td>5610620583249502886</td>
+<td>39.37796</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>140.0</th>
+<td>5747418083827855209</td>
+<td>40.90726</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>160.0</th>
+<td>5611081131852672740</td>
+<td>50.99024</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>180.0</th>
+<td>5163704987402972986</td>
+<td>71.01480</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>200.0</th>
+<td>5653535470062808950</td>
+<td>96.05262</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>220.0</th>
+<td>5720321945947745964</td>
+<td>45.66211</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>240.0</th>
+<td>4632712025463895188</td>
+<td>42.76515</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>260.0</th>
+<td>4781404444982733808</td>
+<td>11.34637</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>280.0</th>
+<td>4771703416782823826</td>
+<td>21.78989</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>300.0</th>
+<td>4780513761930500972</td>
+<td>95.74721</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>320.0</th>
+<td>5463689616861961669</td>
+<td>94.33508</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>340.0</th>
+<td>5228397547015722967</td>
+<td>88.18243</td>
+<td>overwritten</td>
+</tr>
+<tr>
+<th>360.0</th>
+<td>5446779899707687465</td>
+<td>64.64106</td>
+<td>overwritten</td>
+</tr>
+</tbody>
 </table>
 </div></div>
 </div>
 </section>
 <section id="Import-values---partly-reinsert-Time-Table-(keep-others)">
-<h2>Import values - partly reinsert Time Table (keep others)<a class="headerlink" href="#Import-values---partly-reinsert-Time-Table-(keep-others)" title="Link to this heading"></a></h2>
+<h3>Import values - partly reinsert Time Table (keep others)<a class="headerlink" href="#Import-values---partly-reinsert-Time-Table-(keep-others)" title="Link to this heading"></a></h3>
 <p>Now let’s pretend we have some new data for the 2 to 6 min time frame, we want to reinsert those value pairs and keep other time value pairs, that are not in that timeframe.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span># Create time vector: 120 to 360 seconds, step 20
-time_seconds = np.arange(120, 361, 20)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create time vector: 120 to 360 seconds, step 20</span>
+<span class="n">time_seconds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">361</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
 
-# Create variable values between 0 and 100
-np.random.seed(45)
-werte = np.random.rand(len(time_seconds)) * 100
+<span class="c1"># Create variable values between 0 and 100</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">45</span><span class="p">)</span>
+<span class="n">werte</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">time_seconds</span><span class="p">))</span> <span class="o">*</span> <span class="mi">100</span>
 
-YEAR = 2026
-DATE = datetime(YEAR, 1, 1)  # constant date for all entries
+<span class="n">YEAR</span> <span class="o">=</span> <span class="mi">2026</span>
+<span class="n">DATE</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="n">YEAR</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># constant date for all entries</span>
 
-rows = []
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
 
-for t, w in zip(time_seconds, werte):
-    timestamp = DATE + timedelta(seconds=int(t))
-    tag = timestamp.strftime("%Y-%m-%d")
-    uhrzeit = timestamp.strftime("%H:%M:%S.%f")
+<span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">time_seconds</span><span class="p">,</span> <span class="n">werte</span><span class="p">):</span>
+    <span class="n">timestamp</span> <span class="o">=</span> <span class="n">DATE</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+    <span class="n">tag</span> <span class="o">=</span> <span class="n">timestamp</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">uhrzeit</span> <span class="o">=</span> <span class="n">timestamp</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%H:%M:%S.</span><span class="si">%f</span><span class="s2">"</span><span class="p">)</span>
 
-    rows.append({
-        "TAG": tag,
-        "UHRZEIT": uhrzeit,
-        "WERT": w
-    })
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s2">"TAG"</span><span class="p">:</span> <span class="n">tag</span><span class="p">,</span>
+        <span class="s2">"UHRZEIT"</span><span class="p">:</span> <span class="n">uhrzeit</span><span class="p">,</span>
+        <span class="s2">"WERT"</span><span class="p">:</span> <span class="n">w</span>
+    <span class="p">})</span>
 
-# Build DataFrame
-df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
+<span class="c1"># Build DataFrame</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"TAG"</span><span class="p">,</span> <span class="s2">"UHRZEIT"</span><span class="p">,</span> <span class="s2">"WERT"</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -1823,7 +1863,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span>
 </pre></div>
 </div>
 </div>
@@ -1833,7 +1873,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -1847,94 +1887,94 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>TAG</th>
-      <th>UHRZEIT</th>
-      <th>WERT</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>2026-01-01</td>
-      <td>00:02:00.000000</td>
-      <td>98.901151</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>2026-01-01</td>
-      <td>00:02:20.000000</td>
-      <td>54.954473</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>2026-01-01</td>
-      <td>00:02:40.000000</td>
-      <td>28.144730</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>2026-01-01</td>
-      <td>00:03:00.000000</td>
-      <td>7.728957</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>2026-01-01</td>
-      <td>00:03:20.000000</td>
-      <td>44.446950</td>
-    </tr>
-    <tr>
-      <th>5</th>
-      <td>2026-01-01</td>
-      <td>00:03:40.000000</td>
-      <td>47.280797</td>
-    </tr>
-    <tr>
-      <th>6</th>
-      <td>2026-01-01</td>
-      <td>00:04:00.000000</td>
-      <td>4.852200</td>
-    </tr>
-    <tr>
-      <th>7</th>
-      <td>2026-01-01</td>
-      <td>00:04:20.000000</td>
-      <td>16.332445</td>
-    </tr>
-    <tr>
-      <th>8</th>
-      <td>2026-01-01</td>
-      <td>00:04:40.000000</td>
-      <td>11.595071</td>
-    </tr>
-    <tr>
-      <th>9</th>
-      <td>2026-01-01</td>
-      <td>00:05:00.000000</td>
-      <td>62.739168</td>
-    </tr>
-    <tr>
-      <th>10</th>
-      <td>2026-01-01</td>
-      <td>00:05:20.000000</td>
-      <td>85.618205</td>
-    </tr>
-    <tr>
-      <th>11</th>
-      <td>2026-01-01</td>
-      <td>00:05:40.000000</td>
-      <td>65.010242</td>
-    </tr>
-    <tr>
-      <th>12</th>
-      <td>2026-01-01</td>
-      <td>00:06:00.000000</td>
-      <td>99.072168</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>TAG</th>
+<th>UHRZEIT</th>
+<th>WERT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>2026-01-01</td>
+<td>00:02:00.000000</td>
+<td>98.901151</td>
+</tr>
+<tr>
+<th>1</th>
+<td>2026-01-01</td>
+<td>00:02:20.000000</td>
+<td>54.954473</td>
+</tr>
+<tr>
+<th>2</th>
+<td>2026-01-01</td>
+<td>00:02:40.000000</td>
+<td>28.144730</td>
+</tr>
+<tr>
+<th>3</th>
+<td>2026-01-01</td>
+<td>00:03:00.000000</td>
+<td>7.728957</td>
+</tr>
+<tr>
+<th>4</th>
+<td>2026-01-01</td>
+<td>00:03:20.000000</td>
+<td>44.446950</td>
+</tr>
+<tr>
+<th>5</th>
+<td>2026-01-01</td>
+<td>00:03:40.000000</td>
+<td>47.280797</td>
+</tr>
+<tr>
+<th>6</th>
+<td>2026-01-01</td>
+<td>00:04:00.000000</td>
+<td>4.852200</td>
+</tr>
+<tr>
+<th>7</th>
+<td>2026-01-01</td>
+<td>00:04:20.000000</td>
+<td>16.332445</td>
+</tr>
+<tr>
+<th>8</th>
+<td>2026-01-01</td>
+<td>00:04:40.000000</td>
+<td>11.595071</td>
+</tr>
+<tr>
+<th>9</th>
+<td>2026-01-01</td>
+<td>00:05:00.000000</td>
+<td>62.739168</td>
+</tr>
+<tr>
+<th>10</th>
+<td>2026-01-01</td>
+<td>00:05:20.000000</td>
+<td>85.618205</td>
+</tr>
+<tr>
+<th>11</th>
+<td>2026-01-01</td>
+<td>00:05:40.000000</td>
+<td>65.010242</td>
+</tr>
+<tr>
+<th>12</th>
+<td>2026-01-01</td>
+<td>00:06:00.000000</td>
+<td>99.072168</td>
+</tr>
+</tbody>
 </table>
 </div></div>
 </div>
@@ -1943,7 +1983,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_measured_variable_table_1 = s3s.insert_dataframe_into_time_table(time_table_tk=measured_variable_table_1, dataframe=df, overwrite=False, keep=True)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_measured_variable_table_1</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.insert_dataframe_into_time_table" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.insert_dataframe_into_time_table"><span class="n">s3s</span><span class="o">.</span><span class="n">insert_dataframe_into_time_table</span></a><span class="p">(</span><span class="n">time_table_tk</span><span class="o">=</span><span class="n">measured_variable_table_1</span><span class="p">,</span> <span class="n">dataframe</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -2052,7 +2092,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_measured_variable_table_1
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_measured_variable_table_1</span>
 </pre></div>
 </div>
 </div>
@@ -2062,7 +2102,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -2076,172 +2116,172 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>tk</th>
-      <th>WERT</th>
-      <th>operation_flag</th>
-    </tr>
-    <tr>
-      <th>Zeit [s]</th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0.0</th>
-      <td>4625831370746248697</td>
-      <td>83.484210</td>
-      <td>kept</td>
-    </tr>
-    <tr>
-      <th>20.0</th>
-      <td>4655908162597039876</td>
-      <td>10.479610</td>
-      <td>kept</td>
-    </tr>
-    <tr>
-      <th>40.0</th>
-      <td>5734066045313944363</td>
-      <td>74.464050</td>
-      <td>kept</td>
-    </tr>
-    <tr>
-      <th>60.0</th>
-      <td>5368535497299875319</td>
-      <td>36.050080</td>
-      <td>kept</td>
-    </tr>
-    <tr>
-      <th>80.0</th>
-      <td>5699739914269006414</td>
-      <td>35.931080</td>
-      <td>kept</td>
-    </tr>
-    <tr>
-      <th>100.0</th>
-      <td>4643909720047781597</td>
-      <td>60.923840</td>
-      <td>kept</td>
-    </tr>
-    <tr>
-      <th>120.0</th>
-      <td>4845398475573047478</td>
-      <td>98.901150</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>140.0</th>
-      <td>4619945517354299975</td>
-      <td>54.954470</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>160.0</th>
-      <td>5238186237275563686</td>
-      <td>28.144730</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>180.0</th>
-      <td>5318428715684229981</td>
-      <td>7.728957</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>200.0</th>
-      <td>4741182231160753198</td>
-      <td>44.446950</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>220.0</th>
-      <td>5712344022191401309</td>
-      <td>47.280800</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>240.0</th>
-      <td>5539478138019904190</td>
-      <td>4.852200</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>260.0</th>
-      <td>4675021295245448725</td>
-      <td>16.332450</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>280.0</th>
-      <td>5742118191359839897</td>
-      <td>11.595070</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>300.0</th>
-      <td>5387000855755282677</td>
-      <td>62.739170</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>320.0</th>
-      <td>5107335838286294898</td>
-      <td>85.618200</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>340.0</th>
-      <td>5430902319404174525</td>
-      <td>65.010240</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>360.0</th>
-      <td>5674464176306538342</td>
-      <td>99.072170</td>
-      <td>inserted</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>tk</th>
+<th>WERT</th>
+<th>operation_flag</th>
+</tr>
+<tr>
+<th>Zeit [s]</th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0.0</th>
+<td>4625831370746248697</td>
+<td>83.484210</td>
+<td>kept</td>
+</tr>
+<tr>
+<th>20.0</th>
+<td>4655908162597039876</td>
+<td>10.479610</td>
+<td>kept</td>
+</tr>
+<tr>
+<th>40.0</th>
+<td>5734066045313944363</td>
+<td>74.464050</td>
+<td>kept</td>
+</tr>
+<tr>
+<th>60.0</th>
+<td>5368535497299875319</td>
+<td>36.050080</td>
+<td>kept</td>
+</tr>
+<tr>
+<th>80.0</th>
+<td>5699739914269006414</td>
+<td>35.931080</td>
+<td>kept</td>
+</tr>
+<tr>
+<th>100.0</th>
+<td>4643909720047781597</td>
+<td>60.923840</td>
+<td>kept</td>
+</tr>
+<tr>
+<th>120.0</th>
+<td>4845398475573047478</td>
+<td>98.901150</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>140.0</th>
+<td>4619945517354299975</td>
+<td>54.954470</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>160.0</th>
+<td>5238186237275563686</td>
+<td>28.144730</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>180.0</th>
+<td>5318428715684229981</td>
+<td>7.728957</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>200.0</th>
+<td>4741182231160753198</td>
+<td>44.446950</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>220.0</th>
+<td>5712344022191401309</td>
+<td>47.280800</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>240.0</th>
+<td>5539478138019904190</td>
+<td>4.852200</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>260.0</th>
+<td>4675021295245448725</td>
+<td>16.332450</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>280.0</th>
+<td>5742118191359839897</td>
+<td>11.595070</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>300.0</th>
+<td>5387000855755282677</td>
+<td>62.739170</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>320.0</th>
+<td>5107335838286294898</td>
+<td>85.618200</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>340.0</th>
+<td>5430902319404174525</td>
+<td>65.010240</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>360.0</th>
+<td>5674464176306538342</td>
+<td>99.072170</td>
+<td>inserted</td>
+</tr>
+</tbody>
 </table>
 </div></div>
 </div>
 </section>
 <section id="Import-values---completley-reinsert-Time-Table-(dont't-keep-others)">
-<h2>Import values - completley reinsert Time Table (dont’t keep others)<a class="headerlink" href="#Import-values---completley-reinsert-Time-Table-(dont't-keep-others)" title="Link to this heading"></a></h2>
+<h3>Import values - completley reinsert Time Table (dont’t keep others)<a class="headerlink" href="#Import-values---completley-reinsert-Time-Table-(dont't-keep-others)" title="Link to this heading"></a></h3>
 <p>Now let’s pretend we have some new data for the 0 to 8 min time frame, we want to reinsert those value pairs and don’t keep other time value pairs, that are not in that timeframe.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span># Create time vector: 0 to 480 seconds, step 20
-time_seconds = np.arange(0, 481, 20)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create time vector: 0 to 480 seconds, step 20</span>
+<span class="n">time_seconds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">481</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
 
-# Create variable values between 0 and 100
-np.random.seed(46)
-werte = np.random.rand(len(time_seconds)) * 100
+<span class="c1"># Create variable values between 0 and 100</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">46</span><span class="p">)</span>
+<span class="n">werte</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">time_seconds</span><span class="p">))</span> <span class="o">*</span> <span class="mi">100</span>
 
-YEAR = 2026
-DATE = datetime(YEAR, 1, 1)  # constant date for all entries
+<span class="n">YEAR</span> <span class="o">=</span> <span class="mi">2026</span>
+<span class="n">DATE</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="n">YEAR</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># constant date for all entries</span>
 
-rows = []
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
 
-for t, w in zip(time_seconds, werte):
-    timestamp = DATE + timedelta(seconds=int(t))
-    tag = timestamp.strftime("%Y-%m-%d")
-    uhrzeit = timestamp.strftime("%H:%M:%S.%f")
+<span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">time_seconds</span><span class="p">,</span> <span class="n">werte</span><span class="p">):</span>
+    <span class="n">timestamp</span> <span class="o">=</span> <span class="n">DATE</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+    <span class="n">tag</span> <span class="o">=</span> <span class="n">timestamp</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">uhrzeit</span> <span class="o">=</span> <span class="n">timestamp</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%H:%M:%S.</span><span class="si">%f</span><span class="s2">"</span><span class="p">)</span>
 
-    rows.append({
-        "TAG": tag,
-        "UHRZEIT": uhrzeit,
-        "WERT": w
-    })
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s2">"TAG"</span><span class="p">:</span> <span class="n">tag</span><span class="p">,</span>
+        <span class="s2">"UHRZEIT"</span><span class="p">:</span> <span class="n">uhrzeit</span><span class="p">,</span>
+        <span class="s2">"WERT"</span><span class="p">:</span> <span class="n">w</span>
+    <span class="p">})</span>
 
-# Build DataFrame
-df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
+<span class="c1"># Build DataFrame</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"TAG"</span><span class="p">,</span> <span class="s2">"UHRZEIT"</span><span class="p">,</span> <span class="s2">"WERT"</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -2249,7 +2289,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span>
 </pre></div>
 </div>
 </div>
@@ -2259,7 +2299,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -2273,166 +2313,166 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>TAG</th>
-      <th>UHRZEIT</th>
-      <th>WERT</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>2026-01-01</td>
-      <td>00:00:00.000000</td>
-      <td>78.383235</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>2026-01-01</td>
-      <td>00:00:20.000000</td>
-      <td>63.483371</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>2026-01-01</td>
-      <td>00:00:40.000000</td>
-      <td>24.904309</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>2026-01-01</td>
-      <td>00:01:00.000000</td>
-      <td>75.807586</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>2026-01-01</td>
-      <td>00:01:20.000000</td>
-      <td>31.307694</td>
-    </tr>
-    <tr>
-      <th>5</th>
-      <td>2026-01-01</td>
-      <td>00:01:40.000000</td>
-      <td>93.723736</td>
-    </tr>
-    <tr>
-      <th>6</th>
-      <td>2026-01-01</td>
-      <td>00:02:00.000000</td>
-      <td>4.286545</td>
-    </tr>
-    <tr>
-      <th>7</th>
-      <td>2026-01-01</td>
-      <td>00:02:20.000000</td>
-      <td>44.086720</td>
-    </tr>
-    <tr>
-      <th>8</th>
-      <td>2026-01-01</td>
-      <td>00:02:40.000000</td>
-      <td>91.272229</td>
-    </tr>
-    <tr>
-      <th>9</th>
-      <td>2026-01-01</td>
-      <td>00:03:00.000000</td>
-      <td>45.500392</td>
-    </tr>
-    <tr>
-      <th>10</th>
-      <td>2026-01-01</td>
-      <td>00:03:20.000000</td>
-      <td>50.793434</td>
-    </tr>
-    <tr>
-      <th>11</th>
-      <td>2026-01-01</td>
-      <td>00:03:40.000000</td>
-      <td>8.490795</td>
-    </tr>
-    <tr>
-      <th>12</th>
-      <td>2026-01-01</td>
-      <td>00:04:00.000000</td>
-      <td>42.634979</td>
-    </tr>
-    <tr>
-      <th>13</th>
-      <td>2026-01-01</td>
-      <td>00:04:20.000000</td>
-      <td>74.571696</td>
-    </tr>
-    <tr>
-      <th>14</th>
-      <td>2026-01-01</td>
-      <td>00:04:40.000000</td>
-      <td>86.708140</td>
-    </tr>
-    <tr>
-      <th>15</th>
-      <td>2026-01-01</td>
-      <td>00:05:00.000000</td>
-      <td>32.366583</td>
-    </tr>
-    <tr>
-      <th>16</th>
-      <td>2026-01-01</td>
-      <td>00:05:20.000000</td>
-      <td>10.407440</td>
-    </tr>
-    <tr>
-      <th>17</th>
-      <td>2026-01-01</td>
-      <td>00:05:40.000000</td>
-      <td>80.210805</td>
-    </tr>
-    <tr>
-      <th>18</th>
-      <td>2026-01-01</td>
-      <td>00:06:00.000000</td>
-      <td>39.483195</td>
-    </tr>
-    <tr>
-      <th>19</th>
-      <td>2026-01-01</td>
-      <td>00:06:20.000000</td>
-      <td>62.776809</td>
-    </tr>
-    <tr>
-      <th>20</th>
-      <td>2026-01-01</td>
-      <td>00:06:40.000000</td>
-      <td>3.598854</td>
-    </tr>
-    <tr>
-      <th>21</th>
-      <td>2026-01-01</td>
-      <td>00:07:00.000000</td>
-      <td>29.990785</td>
-    </tr>
-    <tr>
-      <th>22</th>
-      <td>2026-01-01</td>
-      <td>00:07:20.000000</td>
-      <td>4.765322</td>
-    </tr>
-    <tr>
-      <th>23</th>
-      <td>2026-01-01</td>
-      <td>00:07:40.000000</td>
-      <td>37.221108</td>
-    </tr>
-    <tr>
-      <th>24</th>
-      <td>2026-01-01</td>
-      <td>00:08:00.000000</td>
-      <td>26.241520</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>TAG</th>
+<th>UHRZEIT</th>
+<th>WERT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>2026-01-01</td>
+<td>00:00:00.000000</td>
+<td>78.383235</td>
+</tr>
+<tr>
+<th>1</th>
+<td>2026-01-01</td>
+<td>00:00:20.000000</td>
+<td>63.483371</td>
+</tr>
+<tr>
+<th>2</th>
+<td>2026-01-01</td>
+<td>00:00:40.000000</td>
+<td>24.904309</td>
+</tr>
+<tr>
+<th>3</th>
+<td>2026-01-01</td>
+<td>00:01:00.000000</td>
+<td>75.807586</td>
+</tr>
+<tr>
+<th>4</th>
+<td>2026-01-01</td>
+<td>00:01:20.000000</td>
+<td>31.307694</td>
+</tr>
+<tr>
+<th>5</th>
+<td>2026-01-01</td>
+<td>00:01:40.000000</td>
+<td>93.723736</td>
+</tr>
+<tr>
+<th>6</th>
+<td>2026-01-01</td>
+<td>00:02:00.000000</td>
+<td>4.286545</td>
+</tr>
+<tr>
+<th>7</th>
+<td>2026-01-01</td>
+<td>00:02:20.000000</td>
+<td>44.086720</td>
+</tr>
+<tr>
+<th>8</th>
+<td>2026-01-01</td>
+<td>00:02:40.000000</td>
+<td>91.272229</td>
+</tr>
+<tr>
+<th>9</th>
+<td>2026-01-01</td>
+<td>00:03:00.000000</td>
+<td>45.500392</td>
+</tr>
+<tr>
+<th>10</th>
+<td>2026-01-01</td>
+<td>00:03:20.000000</td>
+<td>50.793434</td>
+</tr>
+<tr>
+<th>11</th>
+<td>2026-01-01</td>
+<td>00:03:40.000000</td>
+<td>8.490795</td>
+</tr>
+<tr>
+<th>12</th>
+<td>2026-01-01</td>
+<td>00:04:00.000000</td>
+<td>42.634979</td>
+</tr>
+<tr>
+<th>13</th>
+<td>2026-01-01</td>
+<td>00:04:20.000000</td>
+<td>74.571696</td>
+</tr>
+<tr>
+<th>14</th>
+<td>2026-01-01</td>
+<td>00:04:40.000000</td>
+<td>86.708140</td>
+</tr>
+<tr>
+<th>15</th>
+<td>2026-01-01</td>
+<td>00:05:00.000000</td>
+<td>32.366583</td>
+</tr>
+<tr>
+<th>16</th>
+<td>2026-01-01</td>
+<td>00:05:20.000000</td>
+<td>10.407440</td>
+</tr>
+<tr>
+<th>17</th>
+<td>2026-01-01</td>
+<td>00:05:40.000000</td>
+<td>80.210805</td>
+</tr>
+<tr>
+<th>18</th>
+<td>2026-01-01</td>
+<td>00:06:00.000000</td>
+<td>39.483195</td>
+</tr>
+<tr>
+<th>19</th>
+<td>2026-01-01</td>
+<td>00:06:20.000000</td>
+<td>62.776809</td>
+</tr>
+<tr>
+<th>20</th>
+<td>2026-01-01</td>
+<td>00:06:40.000000</td>
+<td>3.598854</td>
+</tr>
+<tr>
+<th>21</th>
+<td>2026-01-01</td>
+<td>00:07:00.000000</td>
+<td>29.990785</td>
+</tr>
+<tr>
+<th>22</th>
+<td>2026-01-01</td>
+<td>00:07:20.000000</td>
+<td>4.765322</td>
+</tr>
+<tr>
+<th>23</th>
+<td>2026-01-01</td>
+<td>00:07:40.000000</td>
+<td>37.221108</td>
+</tr>
+<tr>
+<th>24</th>
+<td>2026-01-01</td>
+<td>00:08:00.000000</td>
+<td>26.241520</td>
+</tr>
+</tbody>
 </table>
 </div></div>
 </div>
@@ -2441,7 +2481,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[34]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_measured_variable_table_1 = s3s.insert_dataframe_into_time_table(time_table_tk=measured_variable_table_1, dataframe=df, overwrite=False, keep=False)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_measured_variable_table_1</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.insert_dataframe_into_time_table" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.insert_dataframe_into_time_table"><span class="n">s3s</span><span class="o">.</span><span class="n">insert_dataframe_into_time_table</span></a><span class="p">(</span><span class="n">time_table_tk</span><span class="o">=</span><span class="n">measured_variable_table_1</span><span class="p">,</span> <span class="n">dataframe</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -2604,7 +2644,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[35]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_measured_variable_table_1
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_measured_variable_table_1</span>
 </pre></div>
 </div>
 </div>
@@ -2614,7 +2654,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -2628,172 +2668,172 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>tk</th>
-      <th>WERT</th>
-      <th>operation_flag</th>
-    </tr>
-    <tr>
-      <th>Zeit [s]</th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0.0</th>
-      <td>4663554166092321521</td>
-      <td>78.383230</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>20.0</th>
-      <td>5565382602261745658</td>
-      <td>63.483370</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>40.0</th>
-      <td>4852800308062839707</td>
-      <td>24.904310</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>60.0</th>
-      <td>4621371005516865100</td>
-      <td>75.807590</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>80.0</th>
-      <td>5581743034223943048</td>
-      <td>31.307690</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>100.0</th>
-      <td>5492231644663222835</td>
-      <td>93.723730</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>120.0</th>
-      <td>5341795234927414915</td>
-      <td>4.286545</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>140.0</th>
-      <td>5673671612948406176</td>
-      <td>44.086720</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>160.0</th>
-      <td>4619303235338087408</td>
-      <td>91.272230</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>180.0</th>
-      <td>5031890359644845287</td>
-      <td>45.500390</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>200.0</th>
-      <td>4649302746047630482</td>
-      <td>50.793430</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>220.0</th>
-      <td>5012801529198414899</td>
-      <td>8.490795</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>240.0</th>
-      <td>4935322990405628618</td>
-      <td>42.634980</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>260.0</th>
-      <td>4913360275536566558</td>
-      <td>74.571690</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>280.0</th>
-      <td>5186624525078814185</td>
-      <td>86.708140</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>300.0</th>
-      <td>4951993661591769476</td>
-      <td>32.366580</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>320.0</th>
-      <td>5459532079441742098</td>
-      <td>10.407440</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>340.0</th>
-      <td>5586042234104837266</td>
-      <td>80.210810</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>360.0</th>
-      <td>5572930345241612915</td>
-      <td>39.483200</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>380.0</th>
-      <td>4646816525717604720</td>
-      <td>62.776810</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>400.0</th>
-      <td>5443365550754505025</td>
-      <td>3.598854</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>420.0</th>
-      <td>5262747792998593152</td>
-      <td>29.990790</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>440.0</th>
-      <td>5287755538526837532</td>
-      <td>4.765322</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>460.0</th>
-      <td>5551779005281988905</td>
-      <td>37.221110</td>
-      <td>inserted</td>
-    </tr>
-    <tr>
-      <th>480.0</th>
-      <td>4708543006193750750</td>
-      <td>26.241520</td>
-      <td>inserted</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>tk</th>
+<th>WERT</th>
+<th>operation_flag</th>
+</tr>
+<tr>
+<th>Zeit [s]</th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0.0</th>
+<td>4663554166092321521</td>
+<td>78.383230</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>20.0</th>
+<td>5565382602261745658</td>
+<td>63.483370</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>40.0</th>
+<td>4852800308062839707</td>
+<td>24.904310</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>60.0</th>
+<td>4621371005516865100</td>
+<td>75.807590</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>80.0</th>
+<td>5581743034223943048</td>
+<td>31.307690</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>100.0</th>
+<td>5492231644663222835</td>
+<td>93.723730</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>120.0</th>
+<td>5341795234927414915</td>
+<td>4.286545</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>140.0</th>
+<td>5673671612948406176</td>
+<td>44.086720</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>160.0</th>
+<td>4619303235338087408</td>
+<td>91.272230</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>180.0</th>
+<td>5031890359644845287</td>
+<td>45.500390</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>200.0</th>
+<td>4649302746047630482</td>
+<td>50.793430</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>220.0</th>
+<td>5012801529198414899</td>
+<td>8.490795</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>240.0</th>
+<td>4935322990405628618</td>
+<td>42.634980</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>260.0</th>
+<td>4913360275536566558</td>
+<td>74.571690</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>280.0</th>
+<td>5186624525078814185</td>
+<td>86.708140</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>300.0</th>
+<td>4951993661591769476</td>
+<td>32.366580</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>320.0</th>
+<td>5459532079441742098</td>
+<td>10.407440</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>340.0</th>
+<td>5586042234104837266</td>
+<td>80.210810</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>360.0</th>
+<td>5572930345241612915</td>
+<td>39.483200</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>380.0</th>
+<td>4646816525717604720</td>
+<td>62.776810</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>400.0</th>
+<td>5443365550754505025</td>
+<td>3.598854</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>420.0</th>
+<td>5262747792998593152</td>
+<td>29.990790</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>440.0</th>
+<td>5287755538526837532</td>
+<td>4.765322</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>460.0</th>
+<td>5551779005281988905</td>
+<td>37.221110</td>
+<td>inserted</td>
+</tr>
+<tr>
+<th>480.0</th>
+<td>4708543006193750750</td>
+<td>26.241520</td>
+<td>inserted</td>
+</tr>
+</tbody>
 </table>
 </div></div>
 </div>
@@ -2801,7 +2841,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[36]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.EndEditSession()
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.EndEditSession" title="sir3stoolkit.core.wrapper.SIR3S_Model.EndEditSession"><span class="n">s3s</span><span class="o">.</span><span class="n">EndEditSession</span></a><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -2816,30 +2856,30 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 </section>
 </section>
 <section id="View-measured-value-tables">
-<h1>View measured value tables<a class="headerlink" href="#View-measured-value-tables" title="Link to this heading"></a></h1>
+<h2>View measured value tables<a class="headerlink" href="#View-measured-value-tables" title="Link to this heading"></a></h2>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>def view_non_value_data_of_measured_variable_table(measured_variable_table_tk):
-    name = s3s.GetValue(Tk=measured_variable_table_tk, propertyName="Name")[0]
-    intpol = s3s.GetValue(Tk=measured_variable_table_tk, propertyName="Intpol")[0]
-    if intpol == "0":
-        intpol_clear = "linear"
-    elif intpol == "9":
-        intpol_clear = "step function"
-    else:
-        intpol_clear = "invalid intpol"
-    print(f"Tk: {measured_variable_table_tk}, Name: {name}, Interpolation scheme: {intpol_clear}")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">view_non_value_data_of_measured_variable_table</span><span class="p">(</span><span class="n">measured_variable_table_tk</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">GetValue</span></a><span class="p">(</span><span class="n">Tk</span><span class="o">=</span><span class="n">measured_variable_table_tk</span><span class="p">,</span> <span class="n">propertyName</span><span class="o">=</span><span class="s2">"Name"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">intpol</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.GetValue" title="sir3stoolkit.core.wrapper.SIR3S_Model.GetValue"><span class="n">s3s</span><span class="o">.</span><span class="n">GetValue</span></a><span class="p">(</span><span class="n">Tk</span><span class="o">=</span><span class="n">measured_variable_table_tk</span><span class="p">,</span> <span class="n">propertyName</span><span class="o">=</span><span class="s2">"Intpol"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">intpol</span> <span class="o">==</span> <span class="s2">"0"</span><span class="p">:</span>
+        <span class="n">intpol_clear</span> <span class="o">=</span> <span class="s2">"linear"</span>
+    <span class="k">elif</span> <span class="n">intpol</span> <span class="o">==</span> <span class="s2">"9"</span><span class="p">:</span>
+        <span class="n">intpol_clear</span> <span class="o">=</span> <span class="s2">"step function"</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">intpol_clear</span> <span class="o">=</span> <span class="s2">"invalid intpol"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tk: </span><span class="si">{</span><span class="n">measured_variable_table_tk</span><span class="si">}</span><span class="s2">, Name: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">, Interpolation scheme: </span><span class="si">{</span><span class="n">intpol_clear</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
-<p>We can use the <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_dataframes_from_time_table_type">get_dataframes_from_time_table_type()</a> method to obtain a df containing all dfs of a certain time table type (eg. MeasuredVariableTable), a dict with all individual dfs and their tk keys.</p>
+<p>We can use the <a class="reference external" href="https://3sconsult.github.io/sir3stoolkit/dev/references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_dataframes_from_time_table_type">get_dataframes_from_time_table_type()</a> method to obtain a df containing all dfs of a certain time table type (eg. MeasuredVariableTable), a dict with all individual dfs and their tk keys.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[38]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_h, table_dfs, table_tks = s3s.get_dataframes_from_time_table_type("MeasuredVariableTable")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_h</span><span class="p">,</span> <span class="n">table_dfs</span><span class="p">,</span> <span class="n">table_tks</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_dataframes_from_time_table_type" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_dataframes_from_time_table_type"><span class="n">s3s</span><span class="o">.</span><span class="n">get_dataframes_from_time_table_type</span></a><span class="p">(</span><span class="s2">"MeasuredVariableTable"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -2869,12 +2909,12 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 </pre></div></div>
 </div>
 <section id="0">
-<h2>0<a class="headerlink" href="#0" title="Link to this heading"></a></h2>
+<h3>0<a class="headerlink" href="#0" title="Link to this heading"></a></h3>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[39]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>table_dfs[table_tks[0]].head(3)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">table_dfs</span><span class="p">[</span><span class="n">table_tks</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -2884,7 +2924,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -2898,35 +2938,35 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>tk</th>
-      <th>Variable 2</th>
-    </tr>
-    <tr>
-      <th>Zeit [s]</th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0.0</th>
-      <td>5706233366353985358</td>
-      <td>0.0</td>
-    </tr>
-    <tr>
-      <th>18.0</th>
-      <td>5061575663051528766</td>
-      <td>1.0</td>
-    </tr>
-    <tr>
-      <th>22.0</th>
-      <td>5723804092965624436</td>
-      <td>0.0</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>tk</th>
+<th>Variable 2</th>
+</tr>
+<tr>
+<th>Zeit [s]</th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0.0</th>
+<td>5706233366353985358</td>
+<td>0.0</td>
+</tr>
+<tr>
+<th>18.0</th>
+<td>5061575663051528766</td>
+<td>1.0</td>
+</tr>
+<tr>
+<th>22.0</th>
+<td>5723804092965624436</td>
+<td>0.0</td>
+</tr>
+</tbody>
 </table>
 </div></div>
 </div>
@@ -2934,7 +2974,7 @@ df = pd.DataFrame(rows, columns=["TAG", "UHRZEIT", "WERT"])
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[40]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>view_non_value_data_of_measured_variable_table(table_tks[0])
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">view_non_value_data_of_measured_variable_table</span><span class="p">(</span><span class="n">table_tks</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -2948,12 +2988,12 @@ Tk: 4690496339163833971, Name: Variable 2, Interpolation scheme: step function
 </div>
 </section>
 <section id="1">
-<h2>1<a class="headerlink" href="#1" title="Link to this heading"></a></h2>
+<h3>1<a class="headerlink" href="#1" title="Link to this heading"></a></h3>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[41]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>table_dfs[table_tks[1]].head(3)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">table_dfs</span><span class="p">[</span><span class="n">table_tks</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -2963,7 +3003,7 @@ Tk: 4690496339163833971, Name: Variable 2, Interpolation scheme: step function
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -2977,30 +3017,30 @@ Tk: 4690496339163833971, Name: Variable 2, Interpolation scheme: step function
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>tk</th>
-      <th>Variable 2</th>
-    </tr>
-    <tr>
-      <th>Zeit [s]</th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0.0</th>
-      <td>5015901035241501518</td>
-      <td>99999.0</td>
-    </tr>
-    <tr>
-      <th>1.0</th>
-      <td>4931891587393704379</td>
-      <td>99999.0</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>tk</th>
+<th>Variable 2</th>
+</tr>
+<tr>
+<th>Zeit [s]</th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0.0</th>
+<td>5015901035241501518</td>
+<td>99999.0</td>
+</tr>
+<tr>
+<th>1.0</th>
+<td>4931891587393704379</td>
+<td>99999.0</td>
+</tr>
+</tbody>
 </table>
 </div></div>
 </div>
@@ -3009,18 +3049,18 @@ Tk: 4690496339163833971, Name: Variable 2, Interpolation scheme: step function
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[42]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>table_tk_to_delete = table_tks[1]
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">table_tk_to_delete</span> <span class="o">=</span> <span class="n">table_tks</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
 </section>
 <section id="2">
-<h2>2<a class="headerlink" href="#2" title="Link to this heading"></a></h2>
+<h3>2<a class="headerlink" href="#2" title="Link to this heading"></a></h3>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[43]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>table_dfs[table_tks[2]].head(3)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">table_dfs</span><span class="p">[</span><span class="n">table_tks</span><span class="p">[</span><span class="mi">2</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -3030,7 +3070,7 @@ Tk: 4690496339163833971, Name: Variable 2, Interpolation scheme: step function
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -3044,35 +3084,35 @@ Tk: 4690496339163833971, Name: Variable 2, Interpolation scheme: step function
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>tk</th>
-      <th>Variable 3</th>
-    </tr>
-    <tr>
-      <th>Zeit [s]</th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0.0</th>
-      <td>4755949573138710264</td>
-      <td>1.0</td>
-    </tr>
-    <tr>
-      <th>20.0</th>
-      <td>5022904585849216719</td>
-      <td>35.0</td>
-    </tr>
-    <tr>
-      <th>40.0</th>
-      <td>4786929457061842687</td>
-      <td>57.0</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>tk</th>
+<th>Variable 3</th>
+</tr>
+<tr>
+<th>Zeit [s]</th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0.0</th>
+<td>4755949573138710264</td>
+<td>1.0</td>
+</tr>
+<tr>
+<th>20.0</th>
+<td>5022904585849216719</td>
+<td>35.0</td>
+</tr>
+<tr>
+<th>40.0</th>
+<td>4786929457061842687</td>
+<td>57.0</td>
+</tr>
+</tbody>
 </table>
 </div></div>
 </div>
@@ -3080,7 +3120,7 @@ Tk: 4690496339163833971, Name: Variable 2, Interpolation scheme: step function
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[44]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>view_non_value_data_of_measured_variable_table(table_tks[2])
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">view_non_value_data_of_measured_variable_table</span><span class="p">(</span><span class="n">table_tks</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -3094,12 +3134,12 @@ Tk: 5721839716933060230, Name: Variable 3, Interpolation scheme: linear
 </div>
 </section>
 <section id="3">
-<h2>3<a class="headerlink" href="#3" title="Link to this heading"></a></h2>
+<h3>3<a class="headerlink" href="#3" title="Link to this heading"></a></h3>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[45]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>table_dfs[table_tks[3]].head(3)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">table_dfs</span><span class="p">[</span><span class="n">table_tks</span><span class="p">[</span><span class="mi">3</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -3109,7 +3149,7 @@ Tk: 5721839716933060230, Name: Variable 3, Interpolation scheme: linear
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -3123,35 +3163,35 @@ Tk: 5721839716933060230, Name: Variable 3, Interpolation scheme: linear
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>tk</th>
-      <th>Variable 1</th>
-    </tr>
-    <tr>
-      <th>Zeit [s]</th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0.0</th>
-      <td>4663554166092321521</td>
-      <td>78.38323</td>
-    </tr>
-    <tr>
-      <th>20.0</th>
-      <td>5565382602261745658</td>
-      <td>63.48337</td>
-    </tr>
-    <tr>
-      <th>40.0</th>
-      <td>4852800308062839707</td>
-      <td>24.90431</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>tk</th>
+<th>Variable 1</th>
+</tr>
+<tr>
+<th>Zeit [s]</th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0.0</th>
+<td>4663554166092321521</td>
+<td>78.38323</td>
+</tr>
+<tr>
+<th>20.0</th>
+<td>5565382602261745658</td>
+<td>63.48337</td>
+</tr>
+<tr>
+<th>40.0</th>
+<td>4852800308062839707</td>
+<td>24.90431</td>
+</tr>
+</tbody>
 </table>
 </div></div>
 </div>
@@ -3159,7 +3199,7 @@ Tk: 5721839716933060230, Name: Variable 3, Interpolation scheme: linear
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[46]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>view_non_value_data_of_measured_variable_table(table_tks[3])
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">view_non_value_data_of_measured_variable_table</span><span class="p">(</span><span class="n">table_tks</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -3175,13 +3215,13 @@ Tk: 4866615149030577210, Name: Variable 1, Interpolation scheme: linear
 </section>
 </section>
 <section id="Delete-measured-variable-table">
-<h1>Delete measured variable table<a class="headerlink" href="#Delete-measured-variable-table" title="Link to this heading"></a></h1>
+<h2>Delete measured variable table<a class="headerlink" href="#Delete-measured-variable-table" title="Link to this heading"></a></h2>
 <p>We can delete the faulty duplicate measured variable table as any other element. The rows depending on it will be deleted as well.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[47]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.DeleteElement(Tk=str(table_tk_to_delete))
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.DeleteElement" title="sir3stoolkit.core.wrapper.SIR3S_Model.DeleteElement"><span class="n">s3s</span><span class="o">.</span><span class="n">DeleteElement</span></a><span class="p">(</span><span class="n">Tk</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">table_tk_to_delete</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -3197,7 +3237,7 @@ Tk: 4866615149030577210, Name: Variable 1, Interpolation scheme: linear
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[48]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_h, table_dfs, table_tks = s3s.get_dataframes_from_time_table_type("MeasuredVariableTable")
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_h</span><span class="p">,</span> <span class="n">table_dfs</span><span class="p">,</span> <span class="n">table_tks</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.mantle.html#sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_dataframes_from_time_table_type" title="sir3stoolkit.mantle.dataframes.SIR3S_Model_Dataframes.get_dataframes_from_time_table_type"><span class="n">s3s</span><span class="o">.</span><span class="n">get_dataframes_from_time_table_type</span></a><span class="p">(</span><span class="s2">"MeasuredVariableTable"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -3226,7 +3266,7 @@ Tk: 4866615149030577210, Name: Variable 1, Interpolation scheme: linear
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[49]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>len(table_dfs)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">len</span><span class="p">(</span><span class="n">table_dfs</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -3241,12 +3281,12 @@ Tk: 4866615149030577210, Name: Variable 1, Interpolation scheme: linear
 </div>
 </section>
 <section id="Joint-view">
-<h1>Joint view<a class="headerlink" href="#Joint-view" title="Link to this heading"></a></h1>
+<h2>Joint view<a class="headerlink" href="#Joint-view" title="Link to this heading"></a></h2>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[50]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>df_h.head(10)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_h</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -3256,7 +3296,7 @@ Tk: 4866615149030577210, Name: Variable 1, Interpolation scheme: linear
 </div>
 <div class="output_area rendered_html docutils container">
 <div>
-<style scoped>
+<style scoped="">
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
     }
@@ -3270,82 +3310,82 @@ Tk: 4866615149030577210, Name: Variable 1, Interpolation scheme: linear
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Variable 2</th>
-      <th>Variable 3</th>
-      <th>Variable 1</th>
-    </tr>
-    <tr>
-      <th>Zeit [s]</th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0.0</th>
-      <td>0.0</td>
-      <td>1.0</td>
-      <td>78.38323</td>
-    </tr>
-    <tr>
-      <th>18.0</th>
-      <td>1.0</td>
-      <td>NaN</td>
-      <td>NaN</td>
-    </tr>
-    <tr>
-      <th>20.0</th>
-      <td>NaN</td>
-      <td>35.0</td>
-      <td>63.48337</td>
-    </tr>
-    <tr>
-      <th>22.0</th>
-      <td>0.0</td>
-      <td>NaN</td>
-      <td>NaN</td>
-    </tr>
-    <tr>
-      <th>39.0</th>
-      <td>1.0</td>
-      <td>NaN</td>
-      <td>NaN</td>
-    </tr>
-    <tr>
-      <th>40.0</th>
-      <td>NaN</td>
-      <td>57.0</td>
-      <td>24.90431</td>
-    </tr>
-    <tr>
-      <th>52.0</th>
-      <td>0.0</td>
-      <td>NaN</td>
-      <td>NaN</td>
-    </tr>
-    <tr>
-      <th>60.0</th>
-      <td>NaN</td>
-      <td>40.0</td>
-      <td>75.80759</td>
-    </tr>
-    <tr>
-      <th>62.0</th>
-      <td>1.0</td>
-      <td>NaN</td>
-      <td>NaN</td>
-    </tr>
-    <tr>
-      <th>64.0</th>
-      <td>0.0</td>
-      <td>NaN</td>
-      <td>NaN</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Variable 2</th>
+<th>Variable 3</th>
+<th>Variable 1</th>
+</tr>
+<tr>
+<th>Zeit [s]</th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0.0</th>
+<td>0.0</td>
+<td>1.0</td>
+<td>78.38323</td>
+</tr>
+<tr>
+<th>18.0</th>
+<td>1.0</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<th>20.0</th>
+<td>NaN</td>
+<td>35.0</td>
+<td>63.48337</td>
+</tr>
+<tr>
+<th>22.0</th>
+<td>0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<th>39.0</th>
+<td>1.0</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<th>40.0</th>
+<td>NaN</td>
+<td>57.0</td>
+<td>24.90431</td>
+</tr>
+<tr>
+<th>52.0</th>
+<td>0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<th>60.0</th>
+<td>NaN</td>
+<td>40.0</td>
+<td>75.80759</td>
+</tr>
+<tr>
+<th>62.0</th>
+<td>1.0</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<th>64.0</th>
+<td>0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+</tbody>
 </table>
 </div></div>
 </div>
@@ -3353,7 +3393,7 @@ Tk: 4866615149030577210, Name: Variable 1, Interpolation scheme: linear
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[51]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>s3s.CloseModel(False)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../references/sir3stoolkit.core.html#sir3stoolkit.core.wrapper.SIR3S_Model.CloseModel" title="sir3stoolkit.core.wrapper.SIR3S_Model.CloseModel"><span class="n">s3s</span><span class="o">.</span><span class="n">CloseModel</span></a><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -3367,12 +3407,16 @@ True
 </pre></div></div>
 </div>
 </section>
+</section>
 
 
            </div>
           </div>
 
-          <footer>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Tutorial053_Assets/ToolkitTutorial053.html" class="btn btn-neutral float-left" title="Tutorial 53: Creation of Longitudinal Section - and Edge Dataframe" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../Tutorial055_Assets/ToolkitTutorial055.html" class="btn btn-neutral float-right" title="Tutorial 55: Compare Calculations" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
 
   <hr/>
 
